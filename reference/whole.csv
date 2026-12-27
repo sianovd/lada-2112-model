@@ -1,0 +1,9 @@
+object;dimension;value_mm;tolerance_mm;source;note
+@Lada_2112;dx;4170;25;autospot.ru 4170, auto.ru 4193;overall length
+@Lada_2112;dz;1435;20;auto.ru;overall height (rear raised by a modification - may be more)
+@Body;dy;1875;20;vazbook.ru factory drawing 2112 (https://www.vazbook.ru/img/vaz_2110/1943.webp);width including mirrors (the collection includes the mirrors); without mirrors 1676-1680
+Bumper_front;dy;1676;20;vazbook.ru factory drawing 2112;width without mirrors
+Tyre_*;dz;583;5;175/65 R14: 14*25.4 + 2*0.65*175;wheel diameter
+Tyre_*;dy;175;10;175/65 R14;tyre width
+Tyre_RL;cx;-2492;5;auto.ru, autospot.ru: wheelbase 2492;centre of the rear wheel
+Tyre_FL;cy;705;10;auto.ru: front track 1410;half of the track

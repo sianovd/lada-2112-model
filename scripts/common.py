@@ -11,7 +11,7 @@ import bpy
 import bmesh
 from mathutils import Vector
 
-# --- Reference dimensions (sources: see STAV.md, section "Zdroje") ---
+# --- Reference dimensions (sources: see STATUS.md, section "Sources") ---
 WHEELBASE = 2.492          # auto.ru / autospot.ru, all sources agree
 LENGTH = 4.170             # 4170 (autospot) .. 4193 (auto.ru)
 WIDTH = 1.680
@@ -28,21 +28,21 @@ GROUND_CLEARANCE = 0.160
 
 # Colour per system, so a part's system is readable at a glance.
 SYSTEMS = {
-    "Karoserie":        (0.55, 0.57, 0.60, 0.45),  # grey pastel; see-through to show what is inside
-    "Skla":             (0.60, 0.75, 0.85, 0.35),
-    "Interier":         (0.20, 0.20, 0.22, 1.0),
-    "Motor":            (0.75, 0.25, 0.20, 1.0),
-    "Chlazeni":         (0.20, 0.45, 0.85, 1.0),
-    "Palivo_Sani":      (0.90, 0.65, 0.10, 1.0),
-    "Zapalovani_Elektrika": (0.95, 0.90, 0.20, 1.0),
-    "Spojka_Prevodovka": (0.55, 0.35, 0.70, 1.0),
-    "Vyfuk":            (0.45, 0.30, 0.20, 1.0),
-    "Predni_naprava":   (0.25, 0.65, 0.35, 1.0),
-    "Zadni_naprava":    (0.20, 0.55, 0.50, 1.0),
-    "Brzdy":            (0.85, 0.20, 0.45, 1.0),
-    "Rizeni":           (0.40, 0.60, 0.20, 1.0),
-    "Kola":             (0.08, 0.08, 0.08, 1.0),
-    "Osvetleni":        (1.00, 0.95, 0.80, 1.0),
+    "Body":        (0.55, 0.57, 0.60, 0.45),  # grey pastel; see-through to show what is inside
+    "Glass":             (0.60, 0.75, 0.85, 0.35),
+    "Interior":         (0.20, 0.20, 0.22, 1.0),
+    "Engine":            (0.75, 0.25, 0.20, 1.0),
+    "Cooling":         (0.20, 0.45, 0.85, 1.0),
+    "Fuel_Intake":      (0.90, 0.65, 0.10, 1.0),
+    "Ignition_Electrics": (0.95, 0.90, 0.20, 1.0),
+    "Clutch_Gearbox": (0.55, 0.35, 0.70, 1.0),
+    "Exhaust":            (0.45, 0.30, 0.20, 1.0),
+    "Front_axle":   (0.25, 0.65, 0.35, 1.0),
+    "Rear_axle":    (0.20, 0.55, 0.50, 1.0),
+    "Brakes":            (0.85, 0.20, 0.45, 1.0),
+    "Steering":           (0.40, 0.60, 0.20, 1.0),
+    "Wheels":             (0.08, 0.08, 0.08, 1.0),
+    "Lighting":        (1.00, 0.95, 0.80, 1.0),
 }
 
 
@@ -81,9 +81,9 @@ def material(name, rgba=None, metallic=0.0, roughness=0.5):
 
 
 def tag(obj, system, level, source, note=""):
-    """Record what a part is, so STAV.md can be checked against the file."""
+    """Record what a part is, so STATUS.md can be checked against the file."""
     obj["system"] = system
-    obj["level"] = level          # 0 = hrubý blok ... 4 = detail
+    obj["level"] = level          # 0 = rough block ... 4 = detail
     obj["source"] = source
     if note:
         obj["note"] = note

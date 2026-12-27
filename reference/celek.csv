@@ -1,9 +1,0 @@
-objekt;rozmer;hodnota_mm;tolerance_mm;zdroj;poznamka
-@Lada_2112;dx;4170;25;autospot.ru 4170, auto.ru 4193;celkova delka
-@Lada_2112;dz;1435;20;auto.ru;celkova vyska (zadek zvednuty upravou - muze byt vic)
-@Karoserie;dy;1875;20;vazbook.ru tovarni vykres 2112 (https://www.vazbook.ru/img/vaz_2110/1943.webp);sirka vcetne zrcatek (kolekce obsahuje zrcatka); bez zrcatek 1676-1680
-Naraznik_predni;dy;1676;20;vazbook.ru tovarni vykres 2112;sirka bez zrcatek
-Pneu_*;dz;583;5;175/65 R14: 14*25.4 + 2*0.65*175;prumer kola
-Pneu_*;dy;175;10;175/65 R14;sirka pneu
-Pneu_ZL;cx;-2492;5;auto.ru, autospot.ru: rozvor 2492;stred zadniho kola
-Pneu_PL;cy;705;10;auto.ru: predni rozchod 1410;polovina rozchodu

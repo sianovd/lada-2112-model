@@ -1,0 +1,15 @@
+object;system;dimension;reference_mm;model_mm;difference_mm;difference_pct;status;source;file
+@Lada_2112;Lada_2112;dx;4170.0;4182.0;12.0;0.3;OK;autospot.ru 4170, auto.ru 4193;whole.csv
+@Lada_2112;Lada_2112;dz;1435.0;1454.9;19.9;1.4;OK;auto.ru;whole.csv
+@Body;Body;dy;1875.0;2000.0;125.0;6.7;DEVIATION;vazbook.ru factory drawing 2112 (https://www.vazbook.ru/img/vaz_2110/1943.webp);whole.csv
+Bumper_front;Body;dy;1676.0;1650.0;-26.0;-1.6;DEVIATION;vazbook.ru factory drawing 2112;whole.csv
+Tyre_FL;Wheels;dz;583.0;583.0;0.0;0.0;OK;175/65 R14: 14*25.4 + 2*0.65*175;whole.csv
+Tyre_FR;Wheels;dz;583.0;583.0;0.0;0.0;OK;175/65 R14: 14*25.4 + 2*0.65*175;whole.csv
+Tyre_RL;Wheels;dz;583.0;583.0;0.0;0.0;OK;175/65 R14: 14*25.4 + 2*0.65*175;whole.csv
+Tyre_RR;Wheels;dz;583.0;583.0;0.0;0.0;OK;175/65 R14: 14*25.4 + 2*0.65*175;whole.csv
+Tyre_FL;Wheels;dy;175.0;175.0;0.0;0.0;OK;175/65 R14;whole.csv
+Tyre_FR;Wheels;dy;175.0;175.0;0.0;0.0;OK;175/65 R14;whole.csv
+Tyre_RL;Wheels;dy;175.0;175.0;-0.0;-0.0;OK;175/65 R14;whole.csv
+Tyre_RR;Wheels;dy;175.0;175.0;-0.0;-0.0;OK;175/65 R14;whole.csv
+Tyre_RL;Wheels;cx;-2492.0;-2492.0;-0.0;0.0;OK;auto.ru, autospot.ru: wheelbase 2492;whole.csv
+Tyre_FL;Wheels;cy;705.0;705.0;0.0;0.0;OK;auto.ru: front track 1410;whole.csv

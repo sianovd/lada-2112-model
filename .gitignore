@@ -1,5 +1,6 @@
 # The owner's own data and the uncleaned originals
-soukrome/
+private/
+photos/
 
 *.blend1
 __pycache__/

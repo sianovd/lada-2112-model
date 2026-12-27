@@ -1,0 +1,78 @@
+object;system;level;dx_mm;dy_mm;dz_mm;cx_mm;cy_mm;cz_mm;source
+Bonnet;Body;2;843;1400;207;222;0;905;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Brace_scuttle;Body;1;373;1400;165;-376;0;983;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Bumper_front;Body;2;660;1681;310;500;0;465;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Bumper_rear;Body;2;360;1676;295;-3160;0;453;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Door_fifth;Body;2;875;1208;695;-2853;0;1058;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Door_front_L;Body;2;1029;278;1072;-975;700;862;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Door_front_R;Body;2;1029;278;1072;-975;-700;862;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Door_rear_L;Body;2;747;278;1072;-1951;700;862;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Door_rear_R;Body;2;747;278;1072;-1951;-700;862;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Flap_tank;Body;1;110;4;110;-2860;-833;790;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Floor_front;Body;1;1340;1560;10;-1070;0;247;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Floor_rear_and_boot;Body;1;1520;1560;230;-2500;0;355;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Frame_side_L;Body;2;2770;243;401;-1735;679;1201;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Frame_side_R;Body;2;2770;243;401;-1735;-679;1201;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Grille_radiator;Body;1;30;540;110;675;0;710;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Grommet_steering;Body;1;46;87;81;-497;367;630;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Mirror_L;Body;2;225;188;110;-722;844;1045;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Mirror_R;Body;2;225;188;110;-722;-844;1045;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Rear_panel;Body;1;193;1580;380;-3173;0;520;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Roof;Body;2;1465;1130;66;-1697;0;1402;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Side_member_front_L;Body;1;1530;100;158;-85;500;321;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Side_member_front_R;Body;1;1530;100;158;-85;-500;321;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Side_panel_rear_L;Body;2;1162;349;740;-2681;664;700;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Side_panel_rear_R;Body;2;1162;349;740;-2681;-664;700;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Sill_L;Body;2;1790;91;95;-1255;765;289;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Sill_R;Body;2;1790;91;95;-1255;-765;289;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Tower_damper_front_L;Body;1;200;200;176;-10;549;788;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Tower_damper_front_R;Body;1;200;200;176;-10;-549;788;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Tunnel;Body;1;1340;340;153;-1070;0;318;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Wall_engine_bay;Body;1;172;1480;663;-493;0;569;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Wheel_arch_rear_inner_L;Body;1;700;390;323;-2500;615;602;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Wheel_arch_rear_inner_R;Body;1;700;390;323;-2500;-615;602;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Wing_front_L;Body;2;935;158;749;-2;759;615;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Wing_front_R;Body;2;935;158;749;-2;-759;615;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_door_front_L;Glass;2;845;236;388;-1043;682;1194;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_door_front_R;Glass;2;845;236;388;-1043;-682;1194;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_door_rear_L;Glass;2;729;236;389;-1949;682;1194;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_door_rear_R;Glass;2;729;236;389;-1949;-682;1194;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_rear;Glass;2;632;1160;270;-2744;0;1265;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_side_rear_L;Glass;2;694;179;293;-2613;681;1197;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_side_rear_R;Glass;2;694;179;293;-2613;-681;1197;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Glass_windscreen;Glass;2;767;1410;416;-634;0;1204;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Dashboard;Interior;1;620;1440;240;-710;0;880;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Gear_lever;Interior;1;240;120;363;-940;0;508;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Instrument_cluster;Interior;1;160;320;152;-920;370;936;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Lever_handbrake;Interior;1;357;60;159;-1349;0;469;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+OBD_bracket;Interior;1;60;80;72;-800;170;721;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+OBD_socket;Interior;1;22;45;20;-842;170;715;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Pedal_accelerator;Interior;1;229;60;440;-686;270;465;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Pedal_block;Interior;1;100;340;80;-580;440;740;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Pedal_brake;Interior;1;189;80;419;-685;450;535;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Pedal_clutch;Interior;1;189;80;419;-685;580;535;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Rear_bench_backrest;Interior;1;284;1140;538;-2330;0;880;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Rear_bench_cushion;Interior;1;460;1120;140;-2060;0;550;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Rear_bench_headrests;Interior;2;114;940;183;-2465;0;1165;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Seat_driver_backrest;Interior;1;264;480;585;-1560;370;800;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Seat_driver_cushion;Interior;1;500;480;120;-1250;370;470;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Seat_driver_headrest;Interior;2;105;260;175;-1640;370;1115;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Seat_driver_rail;Interior;1;500;390;120;-1260;370;335;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Seat_passenger_backrest;Interior;1;264;480;585;-1560;-370;800;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Seat_passenger_cushion;Interior;1;500;480;120;-1250;-370;470;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Seat_passenger_headrest;Interior;2;105;260;175;-1640;-370;1115;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Seat_passenger_rail;Interior;1;500;390;120;-1260;-370;335;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Steering_column;Interior;1;485;120;313;-748;370;772;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Steering_wheel;Interior;2;204;380;332;-1020;370;930;L2 Za rulem 2000/09 (diameter 380 mm), position estimated
+Headlamp_L;Lighting;2;248;311;153;541;443;707;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Headlamp_R;Lighting;2;248;311;153;541;-443;707;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Indicator_front_L;Lighting;2;94;146;125;500;672;707;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Indicator_front_R;Lighting;2;94;146;125;500;-672;707;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Leveller_tilt_L;Lighting;1;45;143;63;471;497;752;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Leveller_tilt_R;Lighting;1;45;143;63;471;-497;752;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Licence_plate_light;Lighting;1;20;140;18;-3322;0;590;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing
+Light_rear_L;Lighting;2;229;329;162;-3143;650;790;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Light_rear_R;Lighting;2;229;329;162;-3143;-650;790;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Side_repeater_indicator_L;Lighting;2;60;8;25;-356;837;746;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Side_repeater_indicator_R;Lighting;2;60;8;25;-356;-837;746;"L2 factory drawing of the main dimensions of the 2112 (vazbook.ru 1942.webp side, 1943.webp front/rear), measured 6.034 mm/px; see reference/Body.csv"
+Switch_leveller;Lighting;1;20;30;30;-1010;620;860;L1 estimate from the 2112 dimensions (common.py) and the 2112 shape, without a drawing

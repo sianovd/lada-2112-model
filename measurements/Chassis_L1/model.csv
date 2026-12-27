@@ -1,0 +1,118 @@
+object;system;level;dx_mm;dy_mm;dz_mm;cx_mm;cy_mm;cz_mm;source
+Bracket_caliper_FL;Brakes;1;105;12;141;-87;650;342;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Bracket_caliper_FR;Brakes;1;105;12;141;-87;-650;342;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_booster;Brakes;1;120;220;220;-340;420;720;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_disc_FL;Brakes;1;239;60;239;0;710;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_disc_FR;Brakes;1;239;60;239;0;-710;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_drum_RL;Brakes;1;230;95;230;-2492;678;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_drum_RR;Brakes;1;230;95;230;-2492;-678;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_hose_FL;Brakes;1;40;64;124;-95;628;401;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_hose_FR;Brakes;1;40;64;124;-95;-628;401;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_master_cylinder;Brakes;1;160;44;44;-200;420;720;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_pad_inner_FL;Brakes;1;77;10;94;-91;675;344;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_pad_inner_FR;Brakes;1;77;10;94;-91;-675;344;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_pad_outer_FL;Brakes;1;77;10;94;-91;705;344;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_pad_outer_FR;Brakes;1;77;10;94;-91;-705;344;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_piping_FL;Brakes;1;77;167;244;-116;522;580;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_piping_FR;Brakes;1;236;1011;244;-196;-103;580;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_piping_rear_1;Brakes;1;2074;219;557;-1214;293;423;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_piping_rear_2;Brakes;1;2062;207;557;-1220;299;423;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_piping_rear_L;Brakes;1;196;323;97;-2395;481;336;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_piping_rear_R;Brakes;1;229;963;97;-2379;-161;336;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Brake_shoe_front_RL;Brakes;1;206;38;83;-2492;655;356;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_shoe_front_RR;Brakes;1;206;38;83;-2492;-655;356;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_shoe_rear_RL;Brakes;1;206;38;83;-2492;655;227;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_shoe_rear_RR;Brakes;1;206;38;83;-2492;-655;227;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_wheel_cylinder_RL;Brakes;1;56;22;22;-2492;648;372;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Brake_wheel_cylinder_RR;Brakes;1;56;22;22;-2492;-648;372;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Cable_handbrake_L;Brakes;1;672;658;65;-2097;297;207;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Cable_handbrake_R;Brakes;1;671;528;65;-2098;-362;207;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Caliper_FL;Brakes;1;98;72;114;-87;692;342;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Caliper_FR;Brakes;1;98;72;114;-87;-692;342;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Equaliser_handbrake;Brakes;1;30;80;20;-1750;-65;178;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Link_handbrake;Brakes;1;525;73;190;-1457;-33;268;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Regulator_pressure_rear_brake;Brakes;1;60;50;70;-2300;320;300;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Reservoir_brake_fluid;Brakes;1;110;75;70;-190;420;795;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Shield_brake_RL;Brakes;1;236;6;236;-2492;621;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Shield_brake_RR;Brakes;1;236;6;236;-2492;-621;292;brake dimensions: catalogue values for 2110-2112 (disc 239x20 ventilated, drum 200) - estimate
+Spring_lever_regulator;Brakes;1;122;8;37;-2220;300;255;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Anti_roll_bar;Front_axle;1;432;978;22;265;0;248;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Ball_joint_FL;Front_axle;1;48;48;48;0;635;160;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Ball_joint_FR;Front_axle;1;48;48;48;0;-635;160;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bush_anti_roll_bar_L;Front_axle;1;40;40;35;455;250;255;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bush_anti_roll_bar_R;Front_axle;1;40;40;35;455;-250;255;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Cup_spring_front_FL;Front_axle;1;156;155;36;-19;600;518;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Cup_spring_front_FR;Front_axle;1;156;155;36;-19;-600;518;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Damper_front_FL;Front_axle;1;68;90;245;-19;600;518;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Damper_front_FR;Front_axle;1;68;90;245;-19;-600;518;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Flange_hub_FL;Front_axle;1;116;8;116;0;731;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Flange_hub_FR;Front_axle;1;116;8;116;0;-731;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Hub_front_FL;Front_axle;1;70;77;70;0;688;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Hub_front_FR;Front_axle;1;70;77;70;0;-688;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Link_rod_anti_roll_bar_FL;Front_axle;1;16;16;73;50;480;208;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Link_rod_anti_roll_bar_FR;Front_axle;1;16;16;73;50;-480;208;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Lower_arm_FL;Front_axle;1;50;233;113;5;520;197;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Lower_arm_FR;Front_axle;1;50;233;113;5;-520;197;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_arm_FL;Front_axle;1;70;50;35;10;420;252;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_arm_FR;Front_axle;1;70;50;35;10;-420;252;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_strut_FL;Front_axle;1;70;60;35;440;420;252;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_strut_FR;Front_axle;1;70;60;35;440;-420;252;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Piston_rod_front_FL;Front_axle;1;31;44;148;-34;567;708;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Piston_rod_front_FR;Front_axle;1;31;44;148;-34;-567;708;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Spring_front_FL;Front_axle;1;151;168;229;-30;582;640;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Spring_front_FR;Front_axle;1;152;168;253;-30;-579;637;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Steering_arm_FL;Front_axle;1;141;40;31;-81;608;426;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Steering_arm_FR;Front_axle;1;141;40;31;-81;-608;426;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Steering_knuckle_FL;Front_axle;1;100;75;280;-5;637;290;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Steering_knuckle_FR;Front_axle;1;100;75;280;-5;-637;290;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Trailing_strut_FL;Front_axle;1;427;141;95;210;480;208;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Trailing_strut_FR;Front_axle;1;427;141;95;210;-480;208;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Upper_mount_FL;Front_axle;1;142;143;56;-40;555;780;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Upper_mount_FR;Front_axle;1;142;143;56;-40;-555;780;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Arm_rear_L;Rear_axle;1;495;81;74;-2246;572;301;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Arm_rear_R;Rear_axle;1;495;81;74;-2246;-572;301;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bracket_damper_L;Rear_axle;1;50;60;40;-2442;555;250;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bracket_damper_R;Rear_axle;1;50;60;40;-2442;-555;250;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bushing_arm_L;Rear_axle;1;64;60;64;-2000;560;310;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Bushing_arm_R;Rear_axle;1;64;60;64;-2000;-560;310;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Cup_spring_rear_L;Rear_axle;1;140;140;22;-2450;522;377;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Cup_spring_rear_R;Rear_axle;1;140;140;22;-2450;-522;377;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Damper_rear_L;Rear_axle;1;62;62;286;-2451;521;391;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Damper_rear_R;Rear_axle;1;62;62;286;-2451;-521;391;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Flange_arm_L;Rear_axle;1;120;14;120;-2492;598;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Flange_arm_R;Rear_axle;1;120;14;120;-2492;-598;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_arm_rear_L;Rear_axle;1;80;90;50;-1990;560;355;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_arm_rear_R;Rear_axle;1;80;90;50;-1990;-560;355;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Mount_regulator_on_beam;Rear_axle;1;30;30;40;-2160;300;235;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Pin_hub_RL;Rear_axle;1;32;118;32;-2492;659;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Pin_hub_RR;Rear_axle;1;32;118;32;-2492;-659;292;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Piston_rod_rear_L;Rear_axle;1;30;30;190;-2466;506;626;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Piston_rod_rear_R;Rear_axle;1;30;30;190;-2466;-506;626;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Rear_beam;Rear_axle;1;113;1130;113;-2120;0;285;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Spring_rear_L;Rear_axle;1;137;142;326;-2461;512;544;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Spring_rear_R;Rear_axle;1;138;138;326;-2461;-512;539;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Upper_mount_rear_L;Rear_axle;1;92;92;46;-2472;500;725;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Upper_mount_rear_R;Rear_axle;1;92;92;46;-2472;-500;725;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Ball_joint_rod_FL;Steering;1;32;32;32;-150;600;430;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Ball_joint_rod_FR;Steering;1;32;32;32;-150;-600;430;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Boot_seal_rack;Steering;1;68;300;68;-215;0;480;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Carrier_rods;Steering;1;40;80;40;-200;0;480;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Clip_rack_L;Steering;1;50;40;75;-260;280;480;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Clip_rack_R;Steering;1;50;40;75;-260;-250;480;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Intermediate_shaft_steering;Steering;1;239;57;120;-405;353;590;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Pinion_steering;Steering;1;102;65;119;-265;333;495;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Rack_steering;Steering;1;54;660;54;-240;30;480;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Rod_end_FL;Steering;1;30;71;30;-153;566;433;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Rod_end_FR;Steering;1;30;71;30;-153;-566;433;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Tie_rod_FL;Steering;1;66;504;62;-181;281;458;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Tie_rod_FR;Steering;1;66;504;62;-181;-281;458;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Universal_joint_steering_lower;Steering;1;40;40;40;-290;335;540;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Universal_joint_steering_upper;Steering;1;40;40;40;-520;370;640;estimate based on the design of the VAZ 2108-2112 family (vazbook.ru 2112, chassis diagrams)
+Tyre_FL;Wheels;1;583;175;583;0;705;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Tyre_FR;Wheels;1;583;175;583;0;-705;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Tyre_RL;Wheels;1;583;175;583;-2492;690;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Tyre_RR;Wheels;1;583;175;583;-2492;-690;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Wheel_rim_FL;Wheels;1;372;142;372;0;705;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Wheel_rim_FR;Wheels;1;372;142;372;0;-705;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Wheel_rim_RL;Wheels;1;372;142;372;-2492;690;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"
+Wheel_rim_RR;Wheels;1;372;142;372;-2492;-690;292;"175/65 R14; wheel 5Jx14 ET35, 4x98, DIA 58.6 = catalogue value for 2110-2112, not verified on the car"

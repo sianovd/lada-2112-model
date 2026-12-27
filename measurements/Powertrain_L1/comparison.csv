@@ -1,0 +1,10 @@
+object;system;dimension;reference_mm;model_mm;difference_mm;difference_pct;status;source;file
+Cylinder_block;Engine;zmax;574.8;575.0;0.2;0.0;OK;calculation: crankshaft axis Z 380 (project interface) + 194.8, where 194.8 = 197.1 - 2.3 per https://www.zr.ru/content/articles/11112-vybiraj/ (block 21114: 197.1 mm from the main bearing axis to the top face, 2.3 mm taller than 2111) and https://www.vazbook.ru/en/10/2112/power/engine/opsanie-konstrukcii-dvigatelya (block 2112 = block 2111);Powertrain.csv
+Radiator;Cooling;dy;560.0;540.0;-20.0;-3.6;DEVIATION;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html (Nissens 623552, OE 21101301012, Lada 112 1.5 16V);Powertrain.csv
+Radiator;Cooling;dz;340.0;340.0;-0.0;-0.0;OK;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html;Powertrain.csv
+Radiator;Cooling;dx;34.0;30.0;-4.0;-11.8;DEVIATION;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html;Powertrain.csv
+Battery;Ignition_Electrics;dz;190.0;190.0;0.0;0.0;OK;55 Ah per https://www.vazbook.ru/en/10/2112/electrics/device/opisanie-elektrooborudovaniya-avtomobilya, 55 Ah size 242x175x190 per https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews;Powertrain.csv
+Battery;Ignition_Electrics;dx;242.0;240.0;-2.0;-0.8;OK;https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews (6CT-55 242x175x190);Powertrain.csv
+Battery;Ignition_Electrics;dy;175.0;175.0;-0.0;-0.0;OK;https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews (6CT-55 242x175x190);Powertrain.csv
+Friction_disc_clutch;;dz;200.0;;;;MISSING_IN_MODEL;https://www.zr.ru/archive/zr/1999/03/zapchasti-1 (2112 clutch the same size as 2110, 200 mm);Powertrain.csv
+Friction_disc_clutch;;dx;200.0;;;;MISSING_IN_MODEL;https://www.zr.ru/archive/zr/1999/03/zapchasti-1 (clutch 200 mm);Powertrain.csv

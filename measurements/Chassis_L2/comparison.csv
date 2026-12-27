@@ -1,0 +1,36 @@
+object;system;dimension;reference_mm;model_mm;difference_mm;difference_pct;status;source;file
+Tyre_FR;Wheels;cy;-705.0;-705.0;-0.0;0.0;OK;https://ru.wikipedia.org/wiki/ВАЗ-2110 (front track 1410 for 2110/2111/2112) /2;Chassis.csv
+Tyre_RL;Wheels;cy;690.0;690.0;-0.0;-0.0;OK;https://ru.wikipedia.org/wiki/ВАЗ-2110 (rear track 1380) /2;Chassis.csv
+Tyre_RR;Wheels;cy;-690.0;-690.0;0.0;-0.0;OK;https://ru.wikipedia.org/wiki/ВАЗ-2110 (rear track 1380) /2;Chassis.csv
+Flange_hub_FL;Front_axle;ymax;740.0;740.0;0.0;0.0;OK;calculation: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/ wheel 14x5 ET35 4x98 DIA 58.6);Chassis.csv
+Flange_hub_FR;Front_axle;ymin;-740.0;-740.0;-0.0;0.0;OK;calculated: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/);Chassis.csv
+Brake_drum_RL;Brakes;ymax;725.0;725.0;0.0;0.0;OK;calculated: 1380/2 + ET35 (wikipedia track, tirewheelguide ET35);Chassis.csv
+Brake_drum_RR;Brakes;ymin;-725.0;-725.0;-0.0;0.0;OK;calculated: 1380/2 + ET35;Chassis.csv
+Brake_disc_FL;Brakes;dx;260.0;260.0;-0.0;-0.0;OK;"https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (09.8903.14, 14"" brakes)";Chassis.csv
+Brake_disc_FR;Brakes;dx;260.0;260.0;-0.0;-0.0;OK;"https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (09.8903.14, 14"" brakes)";Chassis.csv
+Brake_disc_FL;Brakes;dz;260.0;260.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14;Chassis.csv
+Brake_disc_FR;Brakes;dz;260.0;260.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14;Chassis.csv
+Brake_disc_FL;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14 (Height A 41);Chassis.csv
+Brake_disc_FR;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14 (Height A 41);Chassis.csv
+Brake_pad_inner_FL;Brakes;dy;17.0;17.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);Chassis.csv
+Brake_pad_inner_FR;Brakes;dy;17.0;17.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);Chassis.csv
+Brake_pad_outer_FL;Brakes;dy;17.0;17.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);Chassis.csv
+Brake_pad_outer_FR;Brakes;dy;17.0;17.0;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);Chassis.csv
+Brake_drum_RL;Brakes;dx;256.0;256.0;-0.0;-0.0;OK;https://spareto.com/products/ab-s-brake-drum/2442-s (OE 2108-3502070, outer diameter 256);Chassis.csv
+Brake_drum_RR;Brakes;dx;256.0;256.0;-0.0;-0.0;OK;https://spareto.com/products/ab-s-brake-drum/2442-s (OE 2108-3502070, outer diameter 256);Chassis.csv
+Brake_drum_RL;Brakes;dz;256.0;256.0;-0.0;-0.0;OK;https://spareto.com/products/ab-s-brake-drum/2442-s;Chassis.csv
+Brake_drum_RR;Brakes;dz;256.0;256.0;-0.0;-0.0;OK;https://spareto.com/products/ab-s-brake-drum/2442-s;Chassis.csv
+Brake_drum_RL;Brakes;dy;67.5;67.5;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (14.7079.10 height 67,5;Chassis.csv
+Brake_drum_RR;Brakes;dy;67.5;67.5;-0.0;-0.0;OK;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (14.7079.10 height 67,5;Chassis.csv
+Brake_shoe_front_RL;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2 (OE 2108-3502090: 200 x 41);Chassis.csv
+Brake_shoe_front_RR;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2 (OE 2108-3502090: 200 x 41);Chassis.csv
+Brake_shoe_rear_RL;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2 (OE 2108-3502090: 200 x 41);Chassis.csv
+Brake_shoe_rear_RR;Brakes;dy;41.0;41.0;0.0;0.0;OK;https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2 (OE 2108-3502090: 200 x 41);Chassis.csv
+Brake_master_cylinder;Brakes;dx;179.0;179.0;-0.0;-0.0;OK;https://spareto.com/products/ab-s-brake-master-cylinder/1069 (OE 2108-3505010, Length 2 179 mm, piston 20.6);Chassis.csv
+Spring_front_FL;Front_axle;dx;152.0;152.0;-0.0;-0.0;OK;https://spareto.com/products/trw-coil-spring/jcs731 (OE 2112-2902712: length 392, outer diameter 152, wire 13.25);Chassis.csv
+Spring_front_FR;Front_axle;dx;152.0;152.0;-0.0;-0.0;OK;https://spareto.com/products/trw-coil-spring/jcs731 (OE 2112-2902712: length 392, outer diameter 152, wire 13.25);Chassis.csv
+Spring_rear_L;Rear_axle;dx;108.0;108.0;-0.0;-0.0;OK;https://spareto.com/products/kyb-coil-spring/ra5649 (LADA 110/112 rear: length 420, diameter 108, wire 11);Chassis.csv
+Spring_rear_R;Rear_axle;dx;108.0;108.0;-0.0;-0.0;OK;https://spareto.com/products/kyb-coil-spring/ra5649 (LADA 110/112 rear: length 420, diameter 108, wire 11);Chassis.csv
+Tie_rod_FL;Steering;dy;430.0;428.7;-1.3;-0.3;OK;https://spareto.com/products/ab-s-tie-rod-axle-joint/250076 (OE 2110-3414059, length 430);Chassis.csv
+Tie_rod_FR;Steering;dy;430.0;428.7;-1.3;-0.3;OK;https://spareto.com/products/ab-s-tie-rod-axle-joint/250076 (OE 2110-3414059, length 430);Chassis.csv
+Anti_roll_bar;Front_axle;dz;18.0;17.1;-0.9;-4.9;OK;https://www.drive2.ru/o/b/745455415688453154/ (2110/2111/2112 series: bar diameter 18 mm);Chassis.csv
