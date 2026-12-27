@@ -1,0 +1,21 @@
+objekt;rozmer;hodnota_mm;tolerance_mm;zdroj;poznamka
+Pneu_PP;cy;-705;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (predni rozchod 1410 pro 2110/2111/2112) /2;prave predni kolo, polovina rozchodu
+Pneu_ZL;cy;690;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (zadni rozchod 1380) /2;auto.mail.ru uvadi 1370 pro 1.5 16V - rozpor zdroju, tolerance 10 ho pokryva jen castecne
+Pneu_ZP;cy;-690;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (zadni rozchod 1380) /2;prave zadni kolo
+Priruba_naboje_PL;ymax;740;3;vypocet: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/ disk 14x5 ET35 4x98 DIA 58.6);dosedaci plocha disku kola = vnejsi celo priruby (s kotoucem mezi)
+Priruba_naboje_PP;ymin;-740;3;vypocet: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/);zrcadlove
+Brzdovy_buben_ZL;ymax;725;3;vypocet: 1380/2 + ET35 (wikipedia rozchod, tirewheelguide ET35);dosedaci plocha disku kola na bubnu
+Brzdovy_buben_ZP;ymin;-725;3;vypocet: 1380/2 + ET35;zrcadlove
+Brzdovy_kotouc_*;dx;260;3;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (09.8903.14, brzdy 14");pro kola R14 vetrany 260x20; pro R13 by byl 239 (09.8894.14) - na aute overit
+Brzdovy_kotouc_*;dz;260;3;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14;prumer kotouce
+Brzdovy_kotouc_*;dy;41;3;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14 (Height A 41);celkova vyska kotouce vcetne klobouku; tloustka trecni casti 20, min. 18
+Desticka_*;dy;17;2;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);tloustka desticky s nosnou deskou
+Brzdovy_buben_*;dx;256;4;https://spareto.com/products/ab-s-brake-drum/2442-s (OE 2108-3502070, vnejsi prumer 256);vnejsi prumer bubnu
+Brzdovy_buben_*;dz;256;4;https://spareto.com/products/ab-s-brake-drum/2442-s;vnejsi prumer bubnu
+Brzdovy_buben_*;dy;67.5;3;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (14.7079.10 height 67,5; A.B.S. 68);celkova vyska bubnu; vnitrni prumer 200, trecni plocha 50-51
+Celist_*;dy;41;2;https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2 (OE 2108-3502090: 200 x 41);sirka celisti s oblozenim
+Hlavni_brzdovy_valec;dx;179;10;https://spareto.com/products/ab-s-brake-master-cylinder/1069 (OE 2108-3505010, Length 2 179 mm, pist 20.6);delka hlavniho valce (Length 2 - pravdepodobne celkova delka)
+Pruzina_predni_*;dx;152;6;https://spareto.com/products/trw-coil-spring/jcs731 (OE 2112-2902712: delka 392, vnejsi prumer 152, drat 13.25);vnejsi prumer; osa pruziny v modelu bez zaklonu, proto dx = prumer
+Pruzina_zadni_*;dx;108;6;https://spareto.com/products/kyb-coil-spring/ra5649 (LADA 110/112 zadni: delka 420, prumer 108, drat 11);vnejsi prumer; osa svisla v podelnem smeru
+Spojovaci_tyc_*;dy;430;25;https://spareto.com/products/ab-s-tie-rod-axle-joint/250076 (OE 2110-3414059, delka 430);delka tyce bez kulove koncovky (pravdepodobne); v modelu priblizne pricne, proto dy
+Stabilizator;dz;18;2;https://www.drive2.ru/o/b/745455415688453154/ (rada 2110/2111/2112: prumer tyce 18 mm);prumer tyce stabilizatoru - zdroj je clanek obchodu na drive2, trasa v modelu vodorovna, proto dz = prumer

@@ -1,0 +1,10 @@
+objekt;rozmer;hodnota_mm;tolerance_mm;zdroj;poznamka
+Blok_valcu;zmax;574.8;3;vypocet: osa kliky Z 380 (rozhrani projektu) + 194.8, kde 194.8 = 197.1 - 2.3 podle https://www.zr.ru/content/articles/11112-vybiraj/ (blok 21114: 197.1 mm od osy hlavnich lozisek k horni plose, o 2.3 mm vyssi nez 2111) a https://www.vazbook.ru/en/10/2112/power/engine/opsanie-konstrukcii-dvigatelya (blok 2112 = blok 2111);horni plocha bloku (deska) nad osou kliky
+Chladic;dy;560;5;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html (Nissens 623552, OE 21101301012, Lada 112 1.5 16V);delka jadra chladice
+Chladic;dz;340;5;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html;vyska jadra
+Chladic;dx;34;3;https://winparts.co.uk/cooling-system-heating/cooling-system/car-radiator/c14/radiator-engine-cooling-623552-nissens/p80768.html;hloubka jadra
+Baterie;dz;190;5;55 Ah podle https://www.vazbook.ru/en/10/2112/electrics/device/opisanie-elektrooborudovaniya-avtomobilya, rozmer 55 Ah 242x175x190 podle https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews;vyska baterie
+Baterie;dx;242;5;https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews (6CT-55 242x175x190);delka, orientace delkou podel X je odhad
+Baterie;dy;175;5;https://catalog.onliner.by/carbattery/akom/akom6ct55v/reviews (6CT-55 242x175x190);sirka, orientace odhad
+Lamela_spojky;dz;200;3;https://www.zr.ru/archive/zr/1999/03/zapchasti-1 (spojka 2112 stejne velikosti jako 2110, 200 mm);vnejsi prumer lamely = jmenovita velikost spojky 200 mm
+Lamela_spojky;dx;200;3;https://www.zr.ru/archive/zr/1999/03/zapchasti-1 (spojka 200 mm);vnejsi prumer lamely

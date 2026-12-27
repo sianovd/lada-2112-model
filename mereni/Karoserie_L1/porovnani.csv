@@ -1,0 +1,113 @@
+objekt;system;rozmer;reference_mm;model_mm;rozdil_mm;rozdil_pct;stav;zdroj;soubor
+@Karoserie;Karoserie;xmax;830.0;820.0;-10.0;-1.2;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (vykres hlavnich rozmeru 2112, kota 830);Karoserie.csv
+@Karoserie;Karoserie;xmin;-3340.0;-3350.0;-10.0;0.3;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (koty 2492 + 848);Karoserie.csv
+@Karoserie;Karoserie;dx;4170.0;4170.0;0.0;0.0;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (kota 4170), autospot.ru;Karoserie.csv
+@Karoserie;Karoserie;zmax;1435.0;1455.0;20.0;1.4;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (kota 1435), https://ru.wikipedia.org/wiki/ВАЗ-2112;Karoserie.csv
+@Karoserie;Karoserie;dy;1875.0;2000.0;125.0;6.7;ODCHYLKA;https://www.vazbook.ru/img/vaz_2110/1943.webp (kota 1875 pres zrcatka);Karoserie.csv
+Naraznik_predni;Karoserie;dy;1676.0;1650.0;-26.0;-1.6;ODCHYLKA;https://www.vazbook.ru/img/vaz_2110/1943.webp (kota 1676);Karoserie.csv
+Naraznik_predni;Karoserie;xmax;830.0;820.0;-10.0;-1.2;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (kota 830);Karoserie.csv
+Naraznik_zadni;Karoserie;xmin;-3340.0;-3350.0;-10.0;0.3;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (koty 2492 + 848);Karoserie.csv
+Naraznik_zadni;Karoserie;dy;1676.0;1650.0;-26.0;-1.6;OK;https://www.vazbook.ru/img/vaz_2110/1943.webp (kota 1676, zadni pohled odmeren 1663);Karoserie.csv
+Naraznik_predni;Karoserie;zmin;310.0;210.0;-100.0;-32.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 191.5, zem px 243, meritko 6.034 mm/px (rozvor 2492 = 413 px);Karoserie.csv
+Naraznik_zadni;Karoserie;zmin;305.0;220.0;-85.0;-27.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 190.5 -> (243-190.5)*6.034;Karoserie.csv
+Zrcatko_L;Karoserie;ymax;937.0;1000.0;63.0;6.7;ODCHYLKA;https://www.vazbook.ru/img/vaz_2110/1943.webp: 1875 / 2;Karoserie.csv
+Zrcatko_P;Karoserie;ymin;-937.0;-1000.0;-63.0;6.7;ODCHYLKA;https://www.vazbook.ru/img/vaz_2110/1943.webp: 1875 / 2;Karoserie.csv
+Zrcatko_L;Karoserie;xmin;-840.0;-715.0;125.0;-14.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 273 -> -(273-134.5)*6.034;Karoserie.csv
+Zrcatko_P;Karoserie;xmin;-840.0;-715.0;125.0;-14.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 273 -> -(273-134.5)*6.034;Karoserie.csv
+Zrcatko_L;Karoserie;zmin;990.0;970.0;-20.0;-2.0;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 79 -> (243-79)*6.034;Karoserie.csv
+Zrcatko_P;Karoserie;zmin;990.0;970.0;-20.0;-2.0;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 79 -> (243-79)*6.034;Karoserie.csv
+Zrcatko_L;Karoserie;zmax;1100.0;1070.0;-30.0;-2.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 60.6 -> (243-60.6)*6.034;Karoserie.csv
+Zrcatko_P;Karoserie;zmax;1100.0;1070.0;-30.0;-2.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 60.6 -> (243-60.6)*6.034;Karoserie.csv
+Kapota;Karoserie;xmax;643.0;740.0;97.0;15.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni hrana kapoty px 28 -> (134.5-28)*6.034;Karoserie.csv
+Kapota;Karoserie;zmax;1008.0;925.0;-83.0;-8.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni hrana kapoty px 76 -> (243-76)*6.034;Karoserie.csv
+Strecha;Karoserie;zmax;1435.0;1435.0;-0.0;-0.0;OK;https://www.vazbook.ru/img/vaz_2110/1942.webp (kota 1435);Karoserie.csv
+Strecha;Karoserie;xmax;-980.0;-1270.0;-290.0;29.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni okraj celniho skla px 297 -> -(297-134.5)*6.034;Karoserie.csv
+Strecha;Karoserie;xmin;-2430.0;-2680.0;-250.0;10.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: konec strechy / horni hrana zadniho skla px 537 -> -(537-134.5)*6.034;Karoserie.csv
+Blatnik_predni_L;Karoserie;xmin;-465.0;-510.0;-45.0;9.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara prednich dveri px 211.5 -> -(211.5-134.5)*6.034;Karoserie.csv
+Blatnik_predni_P;Karoserie;xmin;-465.0;-510.0;-45.0;9.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara prednich dveri px 211.5 -> -(211.5-134.5)*6.034;Karoserie.csv
+Prah_L;Karoserie;zmin;241.0;190.0;-51.0;-21.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana boku px 203 -> (243-203)*6.034;Karoserie.csv
+Prah_P;Karoserie;zmin;241.0;190.0;-51.0;-21.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana boku px 203 -> (243-203)*6.034;Karoserie.csv
+Dvere_predni_L;Karoserie;xmax;-461.0;-520.0;-59.0;12.8;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara px 211 -> -(211-134.5)*6.034;Karoserie.csv
+Dvere_predni_P;Karoserie;xmax;-461.0;-520.0;-59.0;12.8;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara px 211 -> -(211-134.5)*6.034;Karoserie.csv
+Dvere_predni_L;Karoserie;xmin;-1487.0;-1555.0;-68.0;4.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara px 381 -> -(381-134.5)*6.034;Karoserie.csv
+Dvere_predni_P;Karoserie;xmin;-1487.0;-1555.0;-68.0;4.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara px 381 -> -(381-134.5)*6.034;Karoserie.csv
+Dvere_predni_L;Karoserie;zmin;326.0;330.0;4.0;1.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana dveri px 189 -> (243-189)*6.034;Karoserie.csv
+Dvere_predni_P;Karoserie;zmin;326.0;330.0;4.0;1.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana dveri px 189 -> (243-189)*6.034;Karoserie.csv
+Dvere_predni_L;Karoserie;zmax;1395.0;1405.0;10.0;0.7;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni ram okna px 12.5 -> (243-12.5)*6.034 = 1391;Karoserie.csv
+Dvere_predni_P;Karoserie;zmax;1395.0;1405.0;10.0;0.7;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni ram okna px 12.5 -> (243-12.5)*6.034 = 1391;Karoserie.csv
+Dvere_zadni_L;Karoserie;xmax;-1578.0;-1575.0;3.0;-0.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara px 396 -> -(396-134.5)*6.034;Karoserie.csv
+Dvere_zadni_P;Karoserie;xmax;-1578.0;-1575.0;3.0;-0.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni spara px 396 -> -(396-134.5)*6.034;Karoserie.csv
+Dvere_zadni_L;Karoserie;xmin;-2314.0;-2350.0;-36.0;1.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara v okenni linii px 518 -> -(518-134.5)*6.034;Karoserie.csv
+Dvere_zadni_P;Karoserie;xmin;-2314.0;-2350.0;-36.0;1.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara v okenni linii px 518 -> -(518-134.5)*6.034;Karoserie.csv
+Dvere_zadni_L;Karoserie;zmin;326.0;330.0;4.0;1.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 189;Karoserie.csv
+Dvere_zadni_P;Karoserie;zmin;326.0;330.0;4.0;1.2;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 189;Karoserie.csv
+Dvere_zadni_L;Karoserie;zmax;1395.0;1415.0;20.0;1.4;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni ram okna px 12.5;Karoserie.csv
+Dvere_zadni_P;Karoserie;zmax;1395.0;1415.0;20.0;1.4;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni ram okna px 12.5;Karoserie.csv
+Dvere_pate;Karoserie;dy;1220.0;1469.3;249.3;20.4;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: ram zadniho skla px 462..667 * 5.968 mm/px (kota 1875 = 314 px);Karoserie.csv
+Dvere_pate;Karoserie;zmax;1406.0;1449.9;43.9;3.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana zadniho skla a jeho ramu px 10 -> (243-10)*6.034;Karoserie.csv
+Dvere_pate;Karoserie;xmin;-3277.0;-3345.0;-68.0;2.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni plocha mezi svetly px 677.6 -> -(677.6-134.5)*6.034;Karoserie.csv
+Sklo_celni;Skla;dy;1428.0;1440.0;12.0;0.8;OK;katalog BOR 4029070 'Steklo VAZ 2110 vetrovoe (1428*862)' https://autopiter.ru/goods/стекло%20ветровое%20ваз%202110 (stranka odmita automaticke cteni, udaj z indexu vyhledavace);Karoserie.csv
+Sklo_celni;Skla;dz;426.0;449.3;23.3;5.5;OK;vypocet: vyska skla 862 (katalog BOR, viz vyse) * sin(29.6 st.), sklon odmeren z https://www.vazbook.ru/img/vaz_2110/1942.webp;Karoserie.csv
+Sklo_celni;Skla;xmin;-999.0;-1272.6;-273.6;27.4;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni roh skla px 300 -> -(300-134.5)*6.034;Karoserie.csv
+Sklo_celni;Skla;zmax;1415.0;1390.0;-25.0;-1.8;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni okraj skla pod strechou;Karoserie.csv
+Sklo_zadni;Skla;zmax;1405.0;1400.0;-5.0;-0.4;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana zadniho skla px 10 -> (243-10)*6.034;Karoserie.csv
+Sklo_zadni;Skla;zmin;1136.0;1045.9;-90.1;-7.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: spodni hrana skla v zadnim pohledu px 54.6, zem px 237.7, 5.968 mm/px, svisle prepocteno na vysku 1435;Karoserie.csv
+Sklo_zadni;Skla;dy;1160.0;1380.0;220.0;19.0;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: spodni hrana skla px 467.8..661.8 * 5.968;Karoserie.csv
+Sklo_dveri_predni_L;Skla;zmin;1002.0;970.0;-32.0;-3.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: okenni linie px 77 -> (243-77)*6.034;Karoserie.csv
+Sklo_dveri_predni_P;Skla;zmin;1002.0;968.3;-33.7;-3.4;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: okenni linie px 77 -> (243-77)*6.034;Karoserie.csv
+Sklo_dveri_predni_L;Skla;zmax;1382.0;1361.7;-20.3;-1.5;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana okna px 14;Karoserie.csv
+Sklo_dveri_predni_P;Skla;zmax;1382.0;1360.0;-22.0;-1.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana okna px 14;Karoserie.csv
+Sklo_dveri_predni_L;Skla;xmin;-1463.0;-1520.0;-57.0;3.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni hrana okna px 377 -> -(377-134.5)*6.034;Karoserie.csv
+Sklo_dveri_predni_P;Skla;xmin;-1463.0;-1520.0;-57.0;3.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni hrana okna px 377 -> -(377-134.5)*6.034;Karoserie.csv
+Sklo_dveri_zadni_L;Skla;xmax;-1584.0;-1610.0;-26.0;1.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni hrana okna px 397;Karoserie.csv
+Sklo_dveri_zadni_P;Skla;xmax;-1584.0;-1610.0;-26.0;1.6;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni hrana okna px 397;Karoserie.csv
+Sklo_dveri_zadni_L;Skla;xmin;-2314.0;-2300.0;14.0;-0.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni dolni roh okna px 518;Karoserie.csv
+Sklo_dveri_zadni_P;Skla;xmin;-2314.0;-2300.0;14.0;-0.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni dolni roh okna px 518;Karoserie.csv
+Sklo_dveri_zadni_L;Skla;zmax;1389.0;1381.7;-7.3;-0.5;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana okna px 12.8;Karoserie.csv
+Sklo_dveri_zadni_P;Skla;zmax;1389.0;1380.0;-9.0;-0.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana okna px 12.8;Karoserie.csv
+Sklo_bocni_zadni_L;Skla;xmax;-2266.0;-2440.0;-174.0;7.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni horni roh px 510;Karoserie.csv
+Sklo_bocni_zadni_P;Skla;xmax;-2266.0;-2440.0;-174.0;7.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni horni roh px 510;Karoserie.csv
+Sklo_bocni_zadni_L;Skla;xmin;-2960.0;-3000.0;-40.0;1.4;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni roh px 625;Karoserie.csv
+Sklo_bocni_zadni_P;Skla;xmin;-2960.0;-3000.0;-40.0;1.4;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni roh px 625;Karoserie.csv
+Sklo_bocni_zadni_L;Skla;zmin;1050.0;990.0;-60.0;-5.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 69;Karoserie.csv
+Sklo_bocni_zadni_P;Skla;zmin;1050.0;988.3;-61.7;-5.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 69;Karoserie.csv
+Sklo_bocni_zadni_L;Skla;zmax;1343.0;1371.7;28.7;2.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni roh px 20.5;Karoserie.csv
+Sklo_bocni_zadni_P;Skla;zmax;1343.0;1370.0;27.0;2.0;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni roh px 20.5;Karoserie.csv
+Svetlomet_L;Osvetleni;zmin;631.0;560.0;-71.0;-11.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 138.5 -> (243-138.5)*6.034;Karoserie.csv
+Svetlomet_P;Osvetleni;zmin;631.0;560.0;-71.0;-11.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 138.5 -> (243-138.5)*6.034;Karoserie.csv
+Svetlomet_L;Osvetleni;zmax;784.0;680.0;-104.0;-13.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana px 113;Karoserie.csv
+Svetlomet_P;Osvetleni;zmax;784.0;680.0;-104.0;-13.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana px 113;Karoserie.csv
+Svetlomet_L;Osvetleni;xmax;681.0;750.0;69.0;10.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni bod px 21.6 -> (134.5-21.6)*6.034;Karoserie.csv
+Svetlomet_P;Osvetleni;xmax;681.0;750.0;69.0;10.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: predni bod px 21.6 -> (134.5-21.6)*6.034;Karoserie.csv
+Svetlomet_L;Osvetleni;ymin;288.0;320.0;32.0;11.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: vnitrni okraj px 207.6, osa px 159.6, 5.99 mm/px (kota 1676 = 280 px);Karoserie.csv
+Svetlomet_L;Osvetleni;ymax;599.0;720.0;121.0;20.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: hranice se smerovkou px 259.6;Karoserie.csv
+Svetlomet_P;Osvetleni;ymax;-288.0;-320.0;-32.0;11.1;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp (zrcadlove);Karoserie.csv
+Svetlomet_P;Osvetleni;ymin;-599.0;-720.0;-121.0;20.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp (zrcadlove);Karoserie.csv
+Smerovka_predni_L;Osvetleni;ymax;745.0;790.0;45.0;6.0;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: vnejsi okraj px 284;Karoserie.csv
+Smerovka_predni_P;Osvetleni;ymin;-745.0;-790.0;-45.0;6.0;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp (zrcadlove);Karoserie.csv
+Smerovka_predni_L;Osvetleni;xmin;464.0;630.0;166.0;35.8;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni konec px 57.6;Karoserie.csv
+Smerovka_predni_P;Osvetleni;xmin;464.0;630.0;166.0;35.8;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni konec px 57.6;Karoserie.csv
+Opakovac_smerovky_L;Osvetleni;cx;-356.0;300.0;656.0;-184.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 188..199 -> -(193.5-134.5)*6.034;Karoserie.csv
+Opakovac_smerovky_P;Osvetleni;cx;-356.0;300.0;656.0;-184.3;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 188..199 -> -(193.5-134.5)*6.034;Karoserie.csv
+Opakovac_smerovky_L;Osvetleni;cz;746.0;620.0;-126.0;-16.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 116..122.5;Karoserie.csv
+Opakovac_smerovky_P;Osvetleni;cz;746.0;620.0;-126.0;-16.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 116..122.5;Karoserie.csv
+Svetlo_zadni_L;Osvetleni;zmin;709.0;720.0;11.0;1.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 125.5;Karoserie.csv
+Svetlo_zadni_P;Osvetleni;zmin;709.0;720.0;11.0;1.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: spodni hrana px 125.5;Karoserie.csv
+Svetlo_zadni_L;Osvetleni;zmax;871.0;960.0;89.0;10.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana px 98.7;Karoserie.csv
+Svetlo_zadni_P;Osvetleni;zmax;871.0;960.0;89.0;10.2;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni hrana px 98.7;Karoserie.csv
+Svetlo_zadni_L;Osvetleni;xmin;-3277.0;-3340.0;-63.0;1.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 677.6;Karoserie.csv
+Svetlo_zadni_P;Osvetleni;xmin;-3277.0;-3340.0;-63.0;1.9;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: px 677.6;Karoserie.csv
+Svetlo_zadni_L;Osvetleni;ymin;507.0;520.0;13.0;2.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: vnitrni okraj px 481.5, osa px 566.5, 5.968 mm/px;Karoserie.csv
+Svetlo_zadni_P;Osvetleni;ymax;-507.0;-520.0;-13.0;2.6;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp (zrcadlove);Karoserie.csv
+Volant;Interier;dy;380.0;398.0;18.0;4.7;ODCHYLKA;https://www.zr.ru/archive/zr/2000/09/profilaktika ('barankoj 2110 diametrom 380 mm');Karoserie.csv
+Sedadlo_ridic_oprerka;Interier;cy;377.0;370.0;-7.0;-1.9;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: opierky v prednim pohledu px 199.5..243 a 71..120, prumer obou stran;Karoserie.csv
+Sedadlo_spolujezdec_oprerka;Interier;cy;-377.0;-370.0;7.0;-1.9;OK;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp (zrcadlove);Karoserie.csv
+Sedadlo_ridic_oprerka;Interier;xmin;-1685.0;-1932.6;-247.6;14.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni okraj opierky v okne px 413.8;Karoserie.csv
+Sedadlo_spolujezdec_oprerka;Interier;xmin;-1685.0;-1932.6;-247.6;14.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp (stejna poloha);Karoserie.csv
+Sedadlo_ridic_oprerka;Interier;zmax;1195.0;1287.3;92.3;7.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni okraj px 45;Karoserie.csv
+Sedadlo_spolujezdec_oprerka;Interier;zmax;1195.0;1287.3;92.3;7.7;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni okraj px 45;Karoserie.csv
+Zadni_lavice_oprerky;;xmin;-2507.0;;;;CHYBI_V_MODELU;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni opierka v bocnim okenku px 550;Karoserie.csv
+Zadni_lavice_oprerky;;zmax;1255.0;;;;CHYBI_V_MODELU;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: horni okraj px 35;Karoserie.csv
+Zadni_lavice_oprerky;;dy;943.0;;;;CHYBI_V_MODELU;vypocet z https://www.vazbook.ru/img/vaz_2110/1943.webp: zadni pohled px 487..645 * 5.968;Karoserie.csv
+Bocnice_zadni_L;Karoserie;xmax;-2088.0;-2120.0;-32.0;1.5;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara zadnich dveri u prahu px 480.6 -> -(480.6-134.5)*6.034;Karoserie.csv
+Bocnice_zadni_P;Karoserie;xmax;-2088.0;-2120.0;-32.0;1.5;ODCHYLKA;vypocet z https://www.vazbook.ru/img/vaz_2110/1942.webp: zadni spara zadnich dveri u prahu px 480.6 -> -(480.6-134.5)*6.034;Karoserie.csv

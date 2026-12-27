@@ -1,0 +1,5 @@
+# The owner's own data and the uncleaned originals
+soukrome/
+
+*.blend1
+__pycache__/
