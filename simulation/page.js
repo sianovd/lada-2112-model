@@ -505,7 +505,7 @@
   let nR = 0, nV = 0;
   function dash() {
     const [x, w, h] = fit($('#dash')), R = h * .47, r = h * .27;
-    nR += (car.tach - nR) * .3; nV += (Math.abs(car.kmh) - nV) * .3;
+    nR += ((car.tach || 0) - nR) * .3; nV += (Math.abs(car.kmh) - nV) * .3;
     x.fillStyle = '#0a0b0b'; x.beginPath(); x.roundRect(0, 0, w, h, 16); x.fill();
     dial(x, R + 6, h / 2, R, nV, 200, 20, v => v % 40 ? '' : v, 'km/h', PI * .75, PI * 2.25);
     dial(x, w - R - 6, h / 2, R, nR / 1000, 8, 1, v => v, '×1000/min', PI * .75, PI * 2.25);

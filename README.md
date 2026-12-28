@@ -4,7 +4,12 @@ A Blender model of a VAZ/Lada 2112 (five-door hatchback, type VAZ-21122 with the
 engine, Bosch MP7.0, Euro 3), split into systems and named parts, to show what is where in the car and what
 tends to fail.
 
-![Assembled model](renders/assembly.png)
+| With the body on | See-through, coloured by system |
+| --- | --- |
+| ![Lada 2112 with an opaque body](renders/showcase_opaque.png) | ![Lada 2112 with a see-through body](renders/showcase_see_through.png) |
+
+**[Run the simulation in your browser](https://sianovd.github.io/lada-2112-model/simulation/)** – start the engine, drive, slow time
+down and look inside. Nothing to install; the page is in Czech and downloads about 8 MB.
 
 - `lada2112.blend` – the assembled car. Open it in Blender (made with 5.x).
 - Every object carries custom properties: `system`, `level` (how exact it is), `source` (where the
@@ -13,7 +18,7 @@ tends to fail.
 - [STATUS.md](STATUS.md) – what is modelled, from which source and how well; details per group in `status/`.
 - [IMMOBILISER.md](IMMOBILISER.md) – how the APS-4 immobiliser works, why it cuts the diagnostic line, and how to
   restore that line step by step; the scene is `immobiliser_repair.blend`.
-- `simulation/` – an interactive page: start the engine, drive, slow time down and look inside. See
+- `simulation/` – the source of the simulation page. See
   [simulation/SOURCES.md](simulation/SOURCES.md) for what it is based on.
 - `reference/` – sourced dimensions; `measurements/` – the model measured against them.
 
@@ -31,6 +36,7 @@ blender -b --factory-startup --python scripts/Body_L3.py
 blender -b --factory-startup --python scripts/assemble.py
 blender -b lada2112.blend --python scripts/measure.py
 blender -b lada2112.blend --python simulation/export_model.py
+blender -b lada2112.blend --python scripts/showcase.py
 node simulation/check.js
 ```
 
