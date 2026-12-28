@@ -43,6 +43,7 @@ SYSTEMS = {
     "Steering":           (0.40, 0.60, 0.20, 1.0),
     "Wheels":             (0.08, 0.08, 0.08, 1.0),
     "Lighting":        (1.00, 0.95, 0.80, 1.0),
+    "Immobiliser":     (0.10, 0.75, 0.95, 1.0),  # immobiliser, ECU, relays, diagnostic socket and their wiring
 }
 
 

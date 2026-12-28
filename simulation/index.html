@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Moje Lada zevnitř</title>
+<meta name="description" content="Interaktivní 3D simulace: jak funguje Lada 2112 s osmiventilovým motorem 1.5, od klíčku a pedálu až ke kolům a výfuku.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141b1a;--deep:#0c1110;--line:#2f3b39;--ink:#eef4f1;--soft:#aebbb7;--red:#ff7a1a;--c1:#4f9bf0;--c2:#ef6d5a;--c3:#1fbf8f;--c4:#d9a514}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 360px}
+header{grid-column:1/-1;display:flex;gap:6px 18px;align-items:center;padding:8px 16px;background:var(--deep);flex-wrap:wrap}
+h1{font:600 21px/1.1 "Barlow Semi Condensed",sans-serif;margin:0}
+.row{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+button,select{font:500 15px/1 Barlow,system-ui,sans-serif;color:var(--ink);background:#23302d;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;flex:none;touch-action:manipulation}
+button:hover{background:#2f403c}
+button[aria-pressed=true]{background:var(--ink);color:#141414}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#top,#stage{height:100%}
+#stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3a4744,#18201f 75%)}
+#stage canvas.gl{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:var(--bg)}
+#load progress{width:240px;accent-color:var(--red)}
+#layers{position:absolute;left:12px;top:12px;display:grid;gap:4px;justify-items:start}
+#layers label,.opt{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 10px 0 8px;border-radius:8px;background:rgba(16,16,17,.78);font-size:14px;cursor:pointer}
+#layers i{width:12px;height:12px;border-radius:50%;flex:none}
+#layers input{accent-color:#f4f2ef;width:18px;height:18px;margin:0}
+#see{position:absolute;left:12px;bottom:12px;display:grid;gap:4px;font-size:14px}
+#see label{display:grid;grid-template-columns:96px 120px;gap:8px;align-items:center;background:rgba(16,16,17,.78);border-radius:8px;padding:4px 10px;min-height:32px}
+input[type=range]{accent-color:var(--red);width:100%;height:24px;margin:0}
+#tag{position:absolute;pointer-events:none;background:var(--ink);color:#141414;border-radius:6px;padding:4px 9px;font-size:14px;display:none;max-width:240px}
+aside{overflow:auto;padding:14px 16px 20px;background:var(--bg);border-left:1px solid var(--line)}
+aside h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 8px}
+aside section:not([hidden])+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+aside p{margin:0 0 8px;color:var(--soft);font-size:15px}
+#chain{list-style:none;margin:0;padding:0}
+#chain li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:5px 0;font-size:15px}
+#chain li b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+#chain li.wait{color:#8d8984}
+#chain li.new{animation:in .5s}
+@keyframes in{from{background:rgba(255,122,26,.4)}}
+canvas.ch{display:block;width:100%;touch-action:pan-y}
+.leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--soft)}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:12px;height:3px;border-radius:2px}
+#cyls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#cyls div{background:#1d2826;border-radius:8px;padding:8px;font-size:14px;line-height:1.3}
+#cyls b{display:flex;align-items:center;gap:6px;font-size:16px}#cyls i{width:10px;height:10px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:5px 0;border-top:1px solid #26312f;vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+#part h2{margin-right:40px}#part{position:relative}#part button{position:absolute;right:0;top:-8px}
+#live{font-size:17px;font-weight:600;color:var(--ink)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+footer{grid-column:1/-1;display:flex;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--deep);padding:8px 16px;flex-wrap:wrap}
+#dash{width:372px;height:132px;flex:none}
+.pedals{display:flex;gap:8px;align-items:end}
+.pedal{width:74px;height:104px;border-radius:10px 10px 16px 16px;background:repeating-linear-gradient(#29292b 0 9px,#3a3a3d 9px 13px);padding:0;position:relative;font-size:14px;user-select:none;-webkit-user-select:none;transition:transform .08s;transform-origin:50% 0;touch-action:none}
+.pedal span{position:absolute;inset:auto 0 8px;text-shadow:0 1px 3px #000}
+.pedal.on{transform:perspective(200px) rotateX(-24deg);background:repeating-linear-gradient(#8a4310 0 9px,#b85a16 9px 13px)}
+.ctl{display:grid;gap:6px}
+.ctl small{color:var(--soft);font-size:14px}
+#key[aria-pressed=true]{background:var(--red);color:#1a0d02}
+#pBad{border-left:3px solid var(--red);padding-left:10px;color:var(--ink)}#pBad[hidden],#say[hidden]{display:none}
+#say{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#141414;border-radius:8px;padding:8px 14px;font-size:15px;max-width:90%}
+#chT{min-height:22px}
+.wrap{flex-wrap:wrap}.warn{background:var(--red);color:#1a0d02}.warn:hover{background:#ff8f3f}
+#faults h3{font:600 15px/1.2 Barlow,sans-serif;color:var(--soft);margin:14px 0 6px}
+.flt{margin-bottom:4px;border-radius:8px;background:#1d2826}
+.fh{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;line-height:1.2;padding:0 12px}.fh b{margin-left:auto;font-weight:500;font-size:14px;color:var(--red)}
+.fh i{width:10px;height:10px;border-radius:50%;background:#465652;flex:none}.fh i.on{background:var(--red)}
+.fb{padding:6px 12px 10px}.fb .row{margin-bottom:8px}.fb .row button{background:#2c3b38}.fb .row button[aria-pressed=true]{background:var(--ink)}
+.fb h4{font:600 15px/1.2 Barlow,sans-serif;margin:12px 0 3px}.fb .fl{color:var(--ink);font-weight:600;min-height:44px}.fs{display:block;font-size:15px}.fb .note{border-left:3px solid var(--line);padding-left:10px;margin-top:12px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:8px 0;align-items:end}.sel label{display:grid;gap:3px;font-size:14px;color:var(--soft)}.sel select{width:100%;padding:0 8px}#more .row{margin-bottom:8px}#trial .row{margin-bottom:8px}#test{min-height:22px;color:var(--ink);font-weight:600}
+#fNone[hidden]{display:none}
+.clean #layers,.clean #see{display:none}
+#chain{min-height:120px}
+#bar{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;left:170px;pointer-events:none}#bar button{pointer-events:auto}
+@media(max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 300px}#dash{width:300px;height:108px}}
+@media(max-width:1180px){footer>.ctl:last-child{display:flex;flex-wrap:wrap;gap:6px 24px}}
+@media(max-width:820px){
+ body{overflow:auto}#app{height:auto;display:flex;flex-direction:column}footer{order:3}aside{order:4}#top{height:auto}#stage{height:44vh;min-height:300px}
+ #top{position:sticky;top:0;z-index:2}footer{padding:8px 10px;gap:8px 10px;justify-content:center}footer>.ctl:first-child{display:flex}
+ aside{border:0;overflow:visible}#dash{width:270px;height:96px}.pedal{height:80px;width:62px}
+ #part{position:fixed;left:0;right:0;bottom:0;z-index:3;max-height:42vh;overflow:auto;background:var(--deep);border-top:2px solid var(--red);padding:12px 14px;margin:0}
+ #faults{scroll-margin-top:max(44vh,300px)}#bar{flex-direction:column;align-items:flex-end;left:auto;gap:5px}#bar button{min-height:40px;padding:0 11px;font-size:14px}
+ #layers{gap:3px}#layers label{font-size:13px;min-height:28px}#see{display:none}header{padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){#chain li.new{animation:none}.pedal{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>Moje Lada zevnitř</h1><div class="row" id="views" role="group" aria-label="Pohled"></div></header>
+<div id="top"><div id="stage">
+  <div id="layers" role="group" aria-label="Co ukázat"></div>
+  <div id="bar"></div>
+  <div id="see">
+    <label>Karoserie<input type="range" id="oBody" min="0" max="1" step=".02" value=".1"></label>
+    <label>Skříně motoru<input type="range" id="oCase" min="0" max="1" step=".02" value=".14"></label>
+    <label>Ostatní díly<input type="range" id="oRest" min="0" max="1" step=".02" value="1"></label>
+  </div>
+  <div id="tag"></div>
+  <div id="say" role="status" hidden></div>
+  <div id="load"><strong>Skládám auto</strong><progress id="prog" max="100" value="5"></progress></div>
+</div></div>
+<aside>
+  <section id="part" hidden><h2 id="pName"></h2><button id="pClose" aria-label="Zavřít popis dílu">Zavřít</button><p id="pText"></p><p id="live"></p><p id="pSrc"></p><p id="pBad" hidden></p></section>
+  <section id="faults"><h2>Závady</h2><p>Vyber závadu a zapni ji. Auto se pak chová podle výpočtu, ne podle nahrané ukázky. Můžeš jich zapnout i víc najednou.</p><button id="fNone" hidden>Opravit všechno</button><div id="fList"></div></section>
+  <section id="more"><h2>Volant, brzdy a silnice</h2>
+    <p id="steerV">Volant rovně</p><div class="row"><input type="range" id="steer" min="-1" max="1" step=".01" value="0" aria-label="Volant"><button id="straight">Rovně</button></div>
+    <div class="row wrap"><button id="hand" aria-pressed="false">Ruční brzda</button><button id="bump">Přejet hrbol</button></div><p id="brV"></p>
+    <div class="sel"><label>Silnice<select id="s_slope"><option value="0">Rovina</option><option value="8">Do kopce 8 %</option><option value="16">Do kopce 16 %</option><option value="-8">Z kopce 8 %</option></select></label><label>Kufr<select id="s_cargo"><option value="0">Prázdný</option><option value="300">Naložený, 300 kg</option></select></label><label>Světla<select id="s_lamps"><option value="0">Zhasnutá</option><option value="1">Obrysová</option><option value="2">Potkávací</option><option value="3">Dálková</option></select></label><label>Blinkry<select id="s_blink"><option value="0">Vypnuté</option><option value="1">Vlevo</option><option value="2">Vpravo</option><option value="3">Výstražné</option></select></label><label>Stěrače<select id="s_wip"><option value="0">Vypnuté</option><option value="1">Pomalu</option><option value="2">Rychle</option></select></label><label>Větrák topení<select id="s_blower"><option value="0">Vypnutý</option><option value="1">Slabě</option><option value="2">Středně</option><option value="3">Naplno</option></select></label><label>Teplota topení<input type="range" id="heat" min="0" max="100" value="50"></label></div><p id="heatV"></p></section>
+  <section id="trial"><h2>Zkoušky</h2><p>V autě jsou dva lidé. Při ostrém rozjezdu řidič pouští spojku od 3 500 otáček a řadí rychle, jinak je auto stejné.</p>
+    <div class="row wrap"><button id="tCalm">Klidný rozjezd</button><button id="tBrisk">Ostrý rozjezd</button><button id="tStop">Brzdit ze 100</button><button id="tEnd">Přerušit</button></div><p id="test" role="status"></p><table id="tests"></table></section>
+  <section><h2 id="chT">Co se stane po sešlápnutí</h2><ol id="chain"></ol></section>
+  <section><h2>Čtyři válce právě teď</h2><div id="cyls"></div>
+    <canvas class="ch" id="scope" height="170" role="img" aria-label="Tlak ve válcích podle natočení kliky"></canvas>
+    <p>Tlak ve válci v barech během dvou otáček kliky. Svislá čára je právě teď.</p></section>
+  <section><h2>Posledních 10 sekund</h2><canvas class="ch" id="trend" height="300" role="img" aria-label="Průběh plynu, nasávaného vzduchu, tlaku v sání, momentu a otáček"></canvas></section>
+  <section><h2>Živé hodnoty</h2><table id="vals"></table></section>
+  <section><details><summary>Jak přesné to je</summary>
+    <p>Výpočet jde krok po kroku podle natočení kliky. Moment, tlak v sání, otáčky i rychlost z něj vycházejí, nejsou předem nahrané.</p>
+    <p><b>Na tvém autě zatím nic změřeno nebylo.</b> Simulace ukazuje zdravé auto tohoto typu podle katalogu a dílenských příruček. Přesnější bude, až se připojí čtečka a zaznamená jízda.</p>
+    <p><b>Naladěno podle katalogu:</b> výpočet dává 56,9 kW při 5 400 ot./min a 114 Nm při 3 000 ot./min, katalog 57,2 kW a 115,7 Nm. Teplý volnoběh vychází na 800 ot./min a 7,7 kg vzduchu za hodinu, příručky uvádějí 760 až 840 ot./min a 6,5 až 11,5 kg/h.</p>
+    <p><b>Kontrola, podle které se neladilo:</b> největší rychlost vychází 168 až 173 km/h (katalog 167), spotřeba mimo město 5,9 l (katalog 5,7) a ve městě 8,6 l (katalog 10). Pružné zrychlení na čtyřku ze 60 na 100 km/h trvá 14,1 s, časopis Za ruljom naměřil u osmiventilové 2110 14,2 až 14,4 s. Na 100 km/h se auto s jedním řidičem dostane za 13,2 s, když se rozjíždí a řadí jako při zkoušce, a za 15,0 s, když řadí samo a klidně. Katalogy uvádějí 12,5 a 14 s.</p>
+    <p><b>Odhad:</b> předstih v jednotce, časování vaček (je z příbuzného motoru 2108), tření, setrvačnost, odpor vzduchu, teplota sepnutí ventilátoru, stálý převod 3,7 ztráty tepla ve výfuku, síla čerpadla, odpor staré baterie a tvar vnitřku motoru a převodovky. U podvozku také přilnavost pneumatik, tuhost pružin a tlumičů, síla posilovače, tlaky regulátoru, síla ruční brzdy a proudy spotřebičů.</p>
+    <p>Auto nemá ABS, posilovač řízení ani klimatizaci. Řidič v simulaci volantem sám nevyrovnává, když auto při brzdění táhne do strany.</p>
+    <p>Rychlost teček v potrubí je při plné rychlosti zpomalená, aby byly vidět. Bez zapnuté závady je motor zdravý.</p></details></section>
+</aside>
+<footer>
+  <div class="ctl"><button id="key" aria-pressed="false">Nastartovat</button><button id="cold" aria-pressed="false">Studený motor</button></div>
+  <div class="pedals"><button class="pedal" id="brake" aria-label="Brzda, držet"><span>Brzda</span></button><button class="pedal" id="gas" aria-label="Plyn, držet"><span>Plyn</span></button>
+    <div class="ctl" style="width:128px"><button id="floor" aria-pressed="false">Plyn na podlahu</button><small id="gasV">Plyn 0 %</small><input type="range" id="gasR" min="0" max="100" value="0" aria-label="Plyn v procentech"></div></div>
+  <canvas id="dash" role="img" aria-label="Přístrojovka"></canvas>
+  <div class="ctl"><div class="row" id="gears" role="group" aria-label="Převod"></div><div class="row" id="speeds" role="group" aria-label="Rychlost času"></div></div>
+</footer>
+</div>
+<script src="systems.js"></script>
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="parts.js"></script>
+<script src="faults.js"></script>
+<script src="chassis.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

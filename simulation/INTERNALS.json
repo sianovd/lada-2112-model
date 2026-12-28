@@ -1,0 +1,1350 @@
+{
+ "about": "Moving parts of parts/Internals_L3.blend for the browser simulation. Metres, car coordinates (X forward, Y left, Z up). Made by scripts/Internals_L3.py, do not edit.",
+ "status": "FINAL: geometry built and checked",
+ "conventions": {
+  "rest": "mesh = rest shape in car coordinates (piston at TDC, rod straight, valve closed, crank angle 0, neutral). Objects carry the property Engine_internals; export their mesh WITHOUT matrix_world and pose them yourself. Parts from Powertrain_L3 have no such property: export them with matrix_world, that is their rest pose too.",
+  "sign": "positive angle = right-hand rotation about +Y (Z turns towards +X) = clockwise seen from the belt end (car's right)",
+  "rest_crank_deg": 0,
+  "crank_0": "cylinder 1 at firing TDC",
+  "difference_to_logan": "the engine leans 7.5 deg: pistons and valves move along `up`, NOT along Z; one valve per object; no rockers; cylinder 1 is at the belt end (car's right, -Y); flat tappets, so use the lift curve below"
+ },
+ "up": [
+  0.130526,
+  0.0,
+  0.991445
+ ],
+ "tilt_deg": 7.5,
+ "engine": {
+  "bore": 0.082,
+  "stroke": 0.071,
+  "crank_radius": 0.0355,
+  "rod": 0.121,
+  "pin_to_crown": 0.038,
+  "compression_ratio": 9.9,
+  "chamber_m3": 4.2129e-05,
+  "displacement_m3": 0.001499809,
+  "firing_order": [
+   1,
+   3,
+   4,
+   2
+  ],
+  "offset_deg": [
+   0.0,
+   540.0,
+   180.0,
+   360.0
+  ],
+  "offset_meaning": "crank angle at which cylinder i has its firing TDC; local angle = (crank - offset) mod 720: 0-180 power, 180-360 exhaust, 360-540 intake, 540-720 compression",
+  "sources": [
+   "bore 82, stroke 71: https://www.vazbook.ru/en/10/2110/main/tech/dvigatel-2111 and drive2.ru/b/799063 (21083)",
+   "rod length 121 mm for 2108/21081/21083: https://www.drive2.ru/b/799063/ (2111 shares the rod: general knowledge)",
+   "compression ratio 9.9: https://www.vazbook.ru/en/10/2110/main/tech/dvigatel-2111 (other sources 9.8)",
+   "1-3-4-2: https://vazbook.ru/en/09/2109/main/system/ustroystvo-dvigatelya-avtomobilya",
+   "chamber 79 x 48 mm, piston pockets 3.85/4.0 mm: https://www.zr.ru/archive/zr/2005/03/vybirai; depth calculated from the compression ratio"
+  ]
+ },
+ "axes": {
+  "crank": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.2,
+    -0.0475,
+    0.38
+   ],
+   "speed": 1
+  },
+  "cam": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.24879,
+    -0.0475,
+    0.74677
+   ],
+   "speed": 0.5
+  },
+  "water_pump": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.13436,
+    -0.0475,
+    0.50968
+   ],
+   "speed": 0.95,
+   "teeth": "19 / 20"
+  },
+  "tensioner": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.12028,
+    -0.0475,
+    0.63257
+   ],
+   "speed": -1.1667,
+   "note": "rubs the back of the belt: turns the other way; 19 x 9.525 mm per crank turn round 155 mm"
+  },
+  "oil_pump_outer": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.19941,
+    -0.0475,
+    0.37554
+   ],
+   "speed": 0.8
+  },
+  "input": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.2,
+    -0.03,
+    0.38
+   ],
+   "speed": "crank when the clutch is closed"
+  },
+  "output": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.125,
+    -0.03,
+    0.33
+   ]
+  },
+  "idler": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.20513,
+    -0.03,
+    0.33872
+   ]
+  },
+  "diff": {
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.03,
+    -0.03,
+    0.315
+   ]
+  },
+  "throttle": {
+   "origin": [
+    0.078,
+    -0.042,
+    0.858
+   ],
+   "dir": [
+    0.90743,
+    0.4202,
+    0.0
+   ],
+   "bore_dir": [
+    -0.4202,
+    0.90743,
+    0.0
+   ],
+   "open_deg": 85,
+   "sign": "either way; closed = across the bore"
+  },
+  "release_fork": {
+   "origin": [
+    0.142,
+    0.128,
+    0.38
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "press_deg": 8
+  }
+ },
+ "cylinders": [
+  {
+   "n": 1,
+   "y": -0.2918,
+   "offset_deg": 0.0,
+   "pin_tdc": [
+    0.22043,
+    -0.2918,
+    0.53516
+   ],
+   "crown_tdc": [
+    0.22539,
+    -0.2918,
+    0.57284
+   ],
+   "crank_centre": [
+    0.2,
+    -0.2918,
+    0.38
+   ],
+   "head_face": [
+    0.22566,
+    -0.2918,
+    0.57492
+   ],
+   "spark": [
+    0.25494,
+    -0.2918,
+    0.5751
+   ],
+   "valve_face": {
+    "intake": [
+     0.22701,
+     -0.2695,
+     0.58129
+    ],
+    "exhaust": [
+     0.22701,
+     -0.3135,
+     0.58129
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "y": -0.2028,
+   "offset_deg": 540.0,
+   "pin_tdc": [
+    0.22043,
+    -0.2028,
+    0.53516
+   ],
+   "crown_tdc": [
+    0.22539,
+    -0.2028,
+    0.57284
+   ],
+   "crank_centre": [
+    0.2,
+    -0.2028,
+    0.38
+   ],
+   "head_face": [
+    0.22566,
+    -0.2028,
+    0.57492
+   ],
+   "spark": [
+    0.25494,
+    -0.2028,
+    0.5751
+   ],
+   "valve_face": {
+    "intake": [
+     0.22701,
+     -0.2245,
+     0.58129
+    ],
+    "exhaust": [
+     0.22701,
+     -0.1805,
+     0.58129
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "y": -0.1138,
+   "offset_deg": 180.0,
+   "pin_tdc": [
+    0.22043,
+    -0.1138,
+    0.53516
+   ],
+   "crown_tdc": [
+    0.22539,
+    -0.1138,
+    0.57284
+   ],
+   "crank_centre": [
+    0.2,
+    -0.1138,
+    0.38
+   ],
+   "head_face": [
+    0.22566,
+    -0.1138,
+    0.57492
+   ],
+   "spark": [
+    0.25494,
+    -0.1138,
+    0.5751
+   ],
+   "valve_face": {
+    "intake": [
+     0.22701,
+     -0.0915,
+     0.58129
+    ],
+    "exhaust": [
+     0.22701,
+     -0.1355,
+     0.58129
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "y": -0.0248,
+   "offset_deg": 360.0,
+   "pin_tdc": [
+    0.22043,
+    -0.0248,
+    0.53516
+   ],
+   "crown_tdc": [
+    0.22539,
+    -0.0248,
+    0.57284
+   ],
+   "crank_centre": [
+    0.2,
+    -0.0248,
+    0.38
+   ],
+   "head_face": [
+    0.22566,
+    -0.0248,
+    0.57492
+   ],
+   "spark": [
+    0.25494,
+    -0.0248,
+    0.5751
+   ],
+   "valve_face": {
+    "intake": [
+     0.22701,
+     -0.0465,
+     0.58129
+    ],
+    "exhaust": [
+     0.22701,
+     -0.0025,
+     0.58129
+    ]
+   }
+  }
+ ],
+ "valves": {
+  "intake": {
+   "open_deg": 327.0,
+   "close_deg": 619.0,
+   "peak_deg": 473.0,
+   "duration_deg": 292.0,
+   "lift": 0.0096,
+   "head_radius": 0.0185,
+   "clearance": 0.0002,
+   "count_per_cylinder": 1,
+   "curve": {
+    "accel_rad": 0.5286,
+    "nose_rad": 0.64815,
+    "half_rad": 1.27409,
+    "v": 0.014,
+    "nose": 0.0216
+   },
+   "table_deg_from_peak": [
+    0.0,
+    4.562,
+    9.125,
+    13.688,
+    18.25,
+    22.812,
+    27.375,
+    31.938,
+    36.5,
+    41.062,
+    45.625,
+    50.188,
+    54.75,
+    59.312,
+    63.875,
+    68.438,
+    73.0,
+    77.562,
+    82.125,
+    86.688,
+    91.25,
+    95.812,
+    100.375,
+    104.938,
+    109.5,
+    114.062,
+    118.625,
+    123.188,
+    127.75,
+    132.312,
+    136.875,
+    141.438,
+    146.0
+   ],
+   "table_lift": [
+    0.0096,
+    0.009583,
+    0.009532,
+    0.009446,
+    0.009326,
+    0.009172,
+    0.008984,
+    0.008761,
+    0.008504,
+    0.008213,
+    0.007888,
+    0.007528,
+    0.007135,
+    0.006707,
+    0.006244,
+    0.005748,
+    0.005217,
+    0.004661,
+    0.004104,
+    0.003548,
+    0.003023,
+    0.00254,
+    0.002099,
+    0.0017,
+    0.001344,
+    0.001029,
+    0.000756,
+    0.000525,
+    0.000336,
+    0.000189,
+    8.4e-05,
+    2.1e-05,
+    0.0
+   ]
+  },
+  "exhaust": {
+   "open_deg": 133.0,
+   "close_deg": 377.0,
+   "peak_deg": 255.0,
+   "duration_deg": 244.0,
+   "lift": 0.0093,
+   "head_radius": 0.01575,
+   "clearance": 0.00035,
+   "count_per_cylinder": 1,
+   "curve": {
+    "accel_rad": 0.16579,
+    "nose_rad": 0.68075,
+    "half_rad": 1.06465,
+    "v": 0.0145,
+    "nose": 0.0213
+   },
+   "table_deg_from_peak": [
+    0.0,
+    3.812,
+    7.625,
+    11.438,
+    15.25,
+    19.062,
+    22.875,
+    26.688,
+    30.5,
+    34.312,
+    38.125,
+    41.938,
+    45.75,
+    49.562,
+    53.375,
+    57.188,
+    61.0,
+    64.812,
+    68.625,
+    72.438,
+    76.25,
+    80.062,
+    83.875,
+    87.688,
+    91.5,
+    95.312,
+    99.125,
+    102.938,
+    106.75,
+    110.562,
+    114.375,
+    118.188,
+    122.0
+   ],
+   "table_lift": [
+    0.0093,
+    0.009288,
+    0.009253,
+    0.009194,
+    0.009111,
+    0.009005,
+    0.008876,
+    0.008722,
+    0.008546,
+    0.008345,
+    0.008121,
+    0.007874,
+    0.007602,
+    0.007308,
+    0.006989,
+    0.006648,
+    0.006282,
+    0.005893,
+    0.00548,
+    0.005044,
+    0.004585,
+    0.004105,
+    0.003622,
+    0.00314,
+    0.002657,
+    0.002175,
+    0.001693,
+    0.00121,
+    0.000774,
+    0.000436,
+    0.000194,
+    4.8e-05,
+    0.0
+   ]
+  }
+ },
+ "valve_lift_js": "function lift(v,local){let x=Math.abs(((local-v.peak_deg+1080)%720-360)*Math.PI/360),c=v.curve;if(x>=c.half_rad)return 0;if(x<=c.nose_rad)return v.lift-c.nose*x*x/2;if(x<=c.half_rad-c.accel_rad)return v.lift-c.v*c.nose_rad/2-c.v*(x-c.nose_rad);return c.v/c.accel_rad*(c.half_rad-x)**2/2}",
+ "valve_sources": [
+  "33 BTDC / 79 ABDC, 47 BBDC / 17 ATDC: https://www.vazbook.ru/en/09/2109/power/engine/mehanizm-gazoraspredeleniya-i-golovka-cilindrov (2108 family; the camshaft 2110 of the 2111 has more lift, its own angles were not found)",
+  "camshaft 2110-1006015: 9.6 intake, 9.3 exhaust: https://www.zr.ru/archive/zr/1999/05/nie-pierieputai-dietali; 9.6 also in https://www.zr.ru/content/articles/11112-vybiraj/",
+  "intake 37 mm: vazbook.ru 2109 page above; exhaust 31.5, stem 8, tappet 35.3, camshaft journal 24.9 mm: https://www.vazbook.ru/en/Oka/1111/main/system/gazoraspredelitelnyy-mehanizm (Oka = half of the 2108 engine)",
+  "shape of the curve between those points: estimate"
+ ],
+ "interference": {
+  "engine": "non-interference",
+  "source": "pockets in the piston keep the valves off when the belt snaps: https://www.drive2.ru/b/1291773/ (21083), valves of the former 2111 stay whole: https://www.drive2.ru/b/3249066/ . Owners' texts, not a factory statement"
+ },
+ "poses": {
+  "crank": "rotate about axes.crank by crank angle",
+  "cam": "rotate about axes.cam by crank/2",
+  "pis<i>": "translate by -drop(local) along up; drop(a) = r + L - r cos a - sqrt(L^2 - r^2 sin^2 a)",
+  "rod<i>": "rotate about +Y through cylinders[i].pin_tdc by -asin(r sin(local) / L), then translate like the piston",
+  "val<kind><i>": "translate by -lift along up",
+  "spr<kind><i>": "scale along up about spring.seat by 1 - lift / spring.length. `up` leans, so this is a shear in car axes: position/quaternion/scale CANNOT hold it. Set the matrix directly (three.js: matrixAutoUpdate = false, matrix = T(seat) * R * S(1,1,k) * R^-1 * T(-seat)) or nest groups",
+  "gear<k>": "rotate about axes.output by -input * driving / driven (always in mesh)",
+  "output": "in gear k: -input * driving / driven; in reverse: +input * 12 / 42; in neutral it follows the wheels",
+  "slv<k>": "turns with the output shaft, slides along Y by shift",
+  "idler": "slides along Y by idler_travel when reverse is chosen, then turns -input * 12 / 20",
+  "diff": "rotate about axes.diff by -output * 17 / 63"
+ },
+ "spring": {
+  "seat": {
+   "intake": [
+    [
+     0.23991,
+     -0.2695,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.2245,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.0915,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.0465,
+     0.67935
+    ]
+   ],
+   "exhaust": [
+    [
+     0.23991,
+     -0.3135,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.1805,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.1355,
+     0.67935
+    ],
+    [
+     0.23991,
+     -0.0025,
+     0.67935
+    ]
+   ]
+  },
+  "length": 0.0385,
+  "note": "estimate (fits the outer parts of Powertrain_L3; not measured)"
+ },
+ "gearbox": {
+  "gears": [
+   {
+    "gear": 1,
+    "driving": 11,
+    "driven": 40,
+    "ratio": 3.6364,
+    "y": 0.215
+   },
+   {
+    "gear": 2,
+    "driving": 20,
+    "driven": 39,
+    "ratio": 1.95,
+    "y": 0.261
+   },
+   {
+    "gear": 3,
+    "driving": 28,
+    "driven": 38,
+    "ratio": 1.3571,
+    "y": 0.276
+   },
+   {
+    "gear": 4,
+    "driving": 34,
+    "driven": 32,
+    "ratio": 0.9412,
+    "y": 0.311
+   },
+   {
+    "gear": 5,
+    "driving": 37,
+    "driven": 29,
+    "ratio": 0.7838,
+    "y": 0.336
+   }
+  ],
+  "reverse": {
+   "teeth": [
+    12,
+    20,
+    42
+   ],
+   "ratio": 3.5,
+   "idler_travel": 0.0215
+  },
+  "final": {
+   "pinion": 17,
+   "ring": 63,
+   "ratio": 3.7059
+  },
+  "sleeves": {
+   "1_2": {
+    "y": 0.238,
+    "shift": {
+     "1": -0.003,
+     "2": 0.003
+    }
+   },
+   "3_4": {
+    "y": 0.2935,
+    "shift": {
+     "3": -0.003,
+     "4": 0.003
+    }
+   },
+   "5": {
+    "y": 0.354,
+    "shift": {
+     "5": -0.003
+    }
+   }
+  },
+  "differential": {
+   "side_gear_teeth": 14,
+   "satellite_teeth": 10,
+   "satellite_axis_dir_rest": [
+    0,
+    0,
+    1
+   ],
+   "centre": [
+    0.03,
+    0.142,
+    0.315
+   ]
+  },
+  "centre_distance": 0.09014,
+  "sources": [
+   "3.636 / 1.95 / 1.357 / 0.941 / 0.784, reverse 3.5: the VAZ-21809 table at https://ladaman.ru/en/Largus/1/transmission/gearbox/korobka-peredach-jh3-jr5-21809-opisanie-konstrukcii; one gear set for all 2108/2110 boxes: https://www.zr.ru/archive/zr/1999/08/nie-pierieputai",
+   "3.7 for box 2110-1700010 of the 2111/2112 engines: https://www.zr.ru/archive/zr/1999/08/nie-pierieputai",
+   "tooth counts: whole numbers that give the ratios (40/11, 39/20, 38/28, 32/34, 29/37, 42/12, 63/17), known from general knowledge, no page found = estimate",
+   "shaft positions, gear widths, spur-like tooth form: estimate"
+  ]
+ },
+ "clutch": {
+  "bearing_travel": -0.008,
+  "bearing_dir": [
+   0,
+   1,
+   0
+  ],
+  "free_play": 0.0024,
+  "note": "pedal down: Release_bearing_clutch moves towards the engine (-Y) and bends the diaphragm fingers; estimate (fits the outer parts of Powertrain_L3; not measured)"
+ },
+ "thermostat": {
+  "open_from_C": 87,
+  "full_C": 102,
+  "lift": 0.008,
+  "dir": [
+   -0.130526,
+   -0.0,
+   -0.991445
+  ],
+  "note": "estimate from general knowledge"
+ },
+ "belt": {
+  "teeth": 111,
+  "pitch": 0.009525,
+  "crank_teeth": 19,
+  "cam_teeth": 38,
+  "source": "111 teeth and 2:1: https://www.vazbook.ru/en/Oka/1111/main/system/gazoraspredelitelnyy-mehanizm (that page says 21 and 42 teeth for the Oka; 19 and 38 are kept from Powertrain_L3, estimate)"
+ },
+ "port_centre_lines": {
+  "Port_intake_1": [
+   [
+    0.14016,
+    -0.2695,
+    0.6824
+   ],
+   [
+    0.15641,
+    -0.2695,
+    0.6789
+   ],
+   [
+    0.17101,
+    -0.2695,
+    0.67437
+   ],
+   [
+    0.18395,
+    -0.2695,
+    0.66881
+   ],
+   [
+    0.19523,
+    -0.2695,
+    0.66222
+   ],
+   [
+    0.20486,
+    -0.2695,
+    0.6546
+   ],
+   [
+    0.21282,
+    -0.2695,
+    0.64595
+   ],
+   [
+    0.21913,
+    -0.2695,
+    0.63627
+   ],
+   [
+    0.22378,
+    -0.2695,
+    0.62556
+   ],
+   [
+    0.22678,
+    -0.2695,
+    0.61382
+   ],
+   [
+    0.22811,
+    -0.2695,
+    0.60105
+   ],
+   [
+    0.22779,
+    -0.2695,
+    0.58724
+   ]
+  ],
+  "Port_intake_2": [
+   [
+    0.14016,
+    -0.2245,
+    0.6824
+   ],
+   [
+    0.15641,
+    -0.2245,
+    0.6789
+   ],
+   [
+    0.17101,
+    -0.2245,
+    0.67437
+   ],
+   [
+    0.18395,
+    -0.2245,
+    0.66881
+   ],
+   [
+    0.19523,
+    -0.2245,
+    0.66222
+   ],
+   [
+    0.20486,
+    -0.2245,
+    0.6546
+   ],
+   [
+    0.21282,
+    -0.2245,
+    0.64595
+   ],
+   [
+    0.21913,
+    -0.2245,
+    0.63627
+   ],
+   [
+    0.22378,
+    -0.2245,
+    0.62556
+   ],
+   [
+    0.22678,
+    -0.2245,
+    0.61382
+   ],
+   [
+    0.22811,
+    -0.2245,
+    0.60105
+   ],
+   [
+    0.22779,
+    -0.2245,
+    0.58724
+   ]
+  ],
+  "Port_intake_3": [
+   [
+    0.14016,
+    -0.0915,
+    0.6824
+   ],
+   [
+    0.15641,
+    -0.0915,
+    0.6789
+   ],
+   [
+    0.17101,
+    -0.0915,
+    0.67437
+   ],
+   [
+    0.18395,
+    -0.0915,
+    0.66881
+   ],
+   [
+    0.19523,
+    -0.0915,
+    0.66222
+   ],
+   [
+    0.20486,
+    -0.0915,
+    0.6546
+   ],
+   [
+    0.21282,
+    -0.0915,
+    0.64595
+   ],
+   [
+    0.21913,
+    -0.0915,
+    0.63627
+   ],
+   [
+    0.22378,
+    -0.0915,
+    0.62556
+   ],
+   [
+    0.22678,
+    -0.0915,
+    0.61382
+   ],
+   [
+    0.22811,
+    -0.0915,
+    0.60105
+   ],
+   [
+    0.22779,
+    -0.0915,
+    0.58724
+   ]
+  ],
+  "Port_intake_4": [
+   [
+    0.14016,
+    -0.0465,
+    0.6824
+   ],
+   [
+    0.15641,
+    -0.0465,
+    0.6789
+   ],
+   [
+    0.17101,
+    -0.0465,
+    0.67437
+   ],
+   [
+    0.18395,
+    -0.0465,
+    0.66881
+   ],
+   [
+    0.19523,
+    -0.0465,
+    0.66222
+   ],
+   [
+    0.20486,
+    -0.0465,
+    0.6546
+   ],
+   [
+    0.21282,
+    -0.0465,
+    0.64595
+   ],
+   [
+    0.21913,
+    -0.0465,
+    0.63627
+   ],
+   [
+    0.22378,
+    -0.0465,
+    0.62556
+   ],
+   [
+    0.22678,
+    -0.0465,
+    0.61382
+   ],
+   [
+    0.22811,
+    -0.0465,
+    0.60105
+   ],
+   [
+    0.22779,
+    -0.0465,
+    0.58724
+   ]
+  ],
+  "Port_exhaust_1": [
+   [
+    0.13233,
+    -0.3135,
+    0.62291
+   ],
+   [
+    0.14878,
+    -0.3135,
+    0.62089
+   ],
+   [
+    0.16367,
+    -0.3135,
+    0.61862
+   ],
+   [
+    0.17701,
+    -0.3135,
+    0.61611
+   ],
+   [
+    0.1888,
+    -0.3135,
+    0.61336
+   ],
+   [
+    0.19903,
+    -0.3135,
+    0.61036
+   ],
+   [
+    0.20771,
+    -0.3135,
+    0.60711
+   ],
+   [
+    0.21483,
+    -0.3135,
+    0.60363
+   ],
+   [
+    0.2204,
+    -0.3135,
+    0.5999
+   ],
+   [
+    0.22442,
+    -0.3135,
+    0.59592
+   ],
+   [
+    0.22688,
+    -0.3135,
+    0.59171
+   ],
+   [
+    0.22779,
+    -0.3135,
+    0.58724
+   ]
+  ],
+  "Port_exhaust_2": [
+   [
+    0.13233,
+    -0.1805,
+    0.62291
+   ],
+   [
+    0.14878,
+    -0.1805,
+    0.62089
+   ],
+   [
+    0.16367,
+    -0.1805,
+    0.61862
+   ],
+   [
+    0.17701,
+    -0.1805,
+    0.61611
+   ],
+   [
+    0.1888,
+    -0.1805,
+    0.61336
+   ],
+   [
+    0.19903,
+    -0.1805,
+    0.61036
+   ],
+   [
+    0.20771,
+    -0.1805,
+    0.60711
+   ],
+   [
+    0.21483,
+    -0.1805,
+    0.60363
+   ],
+   [
+    0.2204,
+    -0.1805,
+    0.5999
+   ],
+   [
+    0.22442,
+    -0.1805,
+    0.59592
+   ],
+   [
+    0.22688,
+    -0.1805,
+    0.59171
+   ],
+   [
+    0.22779,
+    -0.1805,
+    0.58724
+   ]
+  ],
+  "Port_exhaust_3": [
+   [
+    0.13233,
+    -0.1355,
+    0.62291
+   ],
+   [
+    0.14878,
+    -0.1355,
+    0.62089
+   ],
+   [
+    0.16367,
+    -0.1355,
+    0.61862
+   ],
+   [
+    0.17701,
+    -0.1355,
+    0.61611
+   ],
+   [
+    0.1888,
+    -0.1355,
+    0.61336
+   ],
+   [
+    0.19903,
+    -0.1355,
+    0.61036
+   ],
+   [
+    0.20771,
+    -0.1355,
+    0.60711
+   ],
+   [
+    0.21483,
+    -0.1355,
+    0.60363
+   ],
+   [
+    0.2204,
+    -0.1355,
+    0.5999
+   ],
+   [
+    0.22442,
+    -0.1355,
+    0.59592
+   ],
+   [
+    0.22688,
+    -0.1355,
+    0.59171
+   ],
+   [
+    0.22779,
+    -0.1355,
+    0.58724
+   ]
+  ],
+  "Port_exhaust_4": [
+   [
+    0.13233,
+    -0.0025,
+    0.62291
+   ],
+   [
+    0.14878,
+    -0.0025,
+    0.62089
+   ],
+   [
+    0.16367,
+    -0.0025,
+    0.61862
+   ],
+   [
+    0.17701,
+    -0.0025,
+    0.61611
+   ],
+   [
+    0.1888,
+    -0.0025,
+    0.61336
+   ],
+   [
+    0.19903,
+    -0.0025,
+    0.61036
+   ],
+   [
+    0.20771,
+    -0.0025,
+    0.60711
+   ],
+   [
+    0.21483,
+    -0.0025,
+    0.60363
+   ],
+   [
+    0.2204,
+    -0.0025,
+    0.5999
+   ],
+   [
+    0.22442,
+    -0.0025,
+    0.59592
+   ],
+   [
+    0.22688,
+    -0.0025,
+    0.59171
+   ],
+   [
+    0.22779,
+    -0.0025,
+    0.58724
+   ]
+  ]
+ },
+ "objects": {
+  "Crankshaft": "crank",
+  "Camshaft": "cam",
+  "Piston_<i>": "pis<i>",
+  "Ring_set_piston_<i>": "pis<i>",
+  "Piston_pin_<i>": "pis<i>",
+  "Connecting_rod_<i>": "rod<i>",
+  "Valves_<kind>_<i>": "val<kind><i>",
+  "Tappet_<kind>_<i>": "val<kind><i>",
+  "Shim_<kind>_<i>": "val<kind><i>",
+  "Springs_valve_<kind>_<i>": "spr<kind><i>",
+  "Valve_guide_<kind>_<i>": "fixed",
+  "Oil_seals_valve_<kind>_<i>": "fixed",
+  "Port_<kind>_<i>": "gas space, fixed",
+  "Combustion_chamber_<i>": "gas space, fixed",
+  "Cylinder_bore_<i>": "fixed",
+  "Main_bearing_caps": "fixed",
+  "Oil_pump_gear_inner": "crank",
+  "Oil_pump_gear_outer": "oil_pump_outer",
+  "Oil_pump_pickup": "fixed",
+  "Water_pump_impeller": "water_pump",
+  "Thermostat_frame": "fixed",
+  "Thermostat_valve": "thermostat lift",
+  "Throttle_plate": "throttle",
+  "Release_fork_claws": "release_fork",
+  "Gearbox_input_shaft": "input",
+  "Gearbox_output_shaft": "output",
+  "Gearbox_gear_<1-5>": "gear<k>",
+  "Gearbox_sleeve_<1_2|3_4|5>": "slv<k>",
+  "Gearbox_reverse_idler": "idler",
+  "Gearbox_idler_shaft": "fixed",
+  "Differential": "diff (replaces the plain one of Powertrain_L3)",
+  "Differential_satellites": "diff (at equal wheel speeds)",
+  "Differential_side_gear_<left|right>": "wheel speed about axes.diff"
+ },
+ "from_Powertrain_L3": {
+  "Flywheel": "crank",
+  "Pressure_plate_clutch": "crank",
+  "Pulley_crankshaft": "crank",
+  "Pulley_crankshaft_toothed": "crank (holds the crank nose)",
+  "Pulley_camshaft": "cam",
+  "Tensioner_timing_belt": "tensioner",
+  "Timing_belt": "path only, no teeth modelled",
+  "Friction_disc_clutch": "input",
+  "Release_bearing_clutch": "bearing_travel",
+  "Release_fork_clutch": "release_fork (axis stands at x 0.142, y 0.128)",
+  "Driveshaft_* / Inner_joint_*": "axes.diff, wheel speed"
+ },
+ "loose_parts": {
+  "about": "pieces melted into fixed objects of Powertrain_L3; separate them by connected component when exporting (match the box, car coordinates)",
+  "items": [
+   {
+    "object": "Water_pump",
+    "what": "belt wheel of the pump: rotate with water_pump",
+    "box_min": [
+     0.1059,
+     -0.4015,
+     0.4812
+    ],
+    "box_max": [
+     0.1629,
+     -0.3775,
+     0.5382
+    ],
+    "vertices": 160
+   },
+   {
+    "object": "Throttle_body",
+    "what": "static throttle plate: leave out, Throttle_plate replaces it",
+    "box_min": [
+     0.0538,
+     -0.0539,
+     0.8318
+    ],
+    "box_max": [
+     0.1022,
+     -0.0301,
+     0.8842
+    ],
+    "vertices": 82
+   },
+   {
+    "object": "Throttle_body",
+    "what": "throttle spindle: rotate with throttle",
+    "box_min": [
+     0.0342,
+     -0.0659,
+     0.8531
+    ],
+    "box_max": [
+     0.1364,
+     -0.0114,
+     0.8629
+    ],
+    "vertices": 28
+   }
+  ]
+ },
+ "checks": {
+  "min_gap_running_mm": {
+   "intake": 11.31,
+   "exhaust": 10.92
+  },
+  "min_gap_belt_snapped_mm": {
+   "intake": 3.0,
+   "exhaust": 3.15
+  },
+  "lobe_error_mm": 0.027,
+  "poses_checked": 72,
+  "crossing_pairs": 2
+ }
+}

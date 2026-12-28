@@ -1,210 +1,159 @@
-# Chassis (front axle, rear axle, brakes, steering, wheels) – level L2
+# Chassis (front axle, rear axle, brakes, steering, wheels) – level L3
 
-Script `scripts/Chassis_L2.py` → `parts/Chassis_L2.blend`, previews
-`renders/Chassis_L2.png` (from front left above), `renders/Chassis_L2_underside.png`
-(from below) and `renders/Chassis_L2_handbrake.png` (left rear brake without drum and wheel,
-view from outside). The older `Chassis_L1` remains for comparison. Status as of 2026-12-12.
+Script `scripts/Chassis_L3.py` → `parts/Chassis_L3.blend` (173 parts and 6 empties, 2.8 MB). It loads `Chassis_L2.blend`, rebuilds the
+parts with real materials, bolts, bushes, boots and fittings, and keeps the names, positions and catalogue dimensions
+except where stated below. Run with `-- check` to list intersecting parts, `-- render` to make the previews. Second pass 2026-12-28.
 
-The references are in `reference/Chassis.csv` (35 dimensions, each with a URL or calculation).
-Measurements: `measurements/Chassis_L1/` (L1 against the same references) and `measurements/Chassis_L2/`.
+Previews `renders/Chassis_L3*.png`: whole chassis, `_underside`, `_wheel`, `_front_corner`, `_front_corner_inside`,
+`_front_below`, `_rear_corner`, `_rear_below`, `_handbrake` (left rear brake without drum and wheel),
+`_front_brake`, `_regulator`, `_equaliser`.
 
-| System | parts L1 → L2 | parts with reference | at L2 | dimensions OK before → after | mean \|difference\| before → after |
-| --- | --- | --- | --- | --- | --- |
-| Wheels | 8 → 8 | 3 | 8 | 3/3 → 3/3 | 0.0 → 0.0 % |
-| Front axle | 33 → 34 | 5 | 5 | 2/5 → 5/5 | 5.4 → 1.0 % |
-| Rear axle | 24 → 24 | 2 | 7 | 0/2 → 2/2 | 27.4 → 0.0 % |
-| Brakes | 37 → 57 | 13 | 19 | 2/23 → 23/23 | 19.6 → 0.0 % |
-| Steering | 15 → 15 | 2 | 3 | 0/2 → 2/2 | 17.2 → 0.3 % |
-| **Total** | 117 → 138 | 25 | 42 | 7/35 → 35/35 | 16,2 → 0,2 % |
+Every part has `note`, `source` and, where something wears, `faults` (how it shows and **how to check it**).
+**Nothing on the chassis has been measured on the car.** Only the wheels are taken from photos; shapes of the other parts are
+estimates from the common 2108–2112 design, overall dimensions come from catalogues. Torques, thread sizes and wear
+limits given in the texts without a link are general knowledge of the family: verify them in the manual before use.
 
-The "after" agreement is largely because L2 was built from these numbers; it only says
-that the model matches the catalogue. Nothing has been measured on the actual car.
+| System | parts | reference dimensions OK |
+| --- | --- | --- |
+| Wheels | 16 (4 empties) | 11/11 |
+| Front axle | 46 (2 empties) | 4/4 |
+| Rear axle | 32 | 2/2 |
+| Brakes | 70 | 23/23 |
+| Steering | 15 | 2/2 |
 
-Nothing on the chassis has been measured on the actual car. **Parts that often fail have the
-`faults` property**: typical faults and how they show. Uncertain things are marked "possibly" or
-"estimate". Only parts whose size or layout was confirmed by a source have level 2; the position
-of most parts remains an estimate based on the design of the 2108–2112 family.
+`scripts/measure.py` against `reference/Chassis.csv`: 42/42. The row for the anti-roll bar was removed: the bar is no longer flat, so its box says nothing about the 18 mm bar. This only says that the model follows the catalogue numbers.
 
-Colours: each system has its own colour (`common.SYSTEMS`). In addition the springs are **yellow-green**,
-rubber, pads and linings **black**, brake pipes **orange**, handbrake cables
-**yellow**, the small drum springs **blue**, the lever, spreader
-strut, pistons and shoe webs **light steel**, wheel rims **grey**.
+## Corrected in L3: the car has 13-inch wheels
 
-## Established from sources
+- The sidewall of the front right tyre in the photo reads **175/70 R13**. L0–L2 assumed 175/65 R14.
+- Tyre outer diameter is therefore 575, not 583 mm. The wheel centres stay where all other groups expect them, 4 mm
+  higher than the free radius. The shape key `Standing` (on, value 1) stretches the bottom of the tyre to Z 0 with a flat patch
+  about 65 mm long and a slight bulge; value 0 gives the round tyre, which is needed when a wheel spins.
+- **Front disc: solid 239 × 12**, height 42.5, min. 10.8 ([ABS 15860](https://www.winparts.co.uk/brake-system/brake-discs/c632/brake-disc-15860-abs/p102757.html)),
+  instead of the vented 260 × 20 for 14-inch brakes. This is **inferred**: 13-inch wheels, and the 21122 version had
+  non-ventilated discs ([Wikipedia](https://ru.wikipedia.org/wiki/ВАЗ-2112)). Measure diameter and thickness before ordering
+  discs. The inference is weak: the manual says that only *some early* 8-valve 1.5 cars had solid discs
+  ([2110 brakes](https://www.vazbook.ru/en/10/2110/chassis/brake/tormoznaya-sistema-ustroystvo-i-opisanie)), and 13-inch wheels also fit the vented 2110 disc, 20 mm thick,
+  min. 17.8 ([types](https://www.vazbook.ru/en/10/2110/main/tech/harakteristiki-tormoznoy-sistemy)). `FRONT_DISC` at the top of the script switches to the 260 × 20 disc.
+- Pads 104 × 62 × 17 (OE 2108-3501080) are the same for both.
 
-- **The rear brake pressure regulator is on the LEFT** at the rear under the floor, on a body
-  bracket with two bolts ([autosecret.net – text of the 2110/2111/2112 manual](https://autosecret.net/tuning/vaz-servis/193-automobil-vaz/vaz-2110-2111-2112/23-2110-2111-2112)).
-  It is operated by a spring lever and a shackle to a bracket on the rear axle **arm**
-  ([carmanuals.ru 2110](https://carmanuals.ru/vaz/vaz-2110/tormoznaya-sistema/tormoznaya-sistema)).
-  4 pipes run into the regulator (2 from the master cylinder, 2 to the wheel cylinders); fluid runs out of the
-  inspection hole with a plug when the seal rings leak ([vazbook 2112](https://www.vazbook.ru/en/10/2112/chassis/brake/regulyator-davleniya-zhidkosti-v-zadnih-tormoznyh-mehanizmah-snyatie)).
-- **There is no front subframe, but there is a crossmember** ("поперечина передней подвески"): it carries
-  the front ends of the trailing struts and the lower engine link, and is held to the body by 4 bolts into
-  the side members and 2 front brackets ([vazbook 2110](https://www.vazbook.ru/en/10/2110/chassis/suspension/poperechina-peredney-podveski-snyatie-ustanovka-zamena)).
-  The lower arms are on the body. New object `Front_axle_crossmember` (shape and
-  position estimated).
-- **Front disc**: for R14 wheels ventilated **260 × 20**, height 41 (Brembo 09.8903.14);
-  for R13 it would be 239 × 20 (09.8894.14) with a different caliper carrier
-  ([Brembo, LADA 112 1.5 16V](https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1)).
-  L1 had 239. The car has R14 tyres, so the model has 260 – **verify on the car by measuring the disc**.
-- **Handbrake**: lever → adjusting rod → equaliser → **two** cables → lever on the
-  rear shoe → spreader strut. The self-adjuster is **inside the wheel cylinder** (split
-  ring on the piston), not a separate lever. A correctly adjusted handbrake holds at **2–4 clicks**
-  ([vazbook 2110](https://www.vazbook.ru/en/10/2110/chassis/brake/tormoznaya-sistema-ustroystvo-i-opisanie), carmanuals.ru).
-- **Steering**: the intermediate shaft is joined to the pinion by a **flexible rubber coupling**, not by a
-  universal joint; the universal joint is only at the top by the column ([vazbook 2110](https://www.vazbook.ru/en/10/2110/chassis/steering/rulevoe-upravlenie-ustroystvo-i-opisanie)).
-  Rack without power steering: 4 turns of the steering wheel lock to lock, variable ratio
-  ([zr.ru](https://www.zr.ru/content/articles/10516-s_oblegchenijem/)).
-- **The anti-roll bar** is connected to the arms by link rods (vazbook), diameter 18 mm.
-- **Rear track 1380** (Wikipedia); auto.mail.ru gives 1370 for the 1.5 16V – a conflict, the model
-  keeps 1380 (interface of the other groups).
-- **Ground clearance 160 mm** (Wikipedia, auto.mail.ru) – belongs to the whole car, not the chassis; not measured.
+## What is new
+
+- **Wheels**: five-spoke alloy as in the photos (spoke shape with crease, wide lip, four deep bolt pockets, one bolt in line
+  with a spoke, 61 mm cap, valve opposite), tyre with tread; separate wheel bolts. All four wheels share the same meshes.
+  Rim width, offset and depth estimated; tread pattern generic.
+- **Front corner**: strut with clamp bracket, eccentric camber bolt, spring, bump stop, dust boot, top mount with bearing;
+  knuckle, hub bearing, hub nut, splash shield, disc, floating caliper with piston, carrier, guide pins, hose; ball joint,
+  I-section arm, bushes, tension strut with caster shims, anti-roll bar links.
+- **Steering**: rack with bellows, clamps, preload plunger, rod plate; tie rods, adjusting sleeves, rod ends with boots and split
+  pins; flexible coupling, universal joint.
+- **Rear**: V-section beam, arms, damper units, rust-red finned drums, bearing, stub axle nut, grease cap, backing plate,
+  regulator with bracket and spring lever, hoses separate from pipes, cable clips.
+- **Bulkhead**: booster, bracket, push rod up to the brake pedal. `Bay_L3.blend` overrides booster, bracket, master cylinder, reservoir
+  and the four pipes from it.
+
+## Moved against L2 (so that parts do not run through each other)
+
+| Part | Change |
+| --- | --- |
+| Caliper | now **ahead** of the axle, 7° above horizontal (see below) |
+| Lower arm, anti-roll bar, tension strut | rebuilt from the manual pictures (see below) |
+| Outer rod end | ball 22 mm higher, 8 mm further in: the joint sits on top of the steering arm |
+| Handbrake lever in the drum | curved round the drum hub, which the straight L2 lever cut through; cable enters further back |
+| Handbrake pull rod | starts under the lever pivot of `Interior_L3` (x −1.50, z 0.44) |
+
+Remaining intersections are joints (bolted, pressed, threaded) and pieces that pass through sheet metal: pull rod through
+tunnel, push rod through bulkhead, damper rods and top mounts through their towers (`Body_L2` lacks those holes).
+The upper steering joint exists only here; `Steering_column` of `Interior_L3` ends in its upper yoke, so the shaft runs without a gap
+from the steering wheel to the rack.
+
+## Second pass: shapes corrected from the repair manual
+
+Compared with the pictures and texts of vazbook.ru (family 2110; pictures not copied). Shape and order of parts follow them,
+**positions in millimetres are still estimated**.
+
+| Part | Before | Now | Source |
+| --- | --- | --- | --- |
+| Front caliper | behind the axle, one lump | ahead of the axle (also visible through the front right wheel of the car); yoke with one long window, separate aluminium cylinder `Cylinder_caliper_*` with guide pin bolts, locking plates and bleed nipple | [front brake](https://www.vazbook.ru/en/10/2110/chassis/brake/peredniy-tormoznoy-mehanizm-ustroystvo-i-opisanie) |
+| Lower arm, tension strut | short arm, straight strut | arm about 270 mm in a two-legged carrier, cranked strut | [front suspension](https://www.vazbook.ru/en/10/2110/chassis/suspension/perednyaya-podveska-avtomobilya-ustroystvo-i-opisanie) |
+| Anti-roll bar | flat, ahead | behind the axle, dips under the exhaust, links to the arms | same |
+| Rear hub | one piece with the drum | `Hub_rear_*` with pressed-in bearing; the drum comes off separately | [rear bearing](https://www.vazbook.ru/en/10/2110/chassis/suspension/podshipnik-stupicy-zadnego-kolesa-zamena) |
+| Pressure regulator | box | round body on `Bracket_regulator`, lever plate, elastic rod, shackle on the left arm, gap 2.1 mm | regulator pages below |
+| Handbrake under the floor | plate, parallel cables | U-shaped equaliser, sheath bracket, **crossed** cables, return spring at the drum end | handbrake pages below |
+
+## How things move
+
+Every movable part carries the property `opening` (axis, sign, range). At rest all these angles are 0.
+
+| Turn | Property | Range |
+| --- | --- | --- |
+| Wheel with everything that spins | `Axis_wheel_FL/FR/RL/RR` `rotation_euler.y`, + = forward | endless; set the shape key `Standing` to 0 |
+| Front corner on the strut axis (wheel, hub, brake, hose, knuckle) | `Axis_steer_FL/FR` `rotation_euler.z`, + = left, both sides | about ±36° real (estimated) |
+| Shoe lever in the drum | `Lever_handbrake_RL/RR` `rotation_euler.y` | 0..−8° |
+
+The tyre is clear of body, wings and this file's brake pipes up to 30° (`HOSE_T` now Y 0.565); at 30° it meets the tension strut, at 33° the inner
+wing. The hose turns with the wheel as a rigid piece and touches the side member between 20° and 30°; the real one flexes. Tie rod,
+driveshaft and body-side pipes do not follow.
+The wheel empties of the front are children of the steering empties, and children sit in other collections than their parents:
+load all collections of this file in **one** `libraries.load` call, otherwise Blender duplicates the parents.
+
+## Third round (2026-12-28)
+
+Upper steering joint at Y 0.325 under the moved column; the bulkhead opening has to be centred on (Y 0.325, Z 0.636). Studs of `Upper_mount_*` at the
+places measured in the engine bay photos: (X, |Y|) = (-0.064, 0.510), (0.054, 0.512), (-0.024, 0.623). Booster, master cylinder, reservoir,
+push rod and front pipes stand where `Bay_L3` measured them (axis Y 0.265); `Bay_L3` still overrides them in the assembly.
+
+## Explanatory pictures
+
+`scripts/Chassis_explain.py` -> `renders/Chassis_L3_explain_handbrake.png`, `_clutch_cable.png`, `_front_brake.png`,
+`_rear_regulator.png`: what it is made of, what to check, what the fault looks like. Bright colours only tell the parts apart.
+Options `--lang --out --cache --jpeg --label-size --no-table` make a translated set elsewhere (see the docstring).
+Values checked against the manual pages on 2026-12-28.
+
+- **Handbrake**: 2-4 clicks when adjusted, up to 8 in use, adjust from 6 ([2112](https://www.vazbook.ru/en/10/2112/chassis/brake/stoyanochnyy-tormoz-regulirovka),
+  [table](https://www.vazbook.ru/en/10/2110/main/tech/osnovnye-regulirovochnye-i-kontrolnye-parametry)); nut tightened 2-3 turns at a time, 13 mm nuts, cables always in pairs and crossed
+  ([adjusting](https://www.vazbook.ru/en/10/2110/chassis/brake/proverka-i-regulirovka-ruchnogo-tormoza)).
+- **Clutch cable**: two 13 mm nuts at the fork, two 17 mm nuts at the gearbox bracket, eye with bush and spring clip on the pedal;
+  pedal travel **120-130 mm** when adjusted ([2112](https://www.vazbook.ru/en/10/2112/transmission/clutch/privod-vyklyucheniya-scepleniya-regulirovka)), 120-155 in use (table above).
+  The 125-135 mm used before belongs to the 2115. Slackening the nut lengthens the cable and lowers the pedal: read from the drawing, the text does not say it.
+- **Front brake**: guide pin bolts 13 mm, bracket bolts 17 mm, pads changed by the lower guide pin bolt (page above).
+  Front lining: replace below 2 mm ([2112](https://www.vazbook.ru/en/10/2112/chassis/brake/perednie-tormoznye-kolodki-proverka-iznosa)), absolute limit 1.5 mm (table above); rear 1.5 mm.
+  Disc min. 17.8 mm vented ([2112](https://www.vazbook.ru/en/10/2112/chassis/brake/tormoznoy-disk-snyatie-i-ustanovka)); 10.8 mm solid and 0.15 mm run-out come from the
+  [2114 table](https://www.vazbook.ru/en/15/2114/chassis/brake/tehnicheskie-harakteristiki-tormoznoy-sistemy). Bleeding order rear right, front left, rear left, front right;
+  with the rear wheels hanging the regulator shuts and has to be held open ([2112](https://www.vazbook.ru/en/10/2112/chassis/brake/gidravlicheskiy-privod-tormozov-prokachka)).
+  Wheel bolts 65.2-92.6 Nm ([2112](https://www.vazbook.ru/en/10/2112/chassis/wheel/koleso-zamena)), guide pin bolt 31-38 Nm
+  ([torques](https://www.vazbook.ru/en/10/2110/main/service/momenty-zatyazhki-rezbovyh-soedineniy)).
+- **Regulator**: gap 2.0-2.1 mm **between plate and lever** (the model has them as one piece, so its gap sits at the piston), unloaded car, rear pressed down first; rear locks first -> larger gap, rear brakes too weak -> smaller;
+  inspection hole must be dry; readjust after new springs or raising
+  ([adjusting](https://www.vazbook.ru/en/10/2112/chassis/brake/regulyator-davleniya-zhidkosti-v-zadnih-tormoznyh-mehanizmah)).
+- The tables "usual cause / how to check" combine these pages with general workshop knowledge, not findings on this car.
+
+## Established from sources (kept from L2)
+
+- Rear brake pressure regulator is on the **left** under the floor, worked by a spring lever from the left trailing arm
+  ([autosecret](https://autosecret.net/tuning/vaz-servis/193-automobil-vaz/vaz-2110-2111-2112/23-2110-2111-2112),
+  [carmanuals](https://carmanuals.ru/vaz/vaz-2110/tormoznaya-sistema/tormoznaya-sistema)); position estimated.
+- There is no front subframe but a **crossmember** carrying the tension struts
+  ([vazbook](https://www.vazbook.ru/en/10/2110/chassis/suspension/poperechina-peredney-podveski-snyatie-ustanovka-zamena)); shape estimated.
+- Handbrake: lever → rod → equaliser → two cables → lever on the rear shoe → spreader. It should hold at **2–4 clicks**; the
+  self-adjuster is inside the wheel cylinder pistons ([vazbook](https://www.vazbook.ru/en/10/2110/chassis/brake/tormoznaya-sistema-ustroystvo-i-opisanie)).
+  Usual failures, most common first: cable rusted in its sheath, seized lever pin, seized adjuster pistons, rusted
+  equaliser thread, broken return springs.
+- Diagonal brake circuits; rack without power assistance, 4 turns lock to lock; flexible coupling below, universal joint above.
+- 8-valve cars have softer 2108 front springs; the modelled ones have the size of the 2112 (16V) spring (zr.ru).
 
 ## Raised rear
 
-The model is at the standard height, as requested. How the rear of the 2110–2112 is usually raised:
+The model stands at standard height. The 2110–2112 is raised with spacers under the lower damper eye (+40/+55 mm) or longer
+springs. That changes the regulator setting, headlamp aim and front caster
+([Za rulem 2000/04](https://www.zr.ru/archive/zr/2000/04/dovodim-do-uma)).
 
-- **Spacers between the lower eye of the rear damper and the eye on the axle** (+40 or
-  +55 mm depending on which way they are turned). On the 2108–2112 the spring sits on the damper, so the whole
-  damper + spring unit is raised ([Za rulem 2000/04, VAZ-2111](https://www.zr.ru/archive/zr/2000/04/dovodim-do-uma)).
-- Longer springs (e.g. from the 2111 or Priora) or "domki" / shims under the springs
-  (drive2, owners' experience – a weaker source).
+## To check on the car
 
-The same article says that raising the rear changes three things: **the brake regulator setting**,
-**the headlamp tilt** (a raised rear tips the car nose down, so the lights then aim lower –
-correct with the leveller or by adjusting the headlamps) and **the front wheel caster**
-(the car then holds its course worse; restored with shims at the struts).
+1. Front disc diameter and thickness, solid or vented.
+2. Offset and width stamped on the back of the alloy wheel (ET, J); size on the other three tyres.
+3. Photo from below: crossmember, regulator, arm brackets, routing of pipes, cables and exhaust.
+4. Photo behind the front wheel: caliper position, hose bracket, splash shield.
+5. What the rear is raised with, if it is.
 
-## Wheels (8 objects)
-
-| Part | Level | Based on | Deviation before → after | What is missing |
-| --- | --- | --- | --- | --- |
-| Tyres ×4 (`Tyre_FL` …) | L2 | 175/65 R14 (vehicle size), position = ½ track 1410/1380 (Wikipedia) | cy 0 → 0 mm | tread, lettering |
-| Steel wheel rim ×4 (`Wheel_rim_FL` …) | L2 | 14×5 ET35, 4×98, DIA 58.6, M12×1.25 bolt ([tirewheelguide](https://tirewheelguide.com/sizes/vaz/2112/2002/)) | (mounting face via the hub flange) | **newly pressed centre** (mounting surface recessed so that the caliper fits); shape of the pressing, tyre valve and wheel bolts estimated/missing |
-
-## Front axle (34 objects)
-
-| Part | Level | Based on | Deviation before → after | What is missing |
-| --- | --- | --- | --- | --- |
-| Spring ×2 | L2 | 2112-2902712: free length 392, Ø 152, wire 13.25 ([spareto TRW JCS731](https://spareto.com/products/trw-coil-spring/jcs731)); under 325 kgf ≥ 201 mm (zr.ru) | Ø −1 → 0 mm | number of coils; compressed to ~218 mm in the car (estimate) |
-| Strut body, piston rod, spring seat ×2 | L1 | vazbook layout | — | strut length without a source. **Moved**: lower end of the strut axis 25 mm inwards (the body otherwise sat inside the tyre), spring seat above the tyre (from 0.60), top mount higher (z ≈ 0.83–0.86). Caster is not in the model |
-| Top mount ×2 | L1 | vazbook: 3 nuts to the body | — | bearing, nuts |
-| Steering knuckle ×2 | L1 | vazbook: 2 bolts to the strut, upper one eccentric = camber | — | a block; narrowed (y 0.632–0.675) so as not to collide with the outer driveshaft joint (Powertrain) – there is now a visible gap between the strut and the knuckle |
-| Hub ×2 | L1 | vazbook: double-row bearing, 2 circlips | — | bearing, nuts |
-| Hub flange ×2 | L2 | mounting face = 1410/2 + ET35 | ymax −5 → 0 mm | — |
-| Steering arm, ball joint ×2 | L1 | vazbook | — | shape |
-| Lower arm, mount ×2 | L1 | estimate | — | bushing, pressing |
-| Trailing strut ×2 | L1 | vazbook: bushing at the rear, bushes in the crossmember at the front, caster by shims | — | shims; front end moved into the crossmember (x 0.40) |
-| Strut mount ×2 | L1 | vazbook (crossmember eye) | — | — |
-| **Front axle crossmember** (`Front_axle_crossmember`, new) | L1 | vazbook: it exists, what it carries, how it is bolted on | — | dimensions and shape without a source |
-| Anti-roll bar | L2 | Ø 18 ([drive2](https://www.drive2.ru/o/b/745455415688453154/)); link rods to the arms (vazbook) | Ø +4.5 → −0.9 mm | route estimated, moved back behind the crossmember (x ≤ 0.37) |
-| Anti-roll bar link ×2, bushes ×2 | L1 | vazbook (links confirmed) | — | — |
-
-## Rear axle (24 objects)
-
-| Part | Level | Based on | Deviation before → after | What is missing |
-| --- | --- | --- | --- | --- |
-| Spring ×2 | L2 | free length 420, Ø 108, wire 11 ([spareto KYB RA5649](https://spareto.com/products/kyb-coil-spring/ra5649)); under 325 kgf ≥ 233 mm | Ø +29.6 → 0 mm | number of coils; raised rear |
-| Damper + piston rod ×2 | L2 | 2110-2915004: length 374–590, body 35, piston rod 15.8, pin at the top, eye at the bottom ([spareto Monroe 26529](https://spareto.com/products/monroe-shock-absorber/26529)) | eye–pin length in the model 471 (within range) | damper tilt (vertical in the longitudinal direction in the model) |
-| Trailing arm ×2 | L1 | estimate | — | end of the arm moved inwards (y 0.59) so as not to collide with the tyre; flange reinforced |
-| Arm flange, hub spindle ×2 | L1 | estimate | — | bearing and nuts |
-| Bushing, arm mount ×2 | L1 | estimate | — | — |
-| Torsion beam | L1 | estimate | — | section; the tank (Powertrain L2) ends 33 mm ahead of it |
-| Top mount, spring seat, damper bracket ×2 | L1 | estimate | — | — |
-| Regulator bracket (`Mount_regulator_on_beam`) | L2 | carmanuals: shackle to the **arm** bracket | — | object moved from the beam to the left arm, name kept |
-
-## Brakes (57 objects)
-
-| Part | Level | Based on | Deviation before → after | What is missing |
-| --- | --- | --- | --- | --- |
-| Front disc ×2 | L2 | 260 × 20, height 41, min. 18, ventilated (Brembo 09.8903.14) | Ø −21 → 0, height +19 → 0 mm | **new: 32 vanes** between two friction rings; verify R13/R14 on the car |
-| Pads ×4 | L2 | 104 × 62 × 17, acoustic wear indicator (Brembo P 41 004) | thickness −7 → 0 mm | — |
-| Caliper, carrier ×2 | L1 | Lucas, 1 piston 48 mm (Brembo F 41 004) | — | piston and guide pins are not separate; position behind the axis estimated |
-| Front hose ×2 | L1 | length 285 (Brembo T 41 005) | — | route estimated |
-| Rear drum ×2 | L2 | inner 200 (max. 201.5), friction surface 50, outer 256, height 67.5 ([spareto A.B.S. 2442-S](https://spareto.com/products/ab-s-brake-drum/2442-s), Brembo 14.7079.10) | Ø −26 → 0, height +27.5 → 0 mm | ribbing |
-| Brake shoes ×4 | L2 | 200 × 41 ([spareto ATE](https://spareto.com/products/ate-brake-shoe-set/03-0137-0231-2)) | width −3 → 0 mm | **layout corrected**: in L1 the shoes were top and bottom, correctly they are front and rear (wheel cylinder at the top, anchor at the bottom); now with a web |
-| Wheel cylinder ×2 | L2 | piston 20.64 (Brembo A 12 107), self-adjuster in the piston | — | — |
-| **Wheel cylinder pistons with self-adjuster ×4** (new) | L2 | carmanuals: split ring, clearance 1.25–1.65 mm | — | the ring inside is not drawn |
-| **Handbrake lever on the rear shoe ×2** (`Lever_handbrake_RL/RR`, new) | L1 | vazbook 2110/2115, carmanuals | — | dimensions and side relative to the web estimated |
-| **Spreader strut ×2** (new) | L1 | ibid. | — | dimensions estimated |
-| **Upper and lower return spring ×4** (new) | L1 | ibid. | — | — |
-| **Hold-down springs ×4, shoe anchor ×2** (new) | L1 | vazbook 2115 | — | — |
-| **Cable end in the drum ×2** (`End_cable_RL/RR`, new) | L1 | ibid. | — | position of the passage through the backplate estimated |
-| Backplate ×2 | L1 | estimate | — | moved with the new drum plane |
-| Booster, reservoir | L1 | vazbook: vacuum from the intake through a check valve | — | **booster diameter without a source** |
-| Master cylinder | L2 | 179 mm, piston 20.6, bolt spacing 90 ([spareto A.B.S. 1069](https://spareto.com/products/ab-s-brake-master-cylinder/1069)) | length −19 → 0 mm | — |
-| Pipes (2 to the front, 2 to the rear, 2 from the regulator) | L1 | diagonal split (vazbook); route estimated | — | rear pipes rerouted: down between the rack and the bulkhead, under the floor z = 0.17, under the tank and under the beam to the regulator |
-| Pressure regulator + spring lever | L1 | **left side verified** (autosecret, carmanuals); position estimated (x −2.24, behind the beam) | — | the 2.0–2.1 mm setting is from the 2108 manual |
-| Rod, equaliser, 2 cables | L1 | vazbook: rod, equaliser, 2 cables, 2–4 clicks | — | **2110 cable length without a source** (Za rulem gives 1623/1365 mm only for one 2108 cable); cables routed under the tank |
-
-### What the model of the handbrake mechanism shows
-
-The cable pulls the lower eye of the lever. The lever turns around the pin at the top of the web of the rear shoe,
-pushes the front shoe via the spreader strut and itself pushes the rear shoe against the drum. The return
-springs pull the shoes back after release. This is what can seize or fail (from the
-most common, according to `faults`):
-
-1. **cable in its outer sheath** – mainly at the arm and in the grommet through the backplate (the handbrake does not hold, or the wheel
-   stays partly braked);
-2. **lever pin in the shoe web** or a split pin that has dropped out;
-3. **wheel cylinder pistons with self-adjuster** – when rusted, the shoes do not take up and the handbrake
-   needs more and more clicks;
-4. **adjusting nut on the equaliser** – rusted, cannot be tightened;
-5. broken **return springs** or a badly fitted **spreader strut/lever** after replacing
-   the shoes; linings greasy from a leaking wheel cylinder.
-
-Quick test: how many clicks the lever makes before the car holds on a hill. 2–4 is fine;
-more = stretched cables or shoes not taken up; lever with no resistance = snapped cable/rod.
-
-## Steering (15 objects)
-
-| Part | Level | Based on | Deviation before → after | What is missing |
-| --- | --- | --- | --- | --- |
-| Rack housing, clips ×2, carrier, bellows | L1 | vazbook: 2 rubber supports, 2 clamps, rods in the middle via a bushing | — | housing length and rack travel without a source |
-| Tie rod ×2 | L2 | 430 mm, 2110-3414059 ([spareto A.B.S. 250076](https://spareto.com/products/ab-s-tie-rod-axle-joint/250076)) | +73.9 → −1.3 mm | whether 430 includes the rod end – probably not |
-| Rod end, ball joint ×2 | L1 | vazbook: threaded sleeve = toe-in | — | rod end length estimated |
-| Pinion | L1 | estimate | — | — |
-| Intermediate shaft, upper universal joint | L1 | vazbook | — | — |
-| `Universal_joint_steering_lower` | L2 | vazbook: it is a **flexible rubber coupling** | — | object name kept for continuity |
-
-## Without reference
-
-Parts for which I found no source with a dimension (no row in `reference/Chassis.csv`):
-
-- length of the front strut and damper insert (OE 2110-2905002), top mount position;
-- vacuum booster diameter (2110-3510010);
-- length of the 2110 handbrake cables (2110-3508180);
-- rack housing length, tie rod end length, ratio in figures;
-- lower arm, steering knuckle, hub and bearing, ball joint, bushes, crossmember (existence only);
-- rear arm, beam, bushings, regulator position (side yes, coordinates no);
-- front and rear hoses: the lengths are known (285, 310), but the model measures the bounding box, not the length;
-- driveshafts and joints belong to the Powertrain group.
-
-## Interfaces and collisions (check against `Body_L2` and `Powertrain_L2`)
-
-- **Front axle crossmember × exhaust manifold pipe** (`Front_pipe_Y_pipe`, Powertrain) – the pipe passes through
-  the region x 0.39–0.44, z 0.19–0.24. Unresolved: the crossmember position is an estimate, so is the pipe.
-- **Powertrain has no lower engine link to the crossmember** (vazbook: the lower link of the power unit is
-  bolted to the crossmember). The Powertrain model only has the rear mount at x ≈ 0.
-- **Steering intermediate shaft × engine bay wall** – the real shaft passes through the bulkhead
-  (grommet); the wall is a solid plate in the model. At the column (−0.52; 0.37; 0.64) the parts
-  touch deliberately.
-- **The front top mounts are higher** (z ≈ 0.83–0.86 instead of 0.78) so that the 152 mm spring fits
-  above the tyre – the damper towers in Body should match.
-- The outer driveshaft joints (Powertrain) intruded into the steering knuckle; I narrowed the knuckle, the joints
-  stayed.
-- The tank (Powertrain L2) reaches x −2.03; the brake pipes and cables run under it (z ≤ 0.20).
-- Wheel centres, tracks, start of the handbrake rod (−1.20; 0; 0.36) and end of the intermediate shaft
-  are unchanged.
-
-## To be finished in L3
-
-1. Measure on the car: front disc diameter (239/260), rear track, and what the rear is raised
-   with (spacers under the damper eye, or springs); then raise the model and readjust
-   the regulator spring lever.
-2. Photo from below: position of the regulator, crossmember, tank, routing of pipes and cables.
-3. Shape of the pressings: lower arm, steering knuckle with lugs, crossmember, rear arm with brace.
-4. Handbrake: actual dimensions of the lever and strut, side of the lever relative to the web, cable
-   grommet; adjustment procedure with the nuts on the equaliser.
-5. Caliper with piston and guide pins, wheel bolts, tyre valve, hub nuts and bearings.
-6. Strut caster and rear damper tilt from the drawing.
+Without a source: strut length, booster diameter, 2110 cable lengths, rack and rod end length, shapes of all pressings and castings.

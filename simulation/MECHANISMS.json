@@ -1,0 +1,4230 @@
+{
+ "_about": "Written by scripts/Mechanisms_L3.py contract, do not edit by hand. How the parts of parts/Mechanisms_L3.blend and some parts of the other groups move.",
+ "units": "metres, degrees; X forward, Y left, Z up; right-hand rotation about axis; every matrix acts on the car coordinates of the REST pose",
+ "types": {
+  "rotate": "turn by the angle about the line pivot + axis",
+  "slide": "shift along axis",
+  "stretch": "rest segment a-b goes to a'-b': shift a to a', smallest turn of the direction, scale only along it by |a'b'| / |ab| (springs, bellows, diaphragm)",
+  "aim": "as stretch without the scale: a goes to a', the part points at b'",
+  "rigid": "see formula"
+ },
+ "order": "world = parent mover * own movement; a_moves_with / b_moves_with = the end point follows that mover (with its parents)",
+ "reuse": "true: the part is the one of Chassis_L3 / Body_L3 / Interior_L3, only the movement is new",
+ "steering_sign": "steering wheel + = left; wheel travel + = wheel up; crank angle as in INTERNALS.json",
+ "transparent_for_a_look_inside": {
+  "brakes": [
+   "Brake_booster",
+   "Brake_master_cylinder",
+   "Cylinder_caliper_FL",
+   "Cylinder_caliper_FR",
+   "Caliper_FL",
+   "Caliper_FR",
+   "Brake_drum_RL",
+   "Brake_drum_RR",
+   "Brake_wheel_cylinder_RL",
+   "Brake_wheel_cylinder_RR",
+   "Regulator_pressure_rear_brake"
+  ],
+  "steering": [
+   "Rack_steering",
+   "Pinion_steering",
+   "Boot_rack_L",
+   "Boot_rack_R",
+   "Steering_column"
+  ],
+  "suspension": [
+   "Damper_front_FL",
+   "Damper_front_FR",
+   "Boot_strut_FL",
+   "Boot_strut_FR",
+   "Damper_rear_L",
+   "Damper_rear_R",
+   "Boot_damper_rear_L",
+   "Boot_damper_rear_R"
+  ],
+  "fluids": [
+   "Housing_valve_oil",
+   "Oil_filter",
+   "Oil_filter_element",
+   "Fuel_tank",
+   "Fuel_pump"
+  ],
+  "electrics": [
+   "Alternator",
+   "Starter",
+   "Housing_clutch",
+   "Wiper_linkage",
+   "Heater_housing",
+   "Horn",
+   "Washer_tank",
+   "Washer_pump"
+  ]
+ },
+ "rest": {
+  "brake": 0.0,
+  "wear_in": 0.0,
+  "wear_out": 0.0,
+  "wear_shoe": 0.0,
+  "hand": 0.0,
+  "steer": 0.0,
+  "FL": 0.0,
+  "FR": 0.0,
+  "RL": 0.0,
+  "RR": 0.0,
+  "oil": 0.0,
+  "filter": 0.0,
+  "fuel": 0.5,
+  "start": 0.0,
+  "turn": 0.0,
+  "wipe": 0.0,
+  "flap": 0.0,
+  "horn": 0.0,
+  "reg": 0.0
+ },
+ "movers": {
+  "brake_pedal": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Pedal_brake"
+   ],
+   "pivot": [
+    -0.544,
+    0.265,
+    0.76
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -12.0,
+    0
+   ],
+   "reuse": true,
+   "driver": "brake pedal 0..1",
+   "formula": "angle = -12 deg * pedal",
+   "basis": "pivot and range of Interior_L3 (estimate)"
+  },
+  "brake_pushrod": {
+   "group": "brakes",
+   "type": "aim",
+   "parts": [
+    "Pushrod_brake_pedal"
+   ],
+   "a": [
+    -0.548,
+    0.265,
+    0.73
+   ],
+   "b": [
+    -0.26,
+    0.265,
+    0.818
+   ],
+   "length": 0.30114,
+   "range_m": [
+    0,
+    0.0064
+   ],
+   "driver": "pedal",
+   "formula": "rear end a stays on the pin of brake_pedal, front end b slides along X: b.x = a.x + sqrt(L^2 - (b.z - a.z)^2)",
+   "basis": "estimate"
+  },
+  "booster_plunger": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Booster_valve_plunger"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0064
+   ],
+   "driver": "pedal",
+   "formula": "x = b.x(pushrod) - b.x(rest)",
+   "basis": "estimate"
+  },
+  "booster_body": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Booster_valve_body",
+    "Rod_booster_master"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0057
+   ],
+   "driver": "pedal and vacuum",
+   "formula": "x = max(0, x_plunger - 0.0007 * min(1, 4 * pedal)). Without vacuum the same path, only the foot has to push harder",
+   "basis": "estimate"
+  },
+  "booster_diaphragm": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Booster_diaphragm"
+   ],
+   "a": [
+    -0.224,
+    0.265,
+    0.818
+   ],
+   "b": [
+    -0.2755,
+    0.265,
+    0.818
+   ],
+   "b_moves_with": "booster_body",
+   "driver": "booster_body",
+   "formula": "scale along X about the clamped rim: s = (0.0515 - x) / 0.0515",
+   "basis": "estimate"
+  },
+  "booster_spring": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_booster"
+   ],
+   "a": [
+    -0.1735,
+    0.265,
+    0.818
+   ],
+   "b": [
+    -0.2735,
+    0.265,
+    0.818
+   ],
+   "b_moves_with": "booster_body",
+   "driver": "booster_body",
+   "formula": "front end fixed, rear end moves with the body",
+   "basis": "estimate"
+  },
+  "booster_boots": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Boots_booster_studs"
+   ],
+   "a": [
+    -0.232,
+    0.265,
+    0.818
+   ],
+   "b": [
+    -0.274,
+    0.265,
+    0.818
+   ],
+   "b_moves_with": "booster_body",
+   "driver": "booster_body",
+   "formula": "front end fixed, rear end moves with the body",
+   "basis": "estimate"
+  },
+  "booster_tail_boot": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Boot_booster_tail"
+   ],
+   "a": [
+    -0.29013,
+    0.265,
+    0.8088
+   ],
+   "b": [
+    -0.33651,
+    0.265,
+    0.79462
+   ],
+   "b_moves_with": "brake_pushrod",
+   "driver": "pushrod",
+   "formula": "front end fixed at the cover, rear end moves with the push rod",
+   "basis": "estimate"
+  },
+  "master_rear": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_master_rear"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0057
+   ],
+   "failure_range_m": [
+    0,
+    0.03
+   ],
+   "driver": "booster_body",
+   "formula": "x = x_booster (healthy). Rear circuit burst: it runs on until it touches the front piston, x up to 0.030 (the stop screw of the model only leaves room for the healthy stroke)",
+   "basis": "layout sourced, stroke = pedal of the model"
+  },
+  "master_front": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_master_front"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0029
+   ],
+   "failure_range_m": [
+    0,
+    0.03
+   ],
+   "driver": "fluid between the pistons",
+   "formula": "x = 0.5 * x_master_rear (both circuits take the same amount of fluid). Front circuit burst: x up to 0.030",
+   "basis": "estimate"
+  },
+  "master_spring_rear": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_master_rear"
+   ],
+   "a": [
+    -0.1108,
+    0.265,
+    0.818
+   ],
+   "a_moves_with": "master_rear",
+   "b": [
+    -0.0642,
+    0.265,
+    0.818
+   ],
+   "b_moves_with": "master_front",
+   "driver": "both pistons",
+   "formula": "between the pistons",
+   "basis": "estimate"
+  },
+  "master_spring_front": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_master_front"
+   ],
+   "a": [
+    -0.0004,
+    0.265,
+    0.818
+   ],
+   "b": [
+    -0.0428,
+    0.265,
+    0.818
+   ],
+   "b_moves_with": "master_front",
+   "driver": "front piston",
+   "formula": "front end fixed",
+   "basis": "estimate"
+  },
+  "caliper_slide_FL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Brake_pad_outer_FL",
+    "Caliper_FL",
+    "Cylinder_caliper_FL",
+    "Seal_piston_caliper_FL"
+   ],
+   "parent": "steer_FL",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "range_m": [
+    -0.0015,
+    0.0105
+   ],
+   "lining_plane_y": 0.7095,
+   "lining_note": "wear makes the lining thinner: move the vertices of the pad within 0.5 mm of this plane back by the wear, else the pad enters the disc",
+   "bracket_stays": "Bracket_caliper_FL, guide pins",
+   "driver": "brake pressure, wear of the outer pad",
+   "formula": "d = wear_outer, towards the middle of the car. The pads are drawn touching the disc. Released brake: up to 0.00015 m back (too small to see; about 10 times more for show)",
+   "basis": "estimate"
+  },
+  "caliper_piston_FL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Brake_pad_inner_FL",
+    "Piston_caliper_FL"
+   ],
+   "parent": "steer_FL",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_m": [
+    -0.0015,
+    0.0105
+   ],
+   "lining_plane_y": 0.6975,
+   "area_m2": 0.00181,
+   "driver": "brake pressure, wear of the inner pad",
+   "formula": "d = wear_inner, outwards, measured from the bracket, not from the caliper; released: up to 0.00015 m back",
+   "basis": "estimate"
+  },
+  "caliper_boot_FL": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Boot_piston_caliper_FL"
+   ],
+   "parent": "steer_FL",
+   "a": [
+    0.08586,
+    0.6751,
+    0.30214
+   ],
+   "a_moves_with": "caliper_slide_FL",
+   "b": [
+    0.08586,
+    0.6781,
+    0.30214
+   ],
+   "b_moves_with": "caliper_piston_FL",
+   "driver": "caliper_slide and caliper_piston",
+   "formula": "a moves with the cylinder, b with the piston",
+   "basis": "estimate"
+  },
+  "caliper_slide_FR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Brake_pad_outer_FR",
+    "Caliper_FR",
+    "Cylinder_caliper_FR",
+    "Seal_piston_caliper_FR"
+   ],
+   "parent": "steer_FR",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_m": [
+    -0.0015,
+    0.0105
+   ],
+   "lining_plane_y": -0.7095,
+   "lining_note": "wear makes the lining thinner: move the vertices of the pad within 0.5 mm of this plane back by the wear, else the pad enters the disc",
+   "bracket_stays": "Bracket_caliper_FR, guide pins",
+   "driver": "brake pressure, wear of the outer pad",
+   "formula": "d = wear_outer, towards the middle of the car. The pads are drawn touching the disc. Released brake: up to 0.00015 m back (too small to see; about 10 times more for show)",
+   "basis": "estimate"
+  },
+  "caliper_piston_FR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Brake_pad_inner_FR",
+    "Piston_caliper_FR"
+   ],
+   "parent": "steer_FR",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "range_m": [
+    -0.0015,
+    0.0105
+   ],
+   "lining_plane_y": -0.6975,
+   "area_m2": 0.00181,
+   "driver": "brake pressure, wear of the inner pad",
+   "formula": "d = wear_inner, outwards, measured from the bracket, not from the caliper; released: up to 0.00015 m back",
+   "basis": "estimate"
+  },
+  "caliper_boot_FR": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Boot_piston_caliper_FR"
+   ],
+   "parent": "steer_FR",
+   "a": [
+    0.08586,
+    -0.6751,
+    0.30214
+   ],
+   "a_moves_with": "caliper_slide_FR",
+   "b": [
+    0.08586,
+    -0.6781,
+    0.30214
+   ],
+   "b_moves_with": "caliper_piston_FR",
+   "driver": "caliper_slide and caliper_piston",
+   "formula": "a moves with the cylinder, b with the piston",
+   "basis": "estimate"
+  },
+  "shoe_front_RL": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Brake_shoe_front_RL"
+   ],
+   "parent": "arm_L",
+   "pivot": [
+    -2.463,
+    0.6825,
+    0.2116
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    0,
+    0.28
+   ],
+   "reuse": true,
+   "driver": "brake pressure or handbrake, wear",
+   "formula": "angle = +-(0.28 deg * pedal + 0.20 deg * handbrake (never more together than 0.28) + wear angle); front shoe +, rear shoe -",
+   "basis": "estimate"
+  },
+  "wheel_piston_front_RL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_wheel_cylinder_front_RL"
+   ],
+   "parent": "arm_L",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0008
+   ],
+   "area_m2": 0.00033,
+   "driver": "brake pressure, wear",
+   "formula": "d = 0.160 * tan(shoe angle), away from the middle of the cylinder. Handbrake alone: the piston stays, the shoe leaves it",
+   "basis": "estimate"
+  },
+  "adjuster_ring_front_RL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Ring_adjuster_front_RL"
+   ],
+   "parent": "arm_L",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.006
+   ],
+   "driver": "wear only",
+   "formula": "stays where it is until the piston has moved 0.0014 m from it, then is dragged along and never comes back: ring = max(ring, d - 0.0014)",
+   "basis": "1.25-1.65 mm sourced"
+  },
+  "shoe_rear_RL": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Brake_shoe_rear_RL"
+   ],
+   "parent": "arm_L",
+   "pivot": [
+    -2.521,
+    0.6825,
+    0.2116
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -0.28,
+    0
+   ],
+   "reuse": true,
+   "driver": "brake pressure or handbrake, wear",
+   "formula": "angle = +-(0.28 deg * pedal + 0.20 deg * handbrake (never more together than 0.28) + wear angle); front shoe +, rear shoe -",
+   "basis": "estimate"
+  },
+  "wheel_piston_rear_RL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_wheel_cylinder_rear_RL"
+   ],
+   "parent": "arm_L",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0008
+   ],
+   "area_m2": 0.00033,
+   "driver": "brake pressure, wear",
+   "formula": "d = 0.160 * tan(shoe angle), away from the middle of the cylinder. Handbrake alone: the piston stays, the shoe leaves it",
+   "basis": "estimate"
+  },
+  "adjuster_ring_rear_RL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Ring_adjuster_rear_RL"
+   ],
+   "parent": "arm_L",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.006
+   ],
+   "driver": "wear only",
+   "formula": "stays where it is until the piston has moved 0.0014 m from it, then is dragged along and never comes back: ring = max(ring, d - 0.0014)",
+   "basis": "1.25-1.65 mm sourced"
+  },
+  "wheel_cylinder_spring_RL": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_wheel_cylinder_RL"
+   ],
+   "parent": "arm_L",
+   "a": [
+    -2.4954,
+    0.6685,
+    0.3716
+   ],
+   "a_moves_with": "wheel_piston_rear_RL",
+   "b": [
+    -2.4886,
+    0.6685,
+    0.3716
+   ],
+   "b_moves_with": "wheel_piston_front_RL",
+   "driver": "both pistons",
+   "formula": "between the pistons",
+   "basis": "estimate"
+  },
+  "drum_lever_RL": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Lever_handbrake_RL"
+   ],
+   "parent": "shoe_rear_RL",
+   "pivot": [
+    -2.527,
+    0.678,
+    0.3451
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -8,
+    0
+   ],
+   "reuse": true,
+   "driver": "handbrake",
+   "formula": "angle = -8 deg * handbrake, on top of the angle of the rear shoe that carries its pin",
+   "basis": "estimate"
+  },
+  "drum_strut_RL": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Spreader_plate_RL"
+   ],
+   "parent": "arm_L",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.00046
+   ],
+   "reuse": true,
+   "driver": "handbrake",
+   "formula": "d = +X, 0.00046 m * handbrake (pushes the front shoe, the lever pushes the rear one back)",
+   "basis": "estimate"
+  },
+  "shoe_front_RR": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Brake_shoe_front_RR"
+   ],
+   "parent": "arm_R",
+   "pivot": [
+    -2.463,
+    -0.6825,
+    0.2116
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    0,
+    0.28
+   ],
+   "reuse": true,
+   "driver": "brake pressure or handbrake, wear",
+   "formula": "angle = +-(0.28 deg * pedal + 0.20 deg * handbrake (never more together than 0.28) + wear angle); front shoe +, rear shoe -",
+   "basis": "estimate"
+  },
+  "wheel_piston_front_RR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_wheel_cylinder_front_RR"
+   ],
+   "parent": "arm_R",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0008
+   ],
+   "area_m2": 0.00033,
+   "driver": "brake pressure, wear",
+   "formula": "d = 0.160 * tan(shoe angle), away from the middle of the cylinder. Handbrake alone: the piston stays, the shoe leaves it",
+   "basis": "estimate"
+  },
+  "adjuster_ring_front_RR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Ring_adjuster_front_RR"
+   ],
+   "parent": "arm_R",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.006
+   ],
+   "driver": "wear only",
+   "formula": "stays where it is until the piston has moved 0.0014 m from it, then is dragged along and never comes back: ring = max(ring, d - 0.0014)",
+   "basis": "1.25-1.65 mm sourced"
+  },
+  "shoe_rear_RR": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Brake_shoe_rear_RR"
+   ],
+   "parent": "arm_R",
+   "pivot": [
+    -2.521,
+    -0.6825,
+    0.2116
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -0.28,
+    0
+   ],
+   "reuse": true,
+   "driver": "brake pressure or handbrake, wear",
+   "formula": "angle = +-(0.28 deg * pedal + 0.20 deg * handbrake (never more together than 0.28) + wear angle); front shoe +, rear shoe -",
+   "basis": "estimate"
+  },
+  "wheel_piston_rear_RR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_wheel_cylinder_rear_RR"
+   ],
+   "parent": "arm_R",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0008
+   ],
+   "area_m2": 0.00033,
+   "driver": "brake pressure, wear",
+   "formula": "d = 0.160 * tan(shoe angle), away from the middle of the cylinder. Handbrake alone: the piston stays, the shoe leaves it",
+   "basis": "estimate"
+  },
+  "adjuster_ring_rear_RR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Ring_adjuster_rear_RR"
+   ],
+   "parent": "arm_R",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.006
+   ],
+   "driver": "wear only",
+   "formula": "stays where it is until the piston has moved 0.0014 m from it, then is dragged along and never comes back: ring = max(ring, d - 0.0014)",
+   "basis": "1.25-1.65 mm sourced"
+  },
+  "wheel_cylinder_spring_RR": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_wheel_cylinder_RR"
+   ],
+   "parent": "arm_R",
+   "a": [
+    -2.4954,
+    -0.6685,
+    0.3716
+   ],
+   "a_moves_with": "wheel_piston_rear_RR",
+   "b": [
+    -2.4886,
+    -0.6685,
+    0.3716
+   ],
+   "b_moves_with": "wheel_piston_front_RR",
+   "driver": "both pistons",
+   "formula": "between the pistons",
+   "basis": "estimate"
+  },
+  "drum_lever_RR": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Lever_handbrake_RR"
+   ],
+   "parent": "shoe_rear_RR",
+   "pivot": [
+    -2.527,
+    -0.678,
+    0.3451
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -8,
+    0
+   ],
+   "reuse": true,
+   "driver": "handbrake",
+   "formula": "angle = -8 deg * handbrake, on top of the angle of the rear shoe that carries its pin",
+   "basis": "estimate"
+  },
+  "drum_strut_RR": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Spreader_plate_RR"
+   ],
+   "parent": "arm_R",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.00046
+   ],
+   "reuse": true,
+   "driver": "handbrake",
+   "formula": "d = +X, 0.00046 m * handbrake (pushes the front shoe, the lever pushes the rear one back)",
+   "basis": "estimate"
+  },
+  "handbrake_lever": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Lever_handbrake",
+    "Lugs_handbrake_lever"
+   ],
+   "pivot": [
+    -1.5,
+    0.0,
+    0.44
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -26,
+    0
+   ],
+   "reuse": "Lever_handbrake of Interior_L3",
+   "driver": "handbrake 0..1",
+   "formula": "angle = -26 deg * handbrake (grip up)",
+   "basis": "2-4 clicks sourced, angle estimate"
+  },
+  "handbrake_equaliser": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Cable_end_handbrake_L",
+    "Cable_end_handbrake_R",
+    "Equaliser_handbrake",
+    "Link_handbrake"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0114
+   ],
+   "driver": "handbrake lever",
+   "formula": "d = 0.026 * sin(26 deg * handbrake), forward; this is also the pull of both cables",
+   "basis": "estimate"
+  },
+  "regulator_piston": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Piston_regulator"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.002
+   ],
+   "driver": "pressure at the regulator and load on the rear axle",
+   "formula": "d = 0 until p > p_open(load), then up to 0.0020; suggested p_open = 2.0 MPa empty .. 6.0 MPa full (estimate)",
+   "basis": "K 1.6-2.4 mm sourced"
+  },
+  "regulator_valve": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Valve_regulator"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0014
+   ],
+   "driver": "regulator_piston",
+   "formula": "d = min(d_piston, 0.0014); at 0.0014 the way to the left rear brake is shut",
+   "basis": "H 1.3-1.7 mm sourced"
+  },
+  "regulator_valve_spring": {
+   "group": "brakes",
+   "type": "stretch",
+   "parts": [
+    "Spring_valve_regulator"
+   ],
+   "a": [
+    -1.8847,
+    0.555,
+    0.365
+   ],
+   "b": [
+    -1.8721,
+    0.555,
+    0.365
+   ],
+   "b_moves_with": "regulator_valve",
+   "driver": "regulator_valve",
+   "formula": "rear end fixed",
+   "basis": "estimate"
+  },
+  "regulator_lever": {
+   "group": "brakes",
+   "type": "rotate",
+   "parts": [
+    "Spring_lever_regulator"
+   ],
+   "pivot": [
+    -1.7729,
+    0.555,
+    0.385
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_deg": [
+    -0.8,
+    5.0
+   ],
+   "driver": "rear left suspension travel",
+   "formula": "angle = clamp(90 deg/m * travel_RL, -0.8, 5.0): + closes gap A (2.1 mm at rest) with load; the piston stops it",
+   "basis": "estimate"
+  },
+  "regulator_shackle": {
+   "group": "brakes",
+   "type": "slide",
+   "parts": [
+    "Shackle_regulator"
+   ],
+   "pin": [
+    -2.085,
+    0.628,
+    0.306
+   ],
+   "follows": "arm_L",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range_m": [
+    -0.012,
+    0.0106
+   ],
+   "driver": "rear arm",
+   "formula": "its pin hangs on Mount_regulator_on_beam: shift by the movement of the point pin on arm_L",
+   "basis": "estimate"
+  },
+  "regulator_rod": {
+   "group": "brakes",
+   "type": "aim",
+   "parts": [
+    "Rod_lever_regulator"
+   ],
+   "a": [
+    -1.7679,
+    0.555,
+    0.347
+   ],
+   "a_moves_with": "regulator_lever",
+   "b": [
+    -2.085,
+    0.628,
+    0.332
+   ],
+   "b_moves_with": "regulator_shackle",
+   "driver": "lever and shackle",
+   "formula": "front end a moves with the lever, rear end b with the shackle",
+   "basis": "estimate"
+  },
+  "arm_front_FL": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Bushes_lower_arm_FL",
+    "Lower_arm_FL"
+   ],
+   "pivot": [
+    0.008,
+    0.367,
+    0.209
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "ball_joint": [
+    0.0,
+    0.635,
+    0.172
+   ],
+   "range_travel_m": [
+    -0.07,
+    0.03
+   ],
+   "reuse": true,
+   "driver": "wheel travel w (m, + = wheel up)",
+   "formula": "ball joint height: z = 0.172 + w; angle = asin((z - 0.209)/r) - asin(-0.037/r), r = 0.2706; sign + on the left, - on the right",
+   "basis": "estimate"
+  },
+  "upright_FL": {
+   "group": "suspension",
+   "type": "rigid",
+   "parts": [],
+   "ball_joint": [
+    0.0,
+    0.635,
+    0.172
+   ],
+   "top": [
+    -0.01,
+    0.55035,
+    0.82275
+   ],
+   "range_travel_m": [
+    -0.07,
+    0.03
+   ],
+   "reuse": true,
+   "driver": "wheel travel",
+   "formula": "ball' = ball joint on arm_front; turn so that the line top->ball becomes top->ball', then shift ball to ball'. The strut gets shorter by itself, the piston rod stays in the upper mount",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_steer_FL"
+   ]
+  },
+  "strut_rod_FL": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Boot_strut_FL",
+    "Bump_stop_front_FL",
+    "Piston_rod_front_FL"
+   ],
+   "a": [
+    -0.01,
+    0.55035,
+    0.82275
+   ],
+   "b": [
+    -0.01,
+    0.5997,
+    0.3555
+   ],
+   "b_moves_with": "steer_FL",
+   "not_child_of": "Axis_steer",
+   "driver": "upright",
+   "formula": "a = top is fixed, points at b on the axis of the strut tube (about 1 degree)",
+   "basis": "estimate"
+  },
+  "spring_front_FL": {
+   "group": "suspension",
+   "type": "stretch",
+   "parts": [
+    "Spring_front_FL"
+   ],
+   "a": [
+    -0.01,
+    0.55115,
+    0.81519
+   ],
+   "b": [
+    -0.01,
+    0.5739,
+    0.5998
+   ],
+   "b_moves_with": "steer_FL",
+   "reuse": true,
+   "driver": "upright",
+   "formula": "upper end fixed, lower end moves with the cup on the strut. In the assembled file it is a child of Axis_steer: take it out",
+   "basis": "estimate"
+  },
+  "tension_strut_FL": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Trailing_strut_FL"
+   ],
+   "a": [
+    0.41,
+    0.417,
+    0.2255
+   ],
+   "b": [
+    0.00033,
+    0.5399,
+    0.17584
+   ],
+   "b_moves_with": "arm_front_FL",
+   "reuse": true,
+   "driver": "arm_front",
+   "formula": "front end fixed in the crossmember, rear end follows the eye of the arm",
+   "basis": "estimate"
+  },
+  "bar_link_FL": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Link_rod_anti_roll_bar_FL"
+   ],
+   "a": [
+    -0.045,
+    0.49,
+    0.18
+   ],
+   "a_moves_with": "arm_front_FL",
+   "b": [
+    -0.045,
+    0.49,
+    0.233
+   ],
+   "reuse": true,
+   "driver": "bar and arm",
+   "formula": "lower eye on the arm, upper eye on the end of the bar",
+   "basis": "estimate"
+  },
+  "arm_front_FR": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Bushes_lower_arm_FR",
+    "Lower_arm_FR"
+   ],
+   "pivot": [
+    0.008,
+    -0.367,
+    0.209
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "ball_joint": [
+    0.0,
+    -0.635,
+    0.172
+   ],
+   "range_travel_m": [
+    -0.07,
+    0.03
+   ],
+   "reuse": true,
+   "driver": "wheel travel w (m, + = wheel up)",
+   "formula": "ball joint height: z = 0.172 + w; angle = asin((z - 0.209)/r) - asin(-0.037/r), r = 0.2706; sign + on the left, - on the right",
+   "basis": "estimate"
+  },
+  "upright_FR": {
+   "group": "suspension",
+   "type": "rigid",
+   "parts": [],
+   "ball_joint": [
+    0.0,
+    -0.635,
+    0.172
+   ],
+   "top": [
+    -0.01,
+    -0.55035,
+    0.82275
+   ],
+   "range_travel_m": [
+    -0.07,
+    0.03
+   ],
+   "reuse": true,
+   "driver": "wheel travel",
+   "formula": "ball' = ball joint on arm_front; turn so that the line top->ball becomes top->ball', then shift ball to ball'. The strut gets shorter by itself, the piston rod stays in the upper mount",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_steer_FR"
+   ]
+  },
+  "strut_rod_FR": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Boot_strut_FR",
+    "Bump_stop_front_FR",
+    "Piston_rod_front_FR"
+   ],
+   "a": [
+    -0.01,
+    -0.55035,
+    0.82275
+   ],
+   "b": [
+    -0.01,
+    -0.5997,
+    0.3555
+   ],
+   "b_moves_with": "steer_FR",
+   "not_child_of": "Axis_steer",
+   "driver": "upright",
+   "formula": "a = top is fixed, points at b on the axis of the strut tube (about 1 degree)",
+   "basis": "estimate"
+  },
+  "spring_front_FR": {
+   "group": "suspension",
+   "type": "stretch",
+   "parts": [
+    "Spring_front_FR"
+   ],
+   "a": [
+    -0.01,
+    -0.55115,
+    0.81519
+   ],
+   "b": [
+    -0.01,
+    -0.5739,
+    0.5998
+   ],
+   "b_moves_with": "steer_FR",
+   "reuse": true,
+   "driver": "upright",
+   "formula": "upper end fixed, lower end moves with the cup on the strut. In the assembled file it is a child of Axis_steer: take it out",
+   "basis": "estimate"
+  },
+  "tension_strut_FR": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Trailing_strut_FR"
+   ],
+   "a": [
+    0.41,
+    -0.417,
+    0.2255
+   ],
+   "b": [
+    0.00033,
+    -0.5399,
+    0.17584
+   ],
+   "b_moves_with": "arm_front_FR",
+   "reuse": true,
+   "driver": "arm_front",
+   "formula": "front end fixed in the crossmember, rear end follows the eye of the arm",
+   "basis": "estimate"
+  },
+  "bar_link_FR": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Link_rod_anti_roll_bar_FR"
+   ],
+   "a": [
+    -0.045,
+    -0.49,
+    0.18
+   ],
+   "a_moves_with": "arm_front_FR",
+   "b": [
+    -0.045,
+    -0.49,
+    0.233
+   ],
+   "reuse": true,
+   "driver": "bar and arm",
+   "formula": "lower eye on the arm, upper eye on the end of the bar",
+   "basis": "estimate"
+  },
+  "anti_roll_bar": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Anti_roll_bar"
+   ],
+   "pivot": [
+    -0.4245,
+    0.25,
+    0.2182
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "reuse": true,
+   "driver": "both front wheels",
+   "formula": "angle = -asin(m / 0.380), m = mean rise of the two arm ends (LNK points). With unequal travel the bar twists: the ends differ by asin(difference/0.76) - bend the arms of the bar if you show it",
+   "basis": "estimate"
+  },
+  "arm_L": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Arm_rear_L",
+    "Bearing_hub_rear_RL",
+    "Bracket_damper_L",
+    "Brake_drum_RL",
+    "Brake_wheel_cylinder_RL",
+    "End_cable_RL",
+    "Flange_arm_L",
+    "Hub_cap_rear_RL",
+    "Hub_rear_RL",
+    "Mount_regulator_on_beam",
+    "Pin_hub_RL",
+    "Shield_brake_RL",
+    "Support_brake_shoe_RL",
+    "Tyre_RL",
+    "Wheel_bolts_RL",
+    "Wheel_rim_RL"
+   ],
+   "pivot": [
+    -2.0,
+    0.56,
+    0.31
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_travel_m": [
+    -0.06,
+    0.02
+   ],
+   "range_deg": [
+    -7.0,
+    2.4
+   ],
+   "reuse": true,
+   "note": "handbrake cable and brake hose bend; the movers of the rear brake have this one as parent",
+   "driver": "wheel travel w",
+   "formula": "angle = asin(w / 0.492): the wheel goes up",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_wheel_RL"
+   ]
+  },
+  "damper_rear_RL": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Cup_spring_rear_L",
+    "Damper_rear_L"
+   ],
+   "a": [
+    -2.452,
+    0.53,
+    0.25
+   ],
+   "a_moves_with": "arm_L",
+   "b": [
+    -2.452,
+    0.5,
+    0.72
+   ],
+   "driver": "arm",
+   "formula": "lower eye a on the arm, points at the upper mount b",
+   "basis": "estimate"
+  },
+  "damper_rod_rear_RL": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Boot_damper_rear_L",
+    "Piston_rod_rear_L"
+   ],
+   "a": [
+    -2.452,
+    0.5,
+    0.72
+   ],
+   "b": [
+    -2.452,
+    0.53,
+    0.25
+   ],
+   "b_moves_with": "arm_L",
+   "driver": "arm",
+   "formula": "upper end fixed, points at the lower eye",
+   "basis": "estimate"
+  },
+  "spring_rear_RL": {
+   "group": "suspension",
+   "type": "stretch",
+   "parts": [
+    "Spring_rear_L"
+   ],
+   "a": [
+    -2.452,
+    0.5015,
+    0.6965
+   ],
+   "b": [
+    -2.452,
+    0.5216,
+    0.3816
+   ],
+   "b_moves_with": "damper_rear_RL",
+   "reuse": true,
+   "driver": "damper_rear",
+   "formula": "upper end fixed, lower end moves with the cup on the damper",
+   "basis": "estimate"
+  },
+  "arm_R": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Arm_rear_R",
+    "Bearing_hub_rear_RR",
+    "Bracket_damper_R",
+    "Brake_drum_RR",
+    "Brake_wheel_cylinder_RR",
+    "End_cable_RR",
+    "Flange_arm_R",
+    "Hub_cap_rear_RR",
+    "Hub_rear_RR",
+    "Pin_hub_RR",
+    "Shield_brake_RR",
+    "Support_brake_shoe_RR",
+    "Tyre_RR",
+    "Wheel_bolts_RR",
+    "Wheel_rim_RR"
+   ],
+   "pivot": [
+    -2.0,
+    -0.56,
+    0.31
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_travel_m": [
+    -0.06,
+    0.02
+   ],
+   "range_deg": [
+    -7.0,
+    2.4
+   ],
+   "reuse": true,
+   "note": "handbrake cable and brake hose bend; the movers of the rear brake have this one as parent",
+   "driver": "wheel travel w",
+   "formula": "angle = asin(w / 0.492): the wheel goes up",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_wheel_RR"
+   ]
+  },
+  "damper_rear_RR": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Cup_spring_rear_R",
+    "Damper_rear_R"
+   ],
+   "a": [
+    -2.452,
+    -0.53,
+    0.25
+   ],
+   "a_moves_with": "arm_R",
+   "b": [
+    -2.452,
+    -0.5,
+    0.72
+   ],
+   "driver": "arm",
+   "formula": "lower eye a on the arm, points at the upper mount b",
+   "basis": "estimate"
+  },
+  "damper_rod_rear_RR": {
+   "group": "suspension",
+   "type": "aim",
+   "parts": [
+    "Boot_damper_rear_R",
+    "Piston_rod_rear_R"
+   ],
+   "a": [
+    -2.452,
+    -0.5,
+    0.72
+   ],
+   "b": [
+    -2.452,
+    -0.53,
+    0.25
+   ],
+   "b_moves_with": "arm_R",
+   "driver": "arm",
+   "formula": "upper end fixed, points at the lower eye",
+   "basis": "estimate"
+  },
+  "spring_rear_RR": {
+   "group": "suspension",
+   "type": "stretch",
+   "parts": [
+    "Spring_rear_R"
+   ],
+   "a": [
+    -2.452,
+    -0.5015,
+    0.6965
+   ],
+   "b": [
+    -2.452,
+    -0.5216,
+    0.3816
+   ],
+   "b_moves_with": "damper_rear_RR",
+   "reuse": true,
+   "driver": "damper_rear",
+   "formula": "upper end fixed, lower end moves with the cup on the damper",
+   "basis": "estimate"
+  },
+  "rear_beam": {
+   "group": "suspension",
+   "type": "rotate",
+   "parts": [
+    "Rear_beam"
+   ],
+   "pivot": [
+    -2.0,
+    0.56,
+    0.31
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "reuse": true,
+   "driver": "both rear wheels",
+   "formula": "angle = mean of arm_L and arm_R; the beam twists by the difference",
+   "basis": "estimate"
+  },
+  "column_shaft": {
+   "group": "steering",
+   "type": "rotate",
+   "parts": [
+    "Shaft_steering_column",
+    "Steering_wheel",
+    "Yoke_steering_upper"
+   ],
+   "pivot": [
+    -0.52,
+    0.325,
+    0.64
+   ],
+   "axis": [
+    -0.86503,
+    0.0,
+    0.50172
+   ],
+   "range_deg": [
+    -720.0,
+    720.0
+   ],
+   "opposite": "right-hand rule about this axis, which points at the driver",
+   "driver": "steering wheel, deg, + = left",
+   "formula": "angle = steering wheel angle, -720..720",
+   "basis": "4 turns lock to lock (status/Chassis.md)"
+  },
+  "intermediate_shaft": {
+   "group": "steering",
+   "type": "rotate",
+   "parts": [
+    "Intermediate_shaft_steering",
+    "Universal_joint_steering_lower",
+    "Universal_joint_steering_upper"
+   ],
+   "pivot": [
+    -0.52,
+    0.325,
+    0.64
+   ],
+   "axis": [
+    -0.91634,
+    -0.03984,
+    0.39841
+   ],
+   "cross_pin_lower": [
+    0.39873,
+    0.0,
+    0.91707
+   ],
+   "cross_pin_upper": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "UD": [
+    -0.86503,
+    0.0,
+    0.50172
+   ],
+   "SHD": [
+    -0.91634,
+    -0.03984,
+    0.39841
+   ],
+   "joint_angle_deg": 6.9965,
+   "driver": "column_shaft through the universal joint",
+   "formula": "b = cross_pin_upper turned by the wheel angle about axis UD; a = normalize(cross(b, SHD)); angle = atan2(dot(a, cross(SHD, cross_pin_lower)), dot(a, cross_pin_lower)), plus the multiple of 180 deg nearest to the wheel angle",
+   "basis": "estimate"
+  },
+  "cross": {
+   "group": "steering",
+   "type": "rigid",
+   "parts": [
+    "Cross_steering"
+   ],
+   "pivot": [
+    -0.52,
+    0.325,
+    0.64
+   ],
+   "driver": "both yokes",
+   "formula": "frame [a, b, a x b] of intermediate_shaft about pivot",
+   "basis": "estimate"
+  },
+  "pinion": {
+   "group": "steering",
+   "type": "rotate",
+   "parts": [
+    "Pinion_shaft_steering"
+   ],
+   "pivot": [
+    -0.23073,
+    0.335,
+    0.49128
+   ],
+   "axis": [
+    -0.77251,
+    0.0,
+    0.63501
+   ],
+   "teeth": 6,
+   "driver": "intermediate_shaft",
+   "formula": "same angle as intermediate_shaft (the rubber coupling bends)",
+   "basis": "estimate"
+  },
+  "rack": {
+   "group": "steering",
+   "type": "slide",
+   "parts": [
+    "Boot_seal_rack",
+    "Carrier_rods",
+    "Rack_bar_steering"
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_m": [
+    -0.0625,
+    0.0625
+   ],
+   "pitch_radius_m": 0.00497,
+   "driver": "pinion",
+   "formula": "y = -0.004974 m * angle in rad (wheel to the left: rack to the right)",
+   "basis": "estimate: limited by the room in the model; real travel is larger (about 72 mm each way, not confirmed)"
+  },
+  "rack_boot_L": {
+   "group": "steering",
+   "type": "stretch",
+   "parts": [
+    "Boot_rack_L"
+   ],
+   "a": [
+    -0.24,
+    0.1665,
+    0.48
+   ],
+   "b": [
+    -0.24,
+    0.0465,
+    0.48
+   ],
+   "b_moves_with": "rack",
+   "driver": "rack",
+   "formula": "outer end fixed, inner end moves with the rack",
+   "basis": "estimate"
+  },
+  "rack_boot_R": {
+   "group": "steering",
+   "type": "stretch",
+   "parts": [
+    "Boot_rack_R"
+   ],
+   "a": [
+    -0.24,
+    -0.1665,
+    0.48
+   ],
+   "b": [
+    -0.24,
+    -0.0465,
+    0.48
+   ],
+   "b_moves_with": "rack",
+   "driver": "rack",
+   "formula": "outer end fixed, inner end moves with the rack",
+   "basis": "estimate"
+  },
+  "steer_FL": {
+   "group": "steering",
+   "type": "rotate",
+   "parts": [
+    "Axis_wheel_FL",
+    "Ball_joint_FL",
+    "Ball_joint_rod_FL",
+    "Bearing_hub_front_FL",
+    "Bolts_knuckle_strut_FL",
+    "Bracket_caliper_FL",
+    "Brake_disc_FL",
+    "Brake_hose_FL",
+    "Cup_spring_front_FL",
+    "Damper_front_FL",
+    "Flange_hub_FL",
+    "Hub_front_FL",
+    "Outer_joint_left",
+    "Splash_shield_front_FL",
+    "Steering_arm_FL",
+    "Steering_knuckle_FL",
+    "Tyre_FL",
+    "Wheel_bolts_FL",
+    "Wheel_rim_FL"
+   ],
+   "parent": "upright_FL",
+   "pivot": [
+    0.0,
+    0.635,
+    0.172
+   ],
+   "axis": [
+    -0.01524,
+    -0.12898,
+    0.99153
+   ],
+   "table_wheel_deg": [
+    [
+     -720,
+     -25.14
+    ],
+    [
+     -630,
+     -21.92
+    ],
+    [
+     -540,
+     -18.73
+    ],
+    [
+     -450,
+     -15.59
+    ],
+    [
+     -360,
+     -12.45
+    ],
+    [
+     -270,
+     -9.35
+    ],
+    [
+     -180,
+     -6.23
+    ],
+    [
+     -90,
+     -3.13
+    ],
+    [
+     0,
+     0.0
+    ],
+    [
+     90,
+     3.13
+    ],
+    [
+     180,
+     6.31
+    ],
+    [
+     270,
+     9.52
+    ],
+    [
+     360,
+     12.8
+    ],
+    [
+     450,
+     16.14
+    ],
+    [
+     540,
+     19.59
+    ],
+    [
+     630,
+     23.14
+    ],
+    [
+     720,
+     26.86
+    ]
+   ],
+   "reuse": true,
+   "driver": "rack and suspension",
+   "formula": "the tie rod keeps its length: solve |JO' - (T_IN + rack)| = L for the angle; at standing height use table_wheel_deg (linear between the points)",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_steer_FL"
+   ]
+  },
+  "tie_rod_FL": {
+   "group": "steering",
+   "type": "aim",
+   "parts": [
+    "Rod_end_FL",
+    "Tie_rod_FL"
+   ],
+   "a": [
+    -0.19,
+    0.03,
+    0.48
+   ],
+   "a_moves_with": "rack",
+   "b": [
+    -0.15,
+    0.592,
+    0.452
+   ],
+   "b_moves_with": "steer_FL",
+   "length": 0.56412,
+   "reuse": true,
+   "driver": "rack and wheel",
+   "formula": "inner end a moves with the rack, outer end b with the steering arm",
+   "basis": "estimate"
+  },
+  "steer_FR": {
+   "group": "steering",
+   "type": "rotate",
+   "parts": [
+    "Axis_wheel_FR",
+    "Ball_joint_FR",
+    "Ball_joint_rod_FR",
+    "Bearing_hub_front_FR",
+    "Bolts_knuckle_strut_FR",
+    "Bracket_caliper_FR",
+    "Brake_disc_FR",
+    "Brake_hose_FR",
+    "Cup_spring_front_FR",
+    "Damper_front_FR",
+    "Flange_hub_FR",
+    "Hub_front_FR",
+    "Outer_joint_right",
+    "Splash_shield_front_FR",
+    "Steering_arm_FR",
+    "Steering_knuckle_FR",
+    "Tyre_FR",
+    "Wheel_bolts_FR",
+    "Wheel_rim_FR"
+   ],
+   "parent": "upright_FR",
+   "pivot": [
+    0.0,
+    -0.635,
+    0.172
+   ],
+   "axis": [
+    -0.01524,
+    0.12898,
+    0.99153
+   ],
+   "table_wheel_deg": [
+    [
+     -720,
+     -26.86
+    ],
+    [
+     -630,
+     -23.16
+    ],
+    [
+     -540,
+     -19.59
+    ],
+    [
+     -450,
+     -16.16
+    ],
+    [
+     -360,
+     -12.8
+    ],
+    [
+     -270,
+     -9.54
+    ],
+    [
+     -180,
+     -6.31
+    ],
+    [
+     -90,
+     -3.15
+    ],
+    [
+     0,
+     0.0
+    ],
+    [
+     90,
+     3.11
+    ],
+    [
+     180,
+     6.23
+    ],
+    [
+     270,
+     9.33
+    ],
+    [
+     360,
+     12.45
+    ],
+    [
+     450,
+     15.57
+    ],
+    [
+     540,
+     18.73
+    ],
+    [
+     630,
+     21.91
+    ],
+    [
+     720,
+     25.14
+    ]
+   ],
+   "reuse": true,
+   "driver": "rack and suspension",
+   "formula": "the tie rod keeps its length: solve |JO' - (T_IN + rack)| = L for the angle; at standing height use table_wheel_deg (linear between the points)",
+   "basis": "estimate",
+   "nodes": [
+    "Axis_steer_FR"
+   ]
+  },
+  "tie_rod_FR": {
+   "group": "steering",
+   "type": "aim",
+   "parts": [
+    "Rod_end_FR",
+    "Tie_rod_FR"
+   ],
+   "a": [
+    -0.19,
+    -0.03,
+    0.48
+   ],
+   "a_moves_with": "rack",
+   "b": [
+    -0.15,
+    -0.592,
+    0.452
+   ],
+   "b_moves_with": "steer_FR",
+   "length": 0.56412,
+   "reuse": true,
+   "driver": "rack and wheel",
+   "formula": "inner end a moves with the rack, outer end b with the steering arm",
+   "basis": "estimate"
+  },
+  "driveshaft_FL": {
+   "group": "steering",
+   "type": "aim",
+   "parts": [
+    "Driveshaft_left"
+   ],
+   "a": [
+    0.0,
+    0.588,
+    0.2925
+   ],
+   "a_moves_with": "steer_FL",
+   "b": [
+    0.03,
+    0.444,
+    0.316
+   ],
+   "reuse": true,
+   "driver": "suspension and steering",
+   "formula": "outer joint a moves with the wheel, inner joint b stays (it lets the shaft slide). Turns about its own line with the wheel as well",
+   "basis": "estimate"
+  },
+  "driveshaft_FR": {
+   "group": "steering",
+   "type": "aim",
+   "parts": [
+    "Driveshaft_right"
+   ],
+   "a": [
+    0.0,
+    -0.588,
+    0.2925
+   ],
+   "a_moves_with": "steer_FR",
+   "b": [
+    0.03,
+    -0.018,
+    0.316
+   ],
+   "reuse": true,
+   "driver": "suspension and steering",
+   "formula": "outer joint a moves with the wheel, inner joint b stays (it lets the shaft slide). Turns about its own line with the wheel as well",
+   "basis": "estimate"
+  },
+  "oil_valve": {
+   "group": "fluids",
+   "type": "slide",
+   "parts": [
+    "Valve_oil_pressure"
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.012
+   ],
+   "opens_bar": 4.4,
+   "driver": "oil pressure",
+   "formula": "d = 0 up to 4.4 bar (4.5 kgf/cm2), then 0.004 m per bar, never more than 0.012",
+   "basis": "pressure sourced, lift estimate"
+  },
+  "oil_valve_spring": {
+   "group": "fluids",
+   "type": "stretch",
+   "parts": [
+    "Spring_oil_pressure"
+   ],
+   "a": [
+    0.2139,
+    -0.3775,
+    0.306
+   ],
+   "b": [
+    0.1681,
+    -0.3775,
+    0.306
+   ],
+   "b_moves_with": "oil_valve",
+   "driver": "oil_valve",
+   "formula": "plug end fixed",
+   "basis": "estimate"
+  },
+  "oil_filter_bypass": {
+   "group": "fluids",
+   "type": "slide",
+   "parts": [
+    "Oil_filter_bypass"
+   ],
+   "axis": [
+    0.99144,
+    0.0,
+    -0.13053
+   ],
+   "range_m": [
+    0,
+    0.004
+   ],
+   "driver": "pressure difference over the element",
+   "formula": "d = 0 below 1 bar, 0.003 m per bar above, never more than 0.004 (estimate)",
+   "basis": "estimate"
+  },
+  "oil_filter_bypass_spring": {
+   "group": "fluids",
+   "type": "stretch",
+   "parts": [
+    "Spring_oil_filter_bypass"
+   ],
+   "a": [
+    0.06812,
+    -0.1075,
+    0.44779
+   ],
+   "b": [
+    0.05692,
+    -0.1075,
+    0.44927
+   ],
+   "b_moves_with": "oil_filter_bypass",
+   "driver": "oil_filter_bypass",
+   "formula": "inner end fixed",
+   "basis": "estimate"
+  },
+  "fuel_pump_rotor": {
+   "group": "fluids",
+   "type": "rotate",
+   "parts": [
+    "Rotor_fuel_pump"
+   ],
+   "pivot": [
+    -1.86,
+    -0.33,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "driver": "fuel pump relay",
+   "formula": "about 6000 rpm while the pump runs (estimate); show it slower",
+   "basis": "estimate"
+  },
+  "fuel_float": {
+   "group": "fluids",
+   "type": "rotate",
+   "parts": [
+    "Float_fuel_level"
+   ],
+   "pivot": [
+    -1.86,
+    -0.371,
+    0.32
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_deg": [
+    -67,
+    67
+   ],
+   "tank_z": [
+    0.21,
+    0.43
+   ],
+   "driver": "fuel level 0..1",
+   "formula": "angle = -asin((0.228 + 0.184 * level - 0.320) / 0.100), mesh is drawn at level 0.5",
+   "basis": "estimate"
+  },
+  "alternator": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Pulley_alternator",
+    "Rotor_alternator"
+   ],
+   "pivot": [
+    0.45475,
+    -0.345,
+    0.41505
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": 1.931,
+   "driver": "crankshaft by the belt",
+   "formula": "angle = 1.931 * crank angle, same direction (belt radii of the model 56 / 29 mm)",
+   "basis": "estimate"
+  },
+  "starter_plunger": {
+   "group": "electrics",
+   "type": "slide",
+   "parts": [
+    "Plunger_starter"
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.01116
+   ],
+   "driver": "starter relay 0..1",
+   "formula": "d = tan-law of the fork: 0.0212 * (tan 14.74 - tan(14.74 deg - fork angle)), up to 0.0112 m",
+   "basis": "estimate"
+  },
+  "starter_plunger_spring": {
+   "group": "electrics",
+   "type": "stretch",
+   "parts": [
+    "Spring_plunger_starter"
+   ],
+   "a": [
+    0.05967,
+    0.2108,
+    0.52919
+   ],
+   "b": [
+    0.05967,
+    0.1987,
+    0.52919
+   ],
+   "b_moves_with": "starter_plunger",
+   "driver": "starter_plunger",
+   "formula": "rear end fixed",
+   "basis": "estimate"
+  },
+  "starter_contact": {
+   "group": "electrics",
+   "type": "slide",
+   "parts": [
+    "Contact_starter"
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.003
+   ],
+   "driver": "end of the plunger travel",
+   "formula": "d = 0.0030 * clamp((relay - 0.75) / 0.25, 0, 1): touches at 1, only then the motor runs",
+   "basis": "estimate"
+  },
+  "starter_fork": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Fork_starter"
+   ],
+   "pivot": [
+    0.0707,
+    0.158,
+    0.51109
+   ],
+   "axis": [
+    -0.85412,
+    0.0,
+    -0.52007
+   ],
+   "range_deg": [
+    0,
+    29.49
+   ],
+   "driver": "starter relay",
+   "formula": "angle = 29.49 deg * relay (upper end back, lower end towards the engine)",
+   "basis": "estimate"
+  },
+  "starter_drive": {
+   "group": "electrics",
+   "type": "slide",
+   "parts": [
+    "Drive_starter"
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.02
+   ],
+   "spin_pivot": [
+    0.09046,
+    0.0,
+    0.47863
+   ],
+   "spin_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "teeth": 9,
+   "ring_teeth": 129,
+   "mesh_phase_deg": 20,
+   "driver": "fork and shaft",
+   "formula": "d = -Y, 0.010 - 0.038 * tan(14.74 deg - fork angle), 0.020 m when engaged; also turns with starter_shaft. Engaged: speed = crank * 129 / 9 at most; when the engine is faster the freewheel slips. mesh_phase_deg = spin at which the teeth of the engaged pinion stand between those of the ring gear at crank angle 0",
+   "basis": "estimate"
+  },
+  "starter_shaft": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Shaft_starter"
+   ],
+   "pivot": [
+    0.09046,
+    0.0,
+    0.47863
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "driver": "starter motor",
+   "formula": "engine cranking: angle = -(129 / 9) * crank angle",
+   "basis": "9 teeth from catalogues, 129 from the model"
+  },
+  "starter_armature": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Armature_starter"
+   ],
+   "pivot": [
+    0.09046,
+    0.0,
+    0.47863
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": 4.61538,
+   "driver": "starter motor",
+   "formula": "angle = 4.615 * starter_shaft (planetary gear 13 / 17 / 47, ring fixed)",
+   "basis": "estimate"
+  },
+  "starter_planet_1": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Planet_starter_1"
+   ],
+   "parent": "starter_shaft",
+   "pivot": [
+    0.08305,
+    0.19,
+    0.4908
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": -2.76471,
+   "driver": "starter_shaft",
+   "formula": "orbits with starter_shaft; on its own pin it turns by -47/17 of the shaft angle",
+   "basis": "estimate"
+  },
+  "starter_planet_2": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Planet_starter_2"
+   ],
+   "parent": "starter_shaft",
+   "pivot": [
+    0.10471,
+    0.19,
+    0.47896
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": -2.76471,
+   "driver": "starter_shaft",
+   "formula": "orbits with starter_shaft; on its own pin it turns by -47/17 of the shaft angle",
+   "basis": "estimate"
+  },
+  "starter_planet_3": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Planet_starter_3"
+   ],
+   "parent": "starter_shaft",
+   "pivot": [
+    0.08363,
+    0.19,
+    0.46613
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": -2.76471,
+   "driver": "starter_shaft",
+   "formula": "orbits with starter_shaft; on its own pin it turns by -47/17 of the shaft angle",
+   "basis": "estimate"
+  },
+  "wiper_crank": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Crank_wiper",
+    "Wheel_wiper"
+   ],
+   "pivot": [
+    -0.44,
+    0.228,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "crank_pin": [
+    -0.44,
+    0.204,
+    0.967
+   ],
+   "crank_m": 0.024,
+   "driver": "wiper motor",
+   "formula": "angle = -360 deg * phase; phase 0 = parked, one turn = one stroke up and down; about 45 and 65 turns per minute (estimate)",
+   "basis": "estimate"
+  },
+  "wiper_armature": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Armature_wiper"
+   ],
+   "pivot": [
+    -0.4635,
+    0.262,
+    0.917
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "ratio": 40,
+   "driver": "wiper motor",
+   "formula": "angle = 40 * crank angle (estimate); show it slower",
+   "basis": "estimate"
+  },
+  "wiper_spindle_L": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Spindle_wiper_L",
+    "Wiper_front_L"
+   ],
+   "pivot": [
+    -0.43346,
+    0.44718,
+    0.9535
+   ],
+   "axis": [
+    0.57472,
+    0.17361,
+    0.79973
+   ],
+   "table_phase_deg": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0417,
+     -2.43
+    ],
+    [
+     0.0833,
+     -8.05
+    ],
+    [
+     0.125,
+     -16.06
+    ],
+    [
+     0.1667,
+     -25.66
+    ],
+    [
+     0.2083,
+     -36.21
+    ],
+    [
+     0.25,
+     -47.24
+    ],
+    [
+     0.2917,
+     -58.37
+    ],
+    [
+     0.3333,
+     -69.2
+    ],
+    [
+     0.375,
+     -79.22
+    ],
+    [
+     0.4167,
+     -87.65
+    ],
+    [
+     0.4583,
+     -93.29
+    ],
+    [
+     0.5,
+     -94.69
+    ],
+    [
+     0.5417,
+     -91.13
+    ],
+    [
+     0.5833,
+     -83.43
+    ],
+    [
+     0.625,
+     -73.24
+    ],
+    [
+     0.6667,
+     -61.98
+    ],
+    [
+     0.7083,
+     -50.56
+    ],
+    [
+     0.75,
+     -39.51
+    ],
+    [
+     0.7917,
+     -29.16
+    ],
+    [
+     0.8333,
+     -19.76
+    ],
+    [
+     0.875,
+     -11.62
+    ],
+    [
+     0.9167,
+     -5.17
+    ],
+    [
+     0.9583,
+     -1.05
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "lever_m": 0.033,
+   "rod_m": 0.22019,
+   "driver": "wiper_crank",
+   "formula": "four-bar linkage; angle by table_phase_deg (linear between the points), 0 = parked. The blade stays within about 12 mm of the glass",
+   "basis": "estimate"
+  },
+  "wiper_rod_L": {
+   "group": "electrics",
+   "type": "aim",
+   "parts": [
+    "Rod_wiper_L"
+   ],
+   "a": [
+    -0.44,
+    0.204,
+    0.967
+   ],
+   "a_moves_with": "wiper_crank",
+   "b": [
+    -0.44981,
+    0.42394,
+    0.97029
+   ],
+   "b_moves_with": "wiper_spindle_L",
+   "driver": "wiper_crank and wiper_spindle",
+   "formula": "a on the crank pin, b on the lever pin",
+   "basis": "estimate"
+  },
+  "wiper_spindle_R": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Spindle_wiper_R",
+    "Wiper_front_R"
+   ],
+   "pivot": [
+    -0.35909,
+    -0.1172,
+    0.9535
+   ],
+   "axis": [
+    0.63841,
+    -0.0349,
+    0.76891
+   ],
+   "table_phase_deg": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0417,
+     -4.14
+    ],
+    [
+     0.0833,
+     -11.1
+    ],
+    [
+     0.125,
+     -20.04
+    ],
+    [
+     0.1667,
+     -30.23
+    ],
+    [
+     0.2083,
+     -41.18
+    ],
+    [
+     0.25,
+     -52.48
+    ],
+    [
+     0.2917,
+     -63.82
+    ],
+    [
+     0.3333,
+     -74.82
+    ],
+    [
+     0.375,
+     -84.86
+    ],
+    [
+     0.4167,
+     -92.81
+    ],
+    [
+     0.4583,
+     -96.75
+    ],
+    [
+     0.5,
+     -95.23
+    ],
+    [
+     0.5417,
+     -89.29
+    ],
+    [
+     0.5833,
+     -80.86
+    ],
+    [
+     0.625,
+     -71.12
+    ],
+    [
+     0.6667,
+     -60.67
+    ],
+    [
+     0.7083,
+     -49.82
+    ],
+    [
+     0.75,
+     -38.85
+    ],
+    [
+     0.7917,
+     -28.08
+    ],
+    [
+     0.8333,
+     -17.97
+    ],
+    [
+     0.875,
+     -9.22
+    ],
+    [
+     0.9167,
+     -2.72
+    ],
+    [
+     0.9583,
+     0.54
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "lever_m": 0.033,
+   "rod_m": 0.34972,
+   "driver": "wiper_crank",
+   "formula": "four-bar linkage; angle by table_phase_deg (linear between the points), 0 = parked. The blade stays within about 12 mm of the glass",
+   "basis": "estimate"
+  },
+  "wiper_rod_R": {
+   "group": "electrics",
+   "type": "aim",
+   "parts": [
+    "Rod_wiper_R"
+   ],
+   "a": [
+    -0.44,
+    0.204,
+    0.967
+   ],
+   "a_moves_with": "wiper_crank",
+   "b": [
+    -0.37784,
+    -0.14015,
+    0.96802
+   ],
+   "b_moves_with": "wiper_spindle_R",
+   "driver": "wiper_crank and wiper_spindle",
+   "formula": "a on the crank pin, b on the lever pin",
+   "basis": "estimate"
+  },
+  "blower": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Rotor_blower"
+   ],
+   "pivot": [
+    -0.285,
+    -0.39,
+    0.735
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "driver": "fan switch",
+   "formula": "up to about 3000 rpm at the fastest speed (estimate); show it slower",
+   "basis": "estimate"
+  },
+  "heater_flap": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Flap_heater"
+   ],
+   "pivot": [
+    -0.285,
+    -0.215,
+    0.735
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_deg": [
+    -172,
+    0
+   ],
+   "driver": "temperature knob 0..1",
+   "formula": "angle = -172 deg * heat; 0 = radiator shut (cold), -172 = way over the radiator shut (hot)",
+   "basis": "estimate"
+  },
+  "horn": {
+   "group": "electrics",
+   "type": "slide",
+   "parts": [
+    "Diaphragm_horn"
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "range_m": [
+    0,
+    0.0008
+   ],
+   "driver": "horn button",
+   "formula": "d = 0.0003 m * sin(2 pi 400 t); a real picture is a blur, show 0.0008 at 20 Hz",
+   "basis": "estimate"
+  },
+  "washer_pump": {
+   "group": "electrics",
+   "type": "rotate",
+   "parts": [
+    "Rotor_washer_pump"
+   ],
+   "pivot": [
+    0.33,
+    0.622,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "driver": "washer stalk",
+   "formula": "about 10000 rpm (estimate); show it slower",
+   "basis": "estimate"
+  }
+ },
+ "fixed_parts": [
+  "Alternator",
+  "Boot_link_handbrake",
+  "Brake_booster",
+  "Brake_master_cylinder",
+  "Bush_rack_steering",
+  "Cable_handbrake_L",
+  "Cable_handbrake_R",
+  "Clamp_boot_rack_L",
+  "Clamp_boot_rack_R",
+  "Filter_cabin",
+  "Fork_lever_regulator",
+  "Fuel_pump",
+  "Heater_core",
+  "Heater_housing",
+  "Horn",
+  "Housing_clutch",
+  "Housing_valve_oil",
+  "Micromotor_heater",
+  "Motor_blower",
+  "Oil_filter",
+  "Oil_filter_element",
+  "Pinion_steering",
+  "Pipes_heater_core",
+  "Rack_steering",
+  "Regulator_brushes_alternator",
+  "Regulator_pressure_rear_brake",
+  "Starter",
+  "Steering_column",
+  "Stop_rack_steering",
+  "Washer_pump",
+  "Wiper_linkage"
+ ],
+ "test": {
+  "state": {
+   "brake": 1.0,
+   "hand": 0.5,
+   "steer": 300.0,
+   "FL": 0.03,
+   "FR": -0.02,
+   "RL": 0.04,
+   "RR": -0.03,
+   "oil": 0.5,
+   "fuel": 0.8,
+   "start": 1.0,
+   "wipe": 0.3,
+   "flap": 0.5,
+   "reg": 1.0
+  },
+  "tolerance_m": 0.0005,
+  "points": {
+   "brake_pedal": {
+    "from": [
+     -0.6653,
+     0.286,
+     0.54806
+    ],
+    "to": [
+     -0.61859,
+     0.286,
+     0.52747
+    ]
+   },
+   "brake_pushrod": {
+    "from": [
+     -0.40325,
+     0.265,
+     0.77292
+    ],
+    "to": [
+     -0.39695,
+     0.265,
+     0.77283
+    ]
+   },
+   "booster_plunger": {
+    "from": [
+     -0.2744,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.26813,
+     0.265,
+     0.818
+    ]
+   },
+   "booster_body": {
+    "from": [
+     -0.2731,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.26753,
+     0.265,
+     0.818
+    ]
+   },
+   "booster_diaphragm": {
+    "from": [
+     -0.24885,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.24616,
+     0.265,
+     0.818
+    ]
+   },
+   "booster_spring": {
+    "from": [
+     -0.22349,
+     0.26534,
+     0.8183
+    ],
+    "to": [
+     -0.2207,
+     0.26534,
+     0.8183
+    ]
+   },
+   "booster_boots": {
+    "from": [
+     -0.253,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.25021,
+     0.265,
+     0.818
+    ]
+   },
+   "booster_tail_boot": {
+    "from": [
+     -0.31332,
+     0.265,
+     0.80171
+    ],
+    "to": [
+     -0.31017,
+     0.265,
+     0.80169
+    ]
+   },
+   "master_rear": {
+    "from": [
+     -0.1395,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.13393,
+     0.265,
+     0.818
+    ]
+   },
+   "master_front": {
+    "from": [
+     -0.0525,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.04971,
+     0.265,
+     0.818
+    ]
+   },
+   "master_spring_rear": {
+    "from": [
+     -0.08746,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.08328,
+     0.265,
+     0.818
+    ]
+   },
+   "master_spring_front": {
+    "from": [
+     -0.02159,
+     0.265,
+     0.818
+    ],
+    "to": [
+     -0.0202,
+     0.265,
+     0.818
+    ]
+   },
+   "caliper_slide_FL": {
+    "from": [
+     0.09951,
+     0.701,
+     0.30658
+    ],
+    "to": [
+     0.08331,
+     0.71848,
+     0.33935
+    ]
+   },
+   "caliper_piston_FL": {
+    "from": [
+     0.08586,
+     0.66015,
+     0.30214
+    ],
+    "to": [
+     0.07708,
+     0.67592,
+     0.33436
+    ]
+   },
+   "caliper_boot_FL": {
+    "from": [
+     0.08586,
+     0.6766,
+     0.30214
+    ],
+    "to": [
+     0.07422,
+     0.69212,
+     0.33445
+    ]
+   },
+   "caliper_slide_FR": {
+    "from": [
+     0.09951,
+     -0.701,
+     0.30658
+    ],
+    "to": [
+     0.11271,
+     -0.67938,
+     0.2838
+    ]
+   },
+   "caliper_piston_FR": {
+    "from": [
+     0.08586,
+     -0.66015,
+     0.30214
+    ],
+    "to": [
+     0.09195,
+     -0.64157,
+     0.28
+    ]
+   },
+   "caliper_boot_FR": {
+    "from": [
+     0.08586,
+     -0.6766,
+     0.30214
+    ],
+    "to": [
+     0.09486,
+     -0.65776,
+     0.27987
+    ]
+   },
+   "shoe_front_RL": {
+    "from": [
+     -2.43059,
+     0.6825,
+     0.29155
+    ],
+    "to": [
+     -2.43029,
+     0.6825,
+     0.32643
+    ]
+   },
+   "wheel_piston_front_RL": {
+    "from": [
+     -2.47195,
+     0.67293,
+     0.3716
+    ],
+    "to": [
+     -2.46461,
+     0.67293,
+     0.4097
+    ]
+   },
+   "adjuster_ring_front_RL": {
+    "from": [
+     -2.48065,
+     0.6685,
+     0.37167
+    ],
+    "to": [
+     -2.47405,
+     0.6685,
+     0.41054
+    ]
+   },
+   "shoe_rear_RL": {
+    "from": [
+     -2.55341,
+     0.6825,
+     0.29155
+    ],
+    "to": [
+     -2.55348,
+     0.6825,
+     0.33648
+    ]
+   },
+   "wheel_piston_rear_RL": {
+    "from": [
+     -2.51205,
+     0.67293,
+     0.3716
+    ],
+    "to": [
+     -2.50611,
+     0.67293,
+     0.41309
+    ]
+   },
+   "adjuster_ring_rear_RL": {
+    "from": [
+     -2.50335,
+     0.6685,
+     0.37167
+    ],
+    "to": [
+     -2.49667,
+     0.6685,
+     0.41238
+    ]
+   },
+   "wheel_cylinder_spring_RL": {
+    "from": [
+     -2.49197,
+     0.6685,
+     0.3716
+    ],
+    "to": [
+     -2.48533,
+     0.6685,
+     0.41139
+    ]
+   },
+   "drum_lever_RL": {
+    "from": [
+     -2.53547,
+     0.681,
+     0.28917
+    ],
+    "to": [
+     -2.5319,
+     0.681,
+     0.33198
+    ]
+   },
+   "drum_strut_RL": {
+    "from": [
+     -2.4955,
+     0.67925,
+     0.33855
+    ],
+    "to": [
+     -2.49131,
+     0.67925,
+     0.37872
+    ]
+   },
+   "shoe_front_RR": {
+    "from": [
+     -2.43059,
+     -0.6825,
+     0.29155
+    ],
+    "to": [
+     -2.42827,
+     -0.6825,
+     0.26519
+    ]
+   },
+   "wheel_piston_front_RR": {
+    "from": [
+     -2.47195,
+     -0.67292,
+     0.3716
+    ],
+    "to": [
+     -2.47406,
+     -0.67292,
+     0.34275
+    ]
+   },
+   "adjuster_ring_front_RR": {
+    "from": [
+     -2.48065,
+     -0.6685,
+     0.37167
+    ],
+    "to": [
+     -2.48352,
+     -0.6685,
+     0.34224
+    ]
+   },
+   "shoe_rear_RR": {
+    "from": [
+     -2.55341,
+     -0.6825,
+     0.29155
+    ],
+    "to": [
+     -2.55163,
+     -0.6825,
+     0.25766
+    ]
+   },
+   "wheel_piston_rear_RR": {
+    "from": [
+     -2.51205,
+     -0.67292,
+     0.3716
+    ],
+    "to": [
+     -2.51562,
+     -0.67292,
+     0.34022
+    ]
+   },
+   "adjuster_ring_rear_RR": {
+    "from": [
+     -2.50335,
+     -0.6685,
+     0.37167
+    ],
+    "to": [
+     -2.50617,
+     -0.6685,
+     0.34086
+    ]
+   },
+   "wheel_cylinder_spring_RR": {
+    "from": [
+     -2.49197,
+     -0.6685,
+     0.3716
+    ],
+    "to": [
+     -2.4948,
+     -0.6685,
+     0.34148
+    ]
+   },
+   "drum_lever_RR": {
+    "from": [
+     -2.53547,
+     -0.681,
+     0.28917
+    ],
+    "to": [
+     -2.52963,
+     -0.681,
+     0.25627
+    ]
+   },
+   "drum_strut_RR": {
+    "from": [
+     -2.4955,
+     -0.67925,
+     0.33855
+    ],
+    "to": [
+     -2.49609,
+     -0.67925,
+     0.3083
+    ]
+   },
+   "handbrake_lever": {
+    "from": [
+     -1.36254,
+     0.0,
+     0.48166
+    ],
+    "to": [
+     -1.37543,
+     0.0,
+     0.51151
+    ]
+   },
+   "handbrake_equaliser": {
+    "from": [
+     -1.65515,
+     -0.06,
+     0.183
+    ],
+    "to": [
+     -1.6493,
+     -0.06,
+     0.183
+    ]
+   },
+   "regulator_piston": {
+    "from": [
+     -1.81,
+     0.555,
+     0.365
+    ],
+    "to": [
+     -1.808,
+     0.555,
+     0.365
+    ]
+   },
+   "regulator_valve": {
+    "from": [
+     -1.85755,
+     0.555,
+     0.365
+    ],
+    "to": [
+     -1.85615,
+     0.555,
+     0.365
+    ]
+   },
+   "regulator_valve_spring": {
+    "from": [
+     -1.87838,
+     0.555,
+     0.365
+    ],
+    "to": [
+     -1.87768,
+     0.555,
+     0.365
+    ]
+   },
+   "regulator_lever": {
+    "from": [
+     -1.7729,
+     0.555,
+     0.361
+    ],
+    "to": [
+     -1.77441,
+     0.555,
+     0.36105
+    ]
+   },
+   "regulator_shackle": {
+    "from": [
+     -2.08682,
+     0.627,
+     0.31996
+    ],
+    "to": [
+     -2.08686,
+     0.627,
+     0.32688
+    ]
+   },
+   "regulator_rod": {
+    "from": [
+     -1.93136,
+     0.59577,
+     0.33448
+    ],
+    "to": [
+     -1.93391,
+     0.59609,
+     0.33792
+    ]
+   },
+   "arm_front_FL": {
+    "from": [
+     -0.00248,
+     0.49875,
+     0.18807
+    ],
+    "to": [
+     -0.00248,
+     0.50026,
+     0.20284
+    ]
+   },
+   "strut_rod_FL": {
+    "from": [
+     -0.01,
+     0.57056,
+     0.66705
+    ],
+    "to": [
+     -0.0093,
+     0.57149,
+     0.66718
+    ]
+   },
+   "spring_front_FL": {
+    "from": [
+     -0.00999,
+     0.56281,
+     0.70541
+    ],
+    "to": [
+     -0.00963,
+     0.56161,
+     0.72034
+    ]
+   },
+   "tension_strut_FL": {
+    "from": [
+     0.20446,
+     0.47638,
+     0.20151
+    ],
+    "to": [
+     0.20398,
+     0.47783,
+     0.21118
+    ]
+   },
+   "bar_link_FL": {
+    "from": [
+     -0.044,
+     0.49,
+     0.2065
+    ],
+    "to": [
+     -0.044,
+     0.49246,
+     0.22034
+    ]
+   },
+   "arm_front_FR": {
+    "from": [
+     -0.00248,
+     -0.49875,
+     0.18807
+    ],
+    "to": [
+     -0.00248,
+     -0.49681,
+     0.17825
+    ]
+   },
+   "strut_rod_FR": {
+    "from": [
+     -0.01,
+     -0.57056,
+     0.66705
+    ],
+    "to": [
+     -0.01059,
+     -0.56977,
+     0.66695
+    ]
+   },
+   "spring_front_FR": {
+    "from": [
+     -0.00999,
+     -0.56281,
+     0.70541
+    ],
+    "to": [
+     -0.01035,
+     -0.56333,
+     0.69552
+    ]
+   },
+   "tension_strut_FR": {
+    "from": [
+     0.20446,
+     -0.47638,
+     0.20151
+    ],
+    "to": [
+     0.20485,
+     -0.47478,
+     0.19513
+    ]
+   },
+   "bar_link_FR": {
+    "from": [
+     -0.044,
+     -0.49,
+     0.2065
+    ],
+    "to": [
+     -0.044,
+     -0.48748,
+     0.19735
+    ]
+   },
+   "anti_roll_bar": {
+    "from": [
+     -0.23379,
+     0.0,
+     0.20239
+    ],
+    "to": [
+     -0.2337,
+     0.0,
+     0.20357
+    ]
+   },
+   "arm_L": {
+    "from": [
+     -2.2505,
+     0.569,
+     0.30025
+    ],
+    "to": [
+     -2.25046,
+     0.569,
+     0.32065
+    ]
+   },
+   "damper_rear_RL": {
+    "from": [
+     -2.452,
+     0.52252,
+     0.38513
+    ],
+    "to": [
+     -2.45433,
+     0.52179,
+     0.42203
+    ]
+   },
+   "damper_rod_rear_RL": {
+    "from": [
+     -2.452,
+     0.50851,
+     0.54847
+    ],
+    "to": [
+     -2.45334,
+     0.50944,
+     0.54852
+    ]
+   },
+   "spring_rear_RL": {
+    "from": [
+     -2.452,
+     0.51175,
+     0.53835
+    ],
+    "to": [
+     -2.45318,
+     0.51139,
+     0.55689
+    ]
+   },
+   "arm_R": {
+    "from": [
+     -2.2505,
+     -0.569,
+     0.30025
+    ],
+    "to": [
+     -2.24944,
+     -0.569,
+     0.28499
+    ]
+   },
+   "damper_rear_RR": {
+    "from": [
+     -2.452,
+     -0.52252,
+     0.38513
+    ],
+    "to": [
+     -2.44872,
+     -0.523,
+     0.3577
+    ]
+   },
+   "damper_rod_rear_RR": {
+    "from": [
+     -2.452,
+     -0.50851,
+     0.54847
+    ],
+    "to": [
+     -2.45045,
+     -0.50791,
+     0.54844
+    ]
+   },
+   "spring_rear_RR": {
+    "from": [
+     -2.452,
+     -0.51175,
+     0.53835
+    ],
+    "to": [
+     -2.45034,
+     -0.51198,
+     0.52458
+    ]
+   },
+   "rear_beam": {
+    "from": [
+     -2.12,
+     0.0,
+     0.288
+    ],
+    "to": [
+     -2.12022,
+     0.0,
+     0.28922
+    ]
+   },
+   "column_shaft": {
+    "from": [
+     -0.76611,
+     0.325,
+     0.78274
+    ],
+    "to": [
+     -0.76611,
+     0.325,
+     0.78274
+    ]
+   },
+   "intermediate_shaft": {
+    "from": [
+     -0.50491,
+     0.32624,
+     0.63415
+    ],
+    "to": [
+     -0.50481,
+     0.32537,
+     0.63431
+    ]
+   },
+   "cross": {
+    "from": [
+     -0.52,
+     0.325,
+     0.64
+    ],
+    "to": [
+     -0.52,
+     0.325,
+     0.64
+    ]
+   },
+   "pinion": {
+    "from": [
+     -0.25626,
+     0.335,
+     0.51262
+    ],
+    "to": [
+     -0.25635,
+     0.33476,
+     0.51252
+    ]
+   },
+   "rack": {
+    "from": [
+     -0.22765,
+     0.07928,
+     0.47999
+    ],
+    "to": [
+     -0.22765,
+     0.05324,
+     0.47999
+    ]
+   },
+   "rack_boot_L": {
+    "from": [
+     -0.24,
+     0.1055,
+     0.48
+    ],
+    "to": [
+     -0.24,
+     0.09226,
+     0.48
+    ]
+   },
+   "rack_boot_R": {
+    "from": [
+     -0.24,
+     -0.1055,
+     0.48
+    ],
+    "to": [
+     -0.24,
+     -0.11874,
+     0.48
+    ]
+   },
+   "steer_FL": {
+    "from": [
+     0.0,
+     0.58825,
+     0.29239
+    ],
+    "to": [
+     0.00529,
+     0.59029,
+     0.32211
+    ]
+   },
+   "tie_rod_FL": {
+    "from": [
+     -0.17516,
+     0.23576,
+     0.47228
+    ],
+    "to": [
+     -0.17399,
+     0.20978,
+     0.48179
+    ]
+   },
+   "steer_FR": {
+    "from": [
+     0.0,
+     -0.57175,
+     0.29239
+    ],
+    "to": [
+     -0.00839,
+     -0.56973,
+     0.27288
+    ]
+   },
+   "tie_rod_FR": {
+    "from": [
+     -0.17516,
+     -0.23576,
+     0.47228
+    ],
+    "to": [
+     -0.17468,
+     -0.26145,
+     0.46627
+    ]
+   },
+   "driveshaft_FL": {
+    "from": [
+     0.015,
+     0.5215,
+     0.303
+    ],
+    "to": [
+     0.01791,
+     0.5223,
+     0.31894
+    ]
+   },
+   "driveshaft_FR": {
+    "from": [
+     0.015,
+     -0.2985,
+     0.303
+    ],
+    "to": [
+     0.01231,
+     -0.29692,
+     0.29336
+    ]
+   },
+   "oil_valve": {
+    "from": [
+     0.17025,
+     -0.3775,
+     0.306
+    ],
+    "to": [
+     0.17625,
+     -0.3775,
+     0.306
+    ]
+   },
+   "oil_valve_spring": {
+    "from": [
+     0.19101,
+     -0.3775,
+     0.306
+    ],
+    "to": [
+     0.19401,
+     -0.3775,
+     0.306
+    ]
+   },
+   "oil_filter_bypass": {
+    "from": [
+     0.05523,
+     -0.1075,
+     0.44956
+    ],
+    "to": [
+     0.05523,
+     -0.1075,
+     0.44956
+    ]
+   },
+   "oil_filter_bypass_spring": {
+    "from": [
+     0.06278,
+     -0.1075,
+     0.44855
+    ],
+    "to": [
+     0.06278,
+     -0.1075,
+     0.44855
+    ]
+   },
+   "fuel_pump_rotor": {
+    "from": [
+     -1.86,
+     -0.33,
+     0.2915
+    ],
+    "to": [
+     -1.86,
+     -0.33,
+     0.2915
+    ]
+   },
+   "fuel_float": {
+    "from": [
+     -1.86,
+     -0.42465,
+     0.32458
+    ],
+    "to": [
+     -1.86,
+     -0.41321,
+     0.35344
+    ]
+   },
+   "alternator": {
+    "from": [
+     0.45475,
+     -0.378,
+     0.41505
+    ],
+    "to": [
+     0.45475,
+     -0.378,
+     0.41505
+    ]
+   },
+   "starter_plunger": {
+    "from": [
+     0.05967,
+     0.17316,
+     0.52919
+    ],
+    "to": [
+     0.05967,
+     0.18432,
+     0.52919
+    ]
+   },
+   "starter_plunger_spring": {
+    "from": [
+     0.05968,
+     0.20478,
+     0.52919
+    ],
+    "to": [
+     0.05968,
+     0.21033,
+     0.52919
+    ]
+   },
+   "starter_contact": {
+    "from": [
+     0.05967,
+     0.2302,
+     0.52919
+    ],
+    "to": [
+     0.05967,
+     0.2332,
+     0.52919
+    ]
+   },
+   "starter_fork": {
+    "from": [
+     0.08066,
+     0.16025,
+     0.5009
+    ],
+    "to": [
+     0.0803,
+     0.15313,
+     0.50149
+    ]
+   },
+   "starter_drive": {
+    "from": [
+     0.09046,
+     0.12875,
+     0.47863
+    ],
+    "to": [
+     0.09046,
+     0.10875,
+     0.47863
+    ]
+   },
+   "starter_shaft": {
+    "from": [
+     0.09046,
+     0.1275,
+     0.47863
+    ],
+    "to": [
+     0.09046,
+     0.1275,
+     0.47863
+    ]
+   },
+   "starter_armature": {
+    "from": [
+     0.09046,
+     0.242,
+     0.47863
+    ],
+    "to": [
+     0.09046,
+     0.242,
+     0.47863
+    ]
+   },
+   "starter_planet_1": {
+    "from": [
+     0.08305,
+     0.1932,
+     0.49076
+    ],
+    "to": [
+     0.08305,
+     0.1932,
+     0.49076
+    ]
+   },
+   "starter_planet_2": {
+    "from": [
+     0.1047,
+     0.1932,
+     0.47892
+    ],
+    "to": [
+     0.1047,
+     0.1932,
+     0.47892
+    ]
+   },
+   "starter_planet_3": {
+    "from": [
+     0.08362,
+     0.1932,
+     0.46609
+    ],
+    "to": [
+     0.08362,
+     0.1932,
+     0.46609
+    ]
+   },
+   "wiper_crank": {
+    "from": [
+     -0.44,
+     0.2165,
+     0.96825
+    ],
+    "to": [
+     -0.45094,
+     0.23155,
+     0.96825
+    ]
+   },
+   "wiper_armature": {
+    "from": [
+     -0.4635,
+     0.284,
+     0.917
+    ],
+    "to": [
+     -0.4635,
+     0.284,
+     0.917
+    ]
+   },
+   "wiper_spindle_L": {
+    "from": [
+     -0.42348,
+     0.44062,
+     0.97777
+    ],
+    "to": [
+     -0.42978,
+     0.45127,
+     0.97998
+    ]
+   },
+   "wiper_rod_L": {
+    "from": [
+     -0.44531,
+     0.3144,
+     0.97194
+    ],
+    "to": [
+     -0.4619,
+     0.34593,
+     0.97225
+    ]
+   },
+   "wiper_spindle_R": {
+    "from": [
+     -0.34699,
+     -0.12643,
+     0.97824
+    ],
+    "to": [
+     -0.3496,
+     -0.11558,
+     0.9809
+    ]
+   },
+   "wiper_rod_R": {
+    "from": [
+     -0.40857,
+     0.03166,
+     0.96802
+    ],
+    "to": [
+     -0.42223,
+     0.06504,
+     0.97071
+    ]
+   },
+   "blower": {
+    "from": [
+     -0.285,
+     -0.38975,
+     0.735
+    ],
+    "to": [
+     -0.285,
+     -0.38975,
+     0.735
+    ]
+   },
+   "heater_flap": {
+    "from": [
+     -0.2775,
+     -0.215,
+     0.67275
+    ],
+    "to": [
+     -0.2775,
+     -0.2771,
+     0.73066
+    ]
+   },
+   "horn": {
+    "from": [
+     0.69645,
+     -0.45,
+     0.47
+    ],
+    "to": [
+     0.69645,
+     -0.45,
+     0.47
+    ]
+   },
+   "washer_pump": {
+    "from": [
+     0.33036,
+     0.622,
+     0.762
+    ],
+    "to": [
+     0.33036,
+     0.622,
+     0.762
+    ]
+   }
+  }
+ }
+}
