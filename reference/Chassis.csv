@@ -1,14 +1,16 @@
 object;dimension;value_mm;tolerance_mm;source;note
+Tyre_*;dx;575;4;calculation: 13 x 25.4 + 2 x 0.70 x 175 (tyre size 175/70 R13 read in a photo of the car);tyre diameter; the height is less because the tyre stands flattened on the ground
+Tyre_*;zmin;0;1;definition: the car stands on Z = 0;contact patch
 Tyre_FR;cy;-705;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (front track 1410 for 2110/2111/2112) /2;right front wheel, half of the track
 Tyre_RL;cy;690;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (rear track 1380) /2;auto.mail.ru gives 1370 for the 1.5 16V - sources conflict, tolerance 10 covers it only partly
 Tyre_RR;cy;-690;10;https://ru.wikipedia.org/wiki/ВАЗ-2110 (rear track 1380) /2;right rear wheel
 Flange_hub_FL;ymax;740;3;calculation: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/ wheel 14x5 ET35 4x98 DIA 58.6);wheel mounting face = outer face of the hub flange (with the disc in between)
-Flange_hub_FR;ymin;-740;3;calculated: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/);zrcadlove
+Flange_hub_FR;ymin;-740;3;calculated: 1410/2 + ET35 (https://tirewheelguide.com/sizes/vaz/2112/2002/);mirrored
 Brake_drum_RL;ymax;725;3;calculated: 1380/2 + ET35 (wikipedia track, tirewheelguide ET35);wheel mounting face on the drum
 Brake_drum_RR;ymin;-725;3;calculated: 1380/2 + ET35;mirrored
-Brake_disc_*;dx;260;3;"https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (09.8903.14, 14"" brakes)";vented 260x20 for R14 wheels; for R13 it would be 239 (09.8894.14) - verify on the car
-Brake_disc_*;dz;260;3;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14;disc diameter
-Brake_disc_*;dy;41;3;https://www.bremboparts.com/europe/en/catalogue/disc/09-8903-14 (Height A 41);overall disc height including the hat; thickness of the friction section 20, min. 18
+Brake_disc_*;dx;239;3;https://www.winparts.co.uk/brake-system/brake-discs/c632/brake-disc-15860-abs/p102757.html (ABS 15860, OE 2108-3501070);disc diameter, solid 239 x 12 of the 13-inch brakes, inferred from the tyres 175/70 R13 (photo) and the 21122 version (ru.wikipedia ВАЗ-2112: non-ventilated discs), not measured on the car
+Brake_disc_*;dz;239;3;https://www.winparts.co.uk/brake-system/brake-discs/c632/brake-disc-15860-abs/p102757.html (ABS 15860, OE 2108-3501070);disc diameter, solid 239 x 12 of the 13-inch brakes, inferred from the tyres 175/70 R13 (photo) and the 21122 version (ru.wikipedia ВАЗ-2112: non-ventilated discs), not measured on the car
+Brake_disc_*;dy;42.5;3;https://www.winparts.co.uk/brake-system/brake-discs/c632/brake-disc-15860-abs/p102757.html (ABS 15860, OE 2108-3501070);overall height, solid 239 x 12 of the 13-inch brakes, inferred from the tyres 175/70 R13 (photo) and the 21122 version (ru.wikipedia ВАЗ-2112: non-ventilated discs), not measured on the car
 Brake_pad_*;dy;17;2;https://www.bremboparts.com/europe/en/catalogue/lada-112-2112-1-5-16v/000011637-1 (P 41 004: 104x62x17);pad thickness with backing plate
 Brake_drum_*;dx;256;4;https://spareto.com/products/ab-s-brake-drum/2442-s (OE 2108-3502070, outer diameter 256);outer diameter of the drum
 Brake_drum_*;dz;256;4;https://spareto.com/products/ab-s-brake-drum/2442-s;outer diameter of the drum
@@ -18,4 +20,3 @@ Brake_master_cylinder;dx;179;10;https://spareto.com/products/ab-s-brake-master-c
 Spring_front_*;dx;152;6;https://spareto.com/products/trw-coil-spring/jcs731 (OE 2112-2902712: length 392, outer diameter 152, wire 13.25);outer diameter; spring axis in the model has no tilt, hence dx = diameter
 Spring_rear_*;dx;108;6;https://spareto.com/products/kyb-coil-spring/ra5649 (LADA 110/112 rear: length 420, diameter 108, wire 11);outer diameter; axis vertical in the longitudinal direction
 Tie_rod_*;dy;430;25;https://spareto.com/products/ab-s-tie-rod-axle-joint/250076 (OE 2110-3414059, length 430);rod length without the tie rod end (probably); roughly transverse in the model, hence dy
-Anti_roll_bar;dz;18;2;https://www.drive2.ru/o/b/745455415688453154/ (2110/2111/2112 series: bar diameter 18 mm);anti-roll bar diameter - source is a shop article on drive2, the route in the model is horizontal, hence dz = diameter

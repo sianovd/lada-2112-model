@@ -26,8 +26,8 @@ Door_front_*;xmax;-461;20;calculated from https://www.vazbook.ru/img/vaz_2110/19
 Door_front_*;xmin;-1487;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: rear gap px 381 -> -(381-134.5)*6.034;measured off the drawing
 Door_front_*;zmin;326;20;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge of the door px 189 -> (243-189)*6.034;measured off the drawing
 Door_front_*;zmax;1395;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: upper window frame px 12.5 -> (243-12.5)*6.034 = 1391;measured off the drawing
-Door_rear_*;xmax;-1578;20;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: front gap px 396 -> -(396-134.5)*6.034;measured off the drawing
-Door_rear_*;xmin;-2314;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: rear gap at the window line px 518 -> -(518-134.5)*6.034;measured off the drawing
+Door_rear_*;xmax;-1487;25;https://www.vazbook.ru/img/vaz_2110/1942.webp: gap between the doors px 381 -> -(381-134.5)*6.034, photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm) gives -1477;one common gap between the doors, the former -1578 (px 396) is the front edge of the rear window trim
+Door_rear_*;xmin;-2420;20;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);rear gap at its rearmost point on the feature line, the former -2314 (px 518) is the lower window corner = row Glass_door_rear_* xmin
 Door_rear_*;zmin;326;20;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: px 189;measured off the drawing
 Door_rear_*;zmax;1395;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: upper window frame px 12.5;measured off the drawing
 Door_fifth;dy;1220;50;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp: rear window frame px 462..667 * 5.968 mm/px (dimension 1875 = 314 px);measured off the drawing
@@ -50,16 +50,19 @@ Glass_side_rear_*;xmax;-2266;30;calculated from https://www.vazbook.ru/img/vaz_2
 Glass_side_rear_*;xmin;-2960;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: rear corner px 625;measured off the drawing
 Glass_side_rear_*;zmin;1050;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge px 69;measured off the drawing
 Glass_side_rear_*;zmax;1343;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: upper corner px 20.5;measured off the drawing
-Headlamp_*;zmin;631;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge px 138.5 -> (243-138.5)*6.034;measured off the drawing
-Headlamp_*;zmax;784;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: top edge px 113;measured off the drawing
-Headlamp_*;xmax;681;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: front point px 21.6 -> (134.5-21.6)*6.034;measured off the drawing
+Headlamp_L;zmin;631;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge px 138.5 -> (243-138.5)*6.034;measured off the drawing
+Headlamp_R;zmin;631;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge px 138.5 -> (243-138.5)*6.034;measured off the drawing
+Headlamp_L;zmax;745;25;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);top edge of the lens at the bonnet edge, the former 784 (px 113) is the bonnet line above the lamp
+Headlamp_R;zmax;745;25;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);top edge of the lens at the bonnet edge, the former 784 (px 113) is the bonnet line above the lamp
+Headlamp_L;xmax;745;20;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);foremost point of the lens, the former 681 used the drawing scale, by which the bumper front (830) would lie outside the picture: the drawing is short at the nose
+Headlamp_R;xmax;745;20;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);foremost point of the lens, the former 681 used the drawing scale, by which the bumper front (830) would lie outside the picture: the drawing is short at the nose
 Headlamp_L;ymin;288;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp: inner edge px 207.6, axis px 159.6, 5.99 mm/px (dimension 1676 = 280 px);measured off the drawing
 Headlamp_L;ymax;599;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp: boundary with the indicator px 259.6;measured off the drawing
 Headlamp_R;ymax;-288;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp (mirrored);measured off the drawing
 Headlamp_R;ymin;-599;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp (mirrored);measured off the drawing
 Indicator_front_L;ymax;745;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp: outer edge px 284;measured off the drawing
 Indicator_front_R;ymin;-745;25;calculated from https://www.vazbook.ru/img/vaz_2110/1943.webp (mirrored);measured off the drawing
-Indicator_front_*;xmin;464;30;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: rear end px 57.6;measured off the drawing
+Indicator_front_*;xmin;500;25;photos of the car, camera fit in scripts/photo_cameras_exterior.py (landmarks good to about 6 mm);rear end of the lens, the former 464 suffers from the same shortened nose of the drawing
 Side_repeater_indicator_*;cx;-356;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: px 188..199 -> -(193.5-134.5)*6.034;measured off the drawing; the repeater is behind the front wheel
 Side_repeater_indicator_*;cz;746;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: px 116..122.5;measured off the drawing
 Light_rear_*;zmin;709;25;calculated from https://www.vazbook.ru/img/vaz_2110/1942.webp: bottom edge px 125.5;measured off the drawing
